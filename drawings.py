@@ -54,7 +54,7 @@ class Sheet:
             a.plot([xx, xx], [ya, yb], 'k', lw=LW_THIN, zorder=6)
         T = lambda x, y, s, fs=6.5, w='normal', ha='left': a.text(x, y, s, fontsize=fs, fontweight=w, ha=ha, va='center', zorder=7)
         T(x0 + 3, y0 + 42.5, 'COLORADO SCHOOL OF MINES  ·  STAERZ LAB', 6.5, 'bold')
-        T(x0 + 3, y0 + 37.5, 'RoSCOPE CO₂  ·  3-SOURCE SELECTOR BOX FOR AVANTES SMA905 REFLECTION PROBE', 6)
+        T(x0 + 3, y0 + 37.5, 'SCOPE CO₂  ·  3-SOURCE SELECTOR BOX FOR AVANTES SMA905 REFLECTION PROBE', 6)
         T(x0 + 3, y0 + 31.5, 'TITLE', 5); T(x0 + 3, y0 + 28, self.title, 9, 'bold')
         T(x0 + 113, y0 + 31.5, 'PART NO.', 5); T(x0 + 113, y0 + 28, self.partno, 9, 'bold')
         T(x0 + 153, y0 + 31.5, 'REV', 5); T(x0 + 153, y0 + 28, REV, 9, 'bold')
