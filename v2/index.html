@@ -128,7 +128,7 @@ aside h3{margin-top:2px}aside .k{font-size:13px;color:var(--mut)}
 <section><div class="wrap">
   <h2>How each port is built</h2>
   <figure style="margin:0 0 18px;background:#fbfbfd;border:1px solid var(--line);border-radius:14px;overflow:hidden">
-    <img src="overview.png?v=1913" alt="Box overview: the 3 modules centred at the front, laser driver and RS-485 adapter at the back, fiber tray on top" style="display:block;width:100%;height:auto">
+    <img src="overview.png?v=1916" alt="Box overview: the 3 modules centred at the front, laser driver and RS-485 adapter at the back, fiber tray on top" style="display:block;width:100%;height:auto">
     <figcaption class="mut" style="font-size:13px;padding:8px 14px">The 3 modules centred at the front, the laser driver and RS-485 adapter at the back, the fiber tray on top. The fan sits on the rear lid (not shown).</figcaption>
   </figure>
   <div class="two" style="margin-bottom:18px">
@@ -137,10 +137,10 @@ aside h3{margin-top:2px}aside .k{font-size:13px;color:var(--mut)}
   </div>
   <div class="hold">
     <div style="--c:var(--uvb)"><h3>Port 1 · UVB LED</h3><ol>
-      <li>Screw the gold piece onto the front of M1 (4× M2 × 4).</li>
+      <li>Screw the gold piece onto the front of the module (4× M2 × 4).</li>
       <li>Stick the LED board to its pusher block (or heatsink) with thermal tape and drop it in. Lay both wires into the slot on the left side; they come straight out.</li>
       <li>Turn the back grub until the LED touches the gold, then ¼ turn more.</li>
-      <li>Slide M1 into its bay and fix it with 3 M3 screws from below.</li></ol>
+      <li>Slide the module into its bay and fix it with 3 M3 screws from below.</li></ol>
       <p class="note">You run it at 0.145 A, which is right at its limit. Check that it doesn’t get hot.</p></div>
     <div style="--c:var(--blu)"><h3>Port 2 · 425 nm LED</h3><ol>
       <li>Same as port 1, with 4× M2 × 6 and the aluminium heatsink.</li>
@@ -148,9 +148,9 @@ aside h3{margin-top:2px}aside .k{font-size:13px;color:var(--mut)}
       <p class="note">At 0.665 A it needs the aluminium heatsink: the printed block would soften.</p></div>
     <div style="--c:var(--nir)"><h3>Port 3 · laser</h3><ol>
       <li>Screw the laser fiber (FC) onto the SMA → FC adapter.</li>
-      <li>Push the adapter into M3 and tighten the 2 grubs.</li>
+      <li>Push the adapter into the laser module and tighten the 2 grubs.</li>
       <li>Run the fiber through the partition, under the tray and up through its slot, then coil it.</li>
-      <li>Slide M3 into its bay and screw it down.</li></ol>
+      <li>Slide the laser module into its bay and screw it down.</li></ol>
       <p class="note">Don’t bend the fiber tighter than 20 mm.</p></div>
   </div>
 </div></section>
@@ -236,7 +236,7 @@ const INFO={
 A1:['Enclosure','One printed piece, 210 × 207 × 69 mm. Front bay: a window for each module with 1 mm of room on every side, 2 guide rails (also 1 mm each side), labels on top. The 3 ports are centred across the box. Open partition with 3 windows of 40 mm. Rear bay: laser driver pads, USB–RS485 cradle, coil-tray posts, 2 air-intake slots on the left side and the back panel.'],
 A2:['Enclosure','One-piece lid. 2 big vents with a light baffle over the 425 nm LED only (none over the UVB port), and the fan hole over the laser driver. Engraved "UVB KEEP CLOSED" and "LASER 1392 nm".'],
 PRB:['Probe','Avantes UV-Vis reflection probe, 7 × 400 µm, NA 0.22, SMA905. Its nut screws onto the gold piece’s thread (about 8 mm free in front of the module face) and the ferrule enters the gold through-bore.'],
-SMA1:['Port 1 · SO₂','Gold receptacle #1 (measured: flange 12.6–12.8, total 14.36, neck Ø4.58). Screwed on the face of M1: 13.3 square pocket 1 mm deep, Ø5.6 neck hole, 4× M2 × 4 into pilots slotted for pitch 8.4–9.8.'],
+SMA1:['Port 1 · SO₂','Gold receptacle (measured: flange 12.6–12.8, total 14.36, neck Ø4.58). Screwed on the face of the UVB module: 13.3 square pocket 1 mm deep, Ø5.6 neck hole, 4× M2 × 4 into pilots slotted for pitch 8.4–9.8.'],
 M1:['Port 1 · SO₂','UVB LED module. Gold piece screwed on its face. The LED board slides in a centring bore (0.25 mm/side, ±0.8 mm) and is pushed onto the gold neck by the rear grub. Solder pocket with a side slot on the left: the wires come straight out the side. Optional LM317 rails.'],
 UVBB:['Port 1 · SO₂','UVB aluminium board, Ø15.60 measured (15.35 across the notches). Centring bore Ø16.1.'],
 UVBL:['Port 1 · SO₂','UVB LED 290–300 nm, 1 W, 3535 with a flat quartz window, 5–7 V. 20 mA for the first test, 50–100 mA in use, never > 150 mA. Pressed directly onto the gold neck.'],
@@ -244,8 +244,8 @@ TP1:['Port 1 · SO₂','Thermal tape between the board and the heatsink. No glue
 HS1:['Port 1 · SO₂','Printed pusher block 20 × 20 × 10 (or an aluminium heatsink of the same size). It pushes board → LED → gold neck.'],
 GRB1:['Port 1 · SO₂','M3 × 8 grub in a heat-set insert: pushes the pusher/heatsink, board and LED forward onto the gold neck. About ¼ turn after contact.'],
 DRV1:['Port 1 · SO₂','Optional LM317 current driver. You don’t need it while the bench supply sets the current; the bay is there if the LED ever runs from a fixed voltage.'],
-SMA2:['Port 2 · NO₂','Gold receptacle #2, screwed on the face of M2 with 4× M2 × 6.'],
-M2M:['Port 2 · NO₂','425 nm LED module: same principle as M1, sized for the 19.25 mm star, the 25 × 25 × 20 aluminium heatsink (needed at 0.665 A).'],
+SMA2:['Port 2 · NO₂','Gold receptacle, screwed on the face of the 425 nm module with 4× M2 × 6.'],
+M2M:['Port 2 · NO₂','425 nm LED module: same principle as the UVB module, sized for the 19.25 mm star, the 25 × 25 × 20 aluminium heatsink (needed at 0.665 A).'],
 STAR:['Port 2 · NO₂','Hex star MCPCB, Ø19.25 measured, 1.5 mm. Centring bore Ø19.75.'],
 LED2:['Port 2 · NO₂','LEDGUHON JH-3V14G45-T2B-M425: 420–425 nm, VF 3.2–3.6 V, IF 700 mA max (1000 mA peak), 3 W. The lens tip sits 0.3 mm behind the gold neck tip (measured stack 12.66 mm).'],
 TP2:['Port 2 · NO₂','Thermal tape 20 mm.'],
@@ -256,13 +256,13 @@ BH3:['Port 3 · H₂O','SMA905 → FC hybrid adapter (silver; any body up to Ø1
 PLG:['Port 3 · H₂O','FC/APC connector at the end of the laser’s SM pigtail. The 8° APC face meets the flat SMA probe face: a small loss, but the light still fits the probe’s NA 0.22.'],
 GRB3:['Port 3 · H₂O','2× M3 × 12 grub screws in heat-set inserts, pressing the adapter body. Two positions, so a short body is still caught.'],
 M3G:['Port 3 · H₂O','Port-3 module: nose with an Ø14.6 bore for the SMA → FC adapter + 2 grub inserts, then 2 cradles for the pigtail.'],
-CRD:['Port 3 · H₂O','Laser SM pigtail (Ø0.9): from M3, through the open partition, under the tray and up through the tray slot.'],
+CRD:['Port 3 · H₂O','Laser SM pigtail (Ø0.9, white): from the laser module, through the open partition, under the tray and up through the tray slot.'],
 A6:['Rear bay · laser','Coil tray, 38 mm above the driver pads. Coil channel Ø84–100 with 3 mm walls, open centre (the laser is visible), bigger rear window, and a 12 × 30 slot: the pigtail goes up through it to the coil and back down to port 3.'],
 COIL:['Rear bay · laser','Extra length of the laser’s SM pigtail, coiled on the tray (R ≈ 45 mm ≥ 20 mm).'],
-LDB:['Rear bay · laser','LD-DRV-2601-V1-TYPE1 butterfly driver (current + TEC, RS-485, 5 V). Red frame about 118 × 86 mm on 4 flat 16 × 16 pads (VHB, or drill on assembly).'],
-ZIF:['Rear bay · laser','Zero-insertion-force socket for the 14-pin butterfly package.'],
-LAS:['Rear bay · laser','BeamQ BFLD-1392-10SM-FA, 1392.5 nm DFB. Factory test: λp 1393.00 nm, Io 50.12 mA, Ith 10.89 mA, ≥ 10 mW, SMSR 49.8 dB, TEC 25 °C. Keep it below 100 mA, and the pigtail at R ≥ 20 mm.'],};
-Object.assign(INFO,{CB1:['Port 1 · SO₂','UVB LED cable: through the partition, along the left side and out the small back slot to the bench supply.'],CB2:['Port 2 · NO₂','425 nm LED cable: out its own back slot to the bench supply.'],FAN:['Rear bay · laser','40 × 40 × 10 mm 5 V fan on top of the rear lid, blowing out. It pulls fresh air in through the 2 side slots and across the laser driver. Power it from the laser’s 5 V adapter.'],M2F1:['Port 1 · SO₂','4× M2 × 4 self-tapping screws: gold flange onto the face of M1.'],M2F2:['Port 2 · NO₂','4× M2 × 6 self-tapping screws: gold flange onto the face of M2.'],RS485:['Rear bay · laser','LINGFEI USB–RS485 adapter (about 92 × 33 × 20), inside on 2 rails right of the driver. USB cable out through the back-wall notch; 4 wires to the driver.'],WR1:['Port 1 · SO₂','LED + (red): pad → side drop → floor channel → wire comb → LM317.'],WK1:['Port 1 · SO₂','LED − (black).'],WR2:['Port 2 · NO₂','LED + (red) → LDD-700H.'],WK2:['Port 2 · NO₂','LED − (black).']});
+LDB:['Rear bay · laser','LD-DRV-2601 driver board: green PCB on the red base plate. Laser current + TEC, controlled over RS-485 from the PC, 5 V supply.'],
+ZIF:['Rear bay · laser','Two black ZIF strips that clamp the 7 + 7 laser pins.'],
+LAS:['Rear bay · laser','BFLD-1392-10SM-FA DFB laser, standard 14-pin butterfly: 29.97 mm over the tabs, 12.7 wide, 8.17 tall, pins at 2.54 mm. Sits between the 2 ZIF strips.'],};
+Object.assign(INFO,{RS485:['Rear bay · laser','USB–RS485 adapter (grey body), lying on the 2 rails right of the driver. About 92 × 33 × 20 mm in total, with the DB9 and terminal block.'],RSY:['Rear bay · laser','Yellow grip on the adapter body.'],RSD:['Rear bay · laser','DB9 connector between the adapter and the green terminal block.'],RSG:['Rear bay · laser','Green 5-screw terminal block. Two wires (A/B) go from here to the laser driver.'],USB:['Rear bay · laser','USB cable to the PC, out through the notch in the back wall.'],LDF:['Rear bay · laser','Red aluminium base plate of the laser driver, about 118 × 86 mm (tape). Sits on 4 flat pads.'],LLB:['Rear bay · laser','Label on the laser lid.'],LDC:['Rear bay · laser','Chips and connectors on the driver board (positions approximate).'],CB1:['Port 1 · SO₂','UVB LED cable: through the partition, along the left side and out the small back slot to the bench supply.'],CB2:['Port 2 · NO₂','425 nm LED cable: out its own back slot to the bench supply.'],FAN:['Rear bay · laser','40 × 40 × 10 mm 5 V fan on top of the rear lid, blowing out. It pulls fresh air in through the 2 side slots and across the laser driver. Power it from the laser’s 5 V adapter.'],M2F1:['Port 1 · SO₂','4× M2 × 4 self-tapping screws: gold flange onto the face of the UVB module.'],M2F2:['Port 2 · NO₂','4× M2 × 6 self-tapping screws: gold flange onto the face of the 425 nm module.'],RS485:['Rear bay · laser','LINGFEI USB–RS485 adapter (about 92 × 33 × 20), inside on 2 rails right of the driver. USB cable out through the back-wall notch; 4 wires to the driver.'],WR1:['Port 1 · SO₂','LED + (red): pad → side drop → floor channel → wire comb → LM317.'],WK1:['Port 1 · SO₂','LED − (black).'],WR2:['Port 2 · NO₂','LED + (red) → LDD-700H.'],WK2:['Port 2 · NO₂','LED − (black).']});
 const GROUPS={enclosure:'Enclosure',lid:'Enclosure',probe:'Probe',st1:'Port 1 · SO₂ · UVB',st2:'Port 2 · NO₂ · 425 nm',st3:'Port 3 · H₂O · 1392 nm',rear:'Rear bay · laser',power:'Power · LEDs (KIPRIM input)'};
 const EXP={A2:[0,0,80],PRB:[0,-40,0],SMA1:[0,-18,0],SMA2:[0,-18,0],M1:[0,34,0],M2M:[0,34,0],
 UVBB:[0,40,30],UVBL:[0,40,30],TP1:[0,48,38],HS1:[0,56,46],GRB1:[0,70,30],DRV1:[0,34,16],STAR:[0,40,30],LED2:[0,40,30],TP2:[0,48,38],HS2:[0,58,46],GRB2:[0,80,30],DRV2:[0,34,16],
@@ -271,8 +271,8 @@ const FOCUS={all:null,s1:[55,10,30,1],s2:[105,10,30,1],s3:[155,10,30,1],rear:[10
 const PATHS=[
  {st:1,c:'#a855f7',t:'Port 1 · SO₂',gas:'SO₂, strong band 280–320 nm',src:'UVB LED 290–300 nm, 1 W 3535, flat quartz window, 15.6 mm board',drv:'Bench supply in constant current, 0.145 A',det:'AvaSpec-ULS2048XL+-EVO (200–871 nm)',flow:['bench supply 0.145 A','UVB LED','gold bore','probe 6×400 µm','gas cell','read fiber','AvaSpec']},
  {st:2,c:'#5b4bff',t:'Port 2 · NO₂',gas:'NO₂, 400–500 nm',src:'LEDGUHON JH-3V14G45-T2B-M425, 420–425 nm, 3 W',drv:'Bench supply in constant current, 0.665 A',det:'AvaSpec-ULS2048XL+-EVO',flow:['bench supply 0.665 A','425 nm LED','gold bore','probe','gas cell','read fiber','AvaSpec']},
- {st:3,c:'#ef4444',t:'Port 3 · H₂O',gas:'H₂O line at 1392 nm',src:'BFLD-1392-10SM-FA DFB, λp 1393.00 nm, ≥ 10 mW',drv:'LD-DRV-2601 TYPE1, RS-485, 50 mA (< 100 mA), TEC 25 °C',det:'PDA10CS-EC InGaAs (900–1700 nm) via AD3; the AvaSpec cannot see 1392 nm',flow:['5 V','driver + TEC','laser','SM pigtail','tray slot + coil','open partition','SMA → FC adapter (M3)','probe','gas cell','PDA10CS-EC']}];
-const BOMP=[['A1','Enclosure 210 × 207 × 69, one piece','Upright, open top up, about 9–10 h, 4 walls'],['A2','Lid, one piece','Plate down'],['M1 + pusher','UVB LED module + 20 × 20 × 10 pusher (plates/ file)','Base down, flat'],['M2 + pusher','425 nm LED module + 25 × 25 × 20 pusher (plates/ file)','Base down, flat'],['M3','Port-3 module: SMA→FC adapter bore + pigtail cradles','Base down; 2 M3 inserts from the top'],['A6','Fiber coil tray (slot, open centre)','Flat'],['ONE PLATE','M1 + M2 + both pushers in one STL (163 × 77 mm)','Open, slice, print']];
+ {st:3,c:'#ef4444',t:'Port 3 · H₂O',gas:'H₂O line at 1392 nm',src:'BFLD-1392-10SM-FA DFB, λp 1393.00 nm, ≥ 10 mW',drv:'LD-DRV-2601 TYPE1, RS-485, 50 mA (< 100 mA), TEC 25 °C',det:'PDA10CS-EC InGaAs (900–1700 nm) via AD3; the AvaSpec cannot see 1392 nm',flow:['5 V','driver + TEC','laser','SM pigtail','tray slot + coil','open partition','SMA → FC adapter','probe','gas cell','PDA10CS-EC']}];
+const BOMP=[['Box','Enclosure 210 × 207 × 69, one piece','Upright, open top up, about 9–10 h, 4 walls'],['Lid','Lid, one piece','Plate down'],['UVB module + pusher','UVB LED module + 20 × 20 × 10 pusher block','Base down, flat'],['425 nm module + pusher','425 nm LED module + 25 × 25 × 20 pusher block','Base down, flat'],['Laser module','SMA→FC adapter clamp + fiber cradles','Base down; 2 M3 inserts from the top'],['Fiber tray','Coil tray with the fiber slot','Flat'],['One plate','Both LED modules + both pusher blocks in one file','Open, slice, print']];
 const TODO=[['Gold piece hole','Hold it up to a lamp: you should see a clean round hole.'],['Laser driver height','Measure it. There’s room for up to 38 mm.'],['SMA → FC adapter','Buy or borrow one for port 3.'],['Heatsink for 425 nm','An aluminium heatsink 25 × 25 × 20 mm, because it runs at 0.665 A.'],['Screws','8× M2 (4 short, 4 long), M3 inserts, M3 screws and grubs, thermal tape.']];
 
 document.getElementById('paths').innerHTML=PATHS.map(p=>`<div class="pc" style="--c:${p.c}"><h3>${p.t}</h3><dl><dt>Gas band</dt><dd>${p.gas}</dd><dt>Source</dt><dd>${p.src}</dd><dt>Driver</dt><dd>${p.drv}</dd><dt>Detector</dt><dd>${p.det}</dd></dl><div class="flow">${p.flow.map((f,i)=>`<span>${f}</span>${i<p.flow.length-1?'<em>→</em>':''}`).join('')}</div><button data-go="${p.st}">Show in 3D</button></div>`).join('');

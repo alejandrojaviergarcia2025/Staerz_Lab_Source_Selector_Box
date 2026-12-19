@@ -158,14 +158,17 @@ def fc_connector(x, z, y0, y1):
 
 
 def butterfly14(x0, y0, z0):
-    """14-pin butterfly package ~30 x 12.7 x 9 mm (body), 7 pins per side, pigtail boot on +X end (EST.)."""
-    body = box(x0, x0 + 30, y0, y0 + 12.7, z0, z0 + 9)
-    lid = box(x0 + 1, x0 + 29, y0 + 1, y0 + 11.7, z0 + 9, z0 + 9.6)
-    pins = U(*[box(x0 + 3 + k * 2.54 - 0.25, x0 + 3 + k * 2.54 + 0.25, yy, yy + 6, z0 + 2, z0 + 2.5)
-               for k in range(7) for yy in (y0 - 6, y0 + 12.7)])
-    flange = box(x0 - 4, x0 + 34, y0 + 3, y0 + 9.7, z0, z0 + 1.2)
-    boot = cq.Workplane("YZ", origin=(x0 + 30, 0, 0)).center(y0 + 6.35, z0 + 4.5).circle(2.0).extrude(12)
-    return U(body, lid, pins, flange, boot)
+    """14-pin butterfly (datasheet: 29.97 long over the mounting tabs, 12.7 wide, 8.17 tall, 2.54 mm pin pitch).
+    x0 = left tab end; body 20.8 long centred; 7 pins out each long side; fiber boot on +X."""
+    bx0 = x0 + (29.97 - 20.8) / 2
+    body = box(bx0, bx0 + 20.8, y0, y0 + 12.7, z0, z0 + 8.17)
+    tabs = box(x0, x0 + 29.97, y0 + 2.5, y0 + 10.2, z0, z0 + 1.0).cut(U(cyl_z(x0 + 2.0, y0 + 6.35, 2.6, z0 - 1, z0 + 2),
+                                                                        cyl_z(x0 + 27.97, y0 + 6.35, 2.6, z0 - 1, z0 + 2)))
+    pins = U(*[box(bx0 + 2.78 + k * 2.54 - 0.25, bx0 + 2.78 + k * 2.54 + 0.25, yy, yy + 4, z0 + 2.2, z0 + 2.6)
+               for k in range(7) for yy in (y0 - 4, y0 + 12.7)])
+    nose = cq.Workplane("YZ", origin=(bx0 + 20.8, 0, 0)).center(y0 + 6.35, z0 + 4.5).circle(2.9).extrude(5)
+    boot = cq.Workplane("YZ", origin=(bx0 + 25.8, 0, 0)).center(y0 + 6.35, z0 + 4.5).circle(1.6).extrude(14)
+    return U(body, tabs, pins, nose, boot)
 
 
 def dc_jack(x, z, y_wall_out):
@@ -280,13 +283,13 @@ def probe_at(x):
     return U(nut, ferrule, cyl_y(x, AZ, 6.0, -18, tip - 1.0), cyl_y(x, AZ, 4.5, -32, -18), cyl_y(x, AZ, 5.0, -75, -32))
 
 
-add('A1', 'A1 · Enclosure (one piece, 3 screw-in ports)', 'enclosure', '#c9ccd3', m.make_box())
-add('A2', 'A2 · Lid (one piece)', 'lid', '#d7dae0', m.make_full_lid())
+add('A1', 'Enclosure (one piece, 3 screw-in ports)', 'enclosure', '#c9ccd3', m.make_box())
+add('A2', 'Lid (one piece)', 'lid', '#d7dae0', m.make_full_lid())
 add('PRB', 'Avantes reflection probe, screwed onto a port', 'probe', '#3a6ea5', probe_at(ST[1]), carriage=True)
 # port 1 — UVB
-add('SMA1', 'Gold SMA905 receptacle #1 (port 1), screwed on the module face', 'st1', '#d4a017', gold_port(ST[0]))
-add('M2F1', 'M2 × 4 self-tapping screws (×4), port 1 (short: the UVB LED sits close)', 'st1', '#5a5a5a', m2_front(ST[0], 4.0))
-add('M1', 'M1 · UVB LED module', 'st1', '#6a3fb5', m.make_module_uvb())
+add('SMA1', 'Gold SMA905 receptacle, UVB port', 'st1', '#d4a017', gold_port(ST[0]))
+add('M2F1', 'M2 × 4 self-tapping screws (×4)', 'st1', '#5a5a5a', m2_front(ST[0], 4.0))
+add('M1', 'UVB LED module', 'st1', '#6a3fb5', m.make_module_uvb())
 add('UVBB', 'UVB aluminium board, Ø15.6 (measured)', 'st1', '#f1f1f1', board16(ST[0], AZ, yuvb))
 pk, dm = pkg3535(ST[0], AZ, yuvb)
 add('UVBL', 'UVB LED 3535 + quartz dome (290–300 nm)', 'st1', '#e9e2c9', pk.union(dm))
@@ -297,17 +300,17 @@ add('DRV1', 'LM317 constant-current board (24 Ω)', 'st1', '#2e7d32',
     U(box(ST[0] - 12, ST[0] + 12, yd1 + 1, yd1 + 39, m.TOP_BASE + 0.2, m.TOP_BASE + 1.8),
       to220(ST[0] - 4, yd1 + 14, m.TOP_BASE + 1.8 + 4), cyl_x(yd1 + 28, m.TOP_BASE + 3.2, 2.4, ST[0] + 1, ST[0] + 8)))
 # port 2 — 425 nm
-add('SMA2', 'Gold SMA905 receptacle #2 (port 2), screwed on the module face', 'st2', '#d4a017', gold_port(ST[1]))
-add('M2F2', 'M2 × 6 self-tapping screws (×4), port 2', 'st2', '#5a5a5a', m2_front(ST[1], 6.0))
-add('M2M', 'M2 · 425 nm LED module', 'st2', '#2a6fdb', m.make_module_425())
+add('SMA2', 'Gold SMA905 receptacle, 425 nm port', 'st2', '#d4a017', gold_port(ST[1]))
+add('M2F2', 'M2 × 6 self-tapping screws (×4)', 'st2', '#5a5a5a', m2_front(ST[1], 6.0))
+add('M2M', '425 nm LED module', 'st2', '#2a6fdb', m.make_module_425())
 add('STAR', 'Hex star MCPCB, Ø19.25 × 1.5 (measured)', 'st2', '#1d1d1f', star20(ST[1], AZ, y425))
 eb, ed = emitter3w(ST[1], AZ, y425)
 add('LED2', 'JH-3V14G45-T2B-M425 emitter + dome', 'st2', '#efe9da', eb.union(ed))
 
 for _xs, _yb, _d, _span, _yd, _st in ((ST[0], yuvb, m.UV_STAR_D, s1, yd1, 'st1'), (ST[1], y425, m.LED_STAR_D, s2, yd2, 'st2')):
-    add('WR' + _st[-1], f'LED wire + (red), port {_st[-1]}: pad → out the side slot → driver', _st, '#d62828',
+    add('WR' + _st[-1], 'LED wire + (red)', _st, '#d62828',
         wire_path(_xs, _yb, _d, _span[1], _yd, +1, +1.8))
-    add('WK' + _st[-1], f'LED wire − (black), port {_st[-1]}', _st, '#1b1b1b', wire_path(_xs, _yb, _d, _span[1], _yd, -1, -1.8))
+    add('WK' + _st[-1], 'LED wire − (black)', _st, '#1b1b1b', wire_path(_xs, _yb, _d, _span[1], _yd, -1, -1.8))
 add('TP2', 'Thermal tape 20 mm', 'st2', '#9ad0c2', disc_y(ST[1], AZ, 19, y425 + 1.5, y425 + 1.8))
 add('HS2', 'Finned heatsink 25 × 25 × 20', 'st2', '#aeb6c0', finned_hs(ST[1], AZ, y425 + 1.8, 25, 20, fins=7))
 add('GRB2', 'M3 grub screw (clamps stack forward)', 'st2', '#555555', cyl_y(ST[1], AZ, 3, s2[1] - m.MOD_TAB + 0.1, s2[1] - 0.2))
@@ -316,30 +319,46 @@ add('DRV2', 'Mean Well LDD-700H (31.8 × 20.3 × 12.2)', 'st2', '#202020',
       *[box(ST[1] + sx_ * 8.9 - 0.3, ST[1] + sx_ * 8.9 + 0.3, yd2 + 4 + k * 8, yd2 + 4.6 + k * 8, m.TOP_BASE, m.TOP_BASE + 2.1)
         for sx_ in (-1, 1) for k in range(3)]))
 # port 3 — laser
-add('BH3', 'SMA905 → FC hybrid adapter (silver), port 3', 'st3', '#c8ccd2', sma_fc_adapter(ST[2]))
+add('BH3', 'SMA905 → FC hybrid adapter (silver)', 'st3', '#c8ccd2', sma_fc_adapter(ST[2]))
 add('PLG', 'Laser pigtail FC/APC connector (inside)', 'st3', '#3b82f6', fc_apc_plug(ST[2]))
-add('M3G', 'M3 · Port-3 adapter clamp + pigtail guide', 'st3', '#c0392b', m.make_cord_guide())
+add('M3G', 'Laser port: adapter clamp + fiber guide', 'st3', '#c0392b', m.make_cord_guide())
 _tg = m.AXIS_Z + m.P3_BORE / 2 + 2.0 + m.INS_DEPTH
 add('GRB3', 'M3 × 12 grub screws (×2) in inserts, clamp the adapter', 'st3', '#555555',
     U(*[cyl_z(ST[2], yg, 3.0, m.AXIS_Z + m.P3_BORE / 2 - 1.2, _tg - 0.5) for yg in m.P3_GRUB_Y]))
-add('CRD', 'Laser SM pigtail Ø0.9 (straight run to the partition)', 'st3', '#f6a623', cyl_y(ST[2], AZ, 0.9, 52.0, m.D + 2))
+add('CRD', 'Laser SM pigtail Ø0.9, white jacket (straight run to the partition)', 'st3', '#f1f1f1', cyl_y(ST[2], AZ, 0.9, 52.0, m.D + 2))
 
 # rear bay — laser
-add('A6', 'A6 · Fiber coil tray + sleeve clip', 'rear', '#e8833a', m.make_coil_tray())
+add('A6', 'Fiber coil tray', 'rear', '#e8833a', m.make_coil_tray())
 coil = []
 for r, zz in ((43.7, zt + 2.2), (46.9, zt + 2.2), (43.7, zt + 5.4), (46.9, zt + 5.4)):
     coil.append(cq.Workplane("XY", origin=(0, 0, zz)).center(xc, yc).circle(r + 1.5).circle(r - 1.5).extrude(3))
-add('COIL', 'Laser SM pigtail, coiled (R ≈ 45 mm, needs ≥ 20)', 'rear', '#f6a623', U(*coil))
-add('RS485', 'LINGFEI USB–RS485 adapter (≈92 × 33 × 20), inside on the right rails', 'rear', '#f2c200',
-    U(box(m.RS485_X - 16.5, m.RS485_X + 16.5, m.RS485_Y0 + 2, m.RS485_Y0 + 94, m.FLOOR, m.FLOOR + 20),
-      cyl_y(m.RS485_X, m.FLOOR + 12, 5.0, m.RS485_Y0 + 94, m.Y_A1 + 6)))
-add('LDB', 'LD-DRV-2601-V1-TYPE1 driver in red frame (118 × 86)', 'rear', '#c0392b',
-    U(box(ox, ox + m.DRV_BOARD[0], oy, oy + m.DRV_BOARD[1], FL + 5, FL + 9),
-      box(ox + 2, ox + m.DRV_BOARD[0] - 2, oy + 2, oy + m.DRV_BOARD[1] - 2, FL + 9, FL + 10.6).union(
-      box(ox + 80, ox + 92, oy + 50, oy + 58, FL + 10.6, FL + 15))))
-add('ZIF', 'Butterfly ZIF socket (2 rows)', 'rear', '#1b1b1b',
-    U(box(ox + 30, ox + 70, oy + 6, oy + 12, FL + 10.6, FL + 16), box(ox + 30, ox + 70, oy + 30, oy + 36, FL + 10.6, FL + 16)))
-add('LAS', 'BFLD-1392-10SM-FA butterfly laser', 'rear', '#d4d7db', butterfly14(ox + 35, oy + 15.65, FL + 10.6))
+add('COIL', 'Laser SM pigtail, coiled (R ≈ 45 mm, needs ≥ 20)', 'rear', '#f1f1f1', U(*coil))
+# Rev 1.16: USB-RS485 adapter as in Alejandro's photo (grey/yellow body, DB9 shell, black hood, green 5-screw
+# terminal block). Total ~92 x 33 x 20 (tape) — split per the ATEN-style DB9 + terminal adapter layout.
+_rx, _r0, _r1, _rz = m.RS485_X, m.RS485_Y0 + 2, m.RS485_Y0 + 94, m.FLOOR
+_rb0 = _r1 - 56
+add('RS485', 'USB–RS485 adapter body (grey), USB end toward the back', 'rear', '#5b6270',
+    box(_rx - 16.5, _rx + 16.5, _rb0, _r1, _rz, _rz + 18).edges("|Y").fillet(4.0))
+add('RSY', 'USB–RS485 adapter, yellow grip', 'rear', '#f2c200', box(_rx - 7, _rx + 7, _rb0 + 10, _rb0 + 46, _rz + 18, _rz + 18.8))
+add('RSD', 'DB9 connector shell (metal)', 'rear', '#c8ccd2', box(_rx - 15.5, _rx + 15.5, _rb0 - 8, _rb0, _rz + 3, _rz + 15))
+add('RSG', 'Green 5-screw terminal block (RS-485 wires to the driver)', 'rear', '#2e9e5b',
+    box(_rx - 16.5, _rx + 16.5, _r0, _rb0 - 8, _rz + 1, _rz + 15).cut(U(*[cyl_z(_rx - 14 + k * 7, _r0 + 9, 4.0, _rz + 12, _rz + 16) for k in range(5)])))
+add('USB', 'USB cable (out the back notch)', 'rear', '#d9dde3', cyl_y(_rx, _rz + 9, 5.0, _r1, m.Y_A1 + 6))
+# Rev 1.16: laser driver as in the photos: red aluminium base plate, green PCB, 2 black ZIF strips with the gold
+# butterfly laser between them, a few ICs, white RS-485 lead, 5 V power lead.
+add('LDF', 'Laser driver red base plate (118 × 86, tape)', 'rear', '#c0392b',
+    box(ox, ox + m.DRV_BOARD[0], oy, oy + m.DRV_BOARD[1], FL + 5, FL + 8))
+add('LDB', 'LD-DRV-2601 driver PCB (green)', 'rear', '#1f7a3a',
+    box(ox + 3, ox + m.DRV_BOARD[0] - 3, oy + 3, oy + m.DRV_BOARD[1] - 3, FL + 8.5, FL + 10.1).union(
+    box(ox + 4, ox + 6, oy + 4, oy + 6, FL + 8, FL + 8.5)))
+_lx, _ly, _lz = ox + 16, oy + m.DRV_BOARD[1] - 34, FL + 10.1          # butterfly near the back-left, as in the photo
+add('ZIF', 'Butterfly ZIF sockets (2 black strips, 7 pins each)', 'rear', '#1b1b1b',
+    U(box(_lx - 2, _lx + 24, _ly - 8.5, _ly - 2.5, _lz, _lz + 7), box(_lx - 2, _lx + 24, _ly + 15.2, _ly + 21.2, _lz, _lz + 7)))
+add('LAS', 'BFLD-1392-10SM-FA butterfly laser (14-pin, 29.97 × 12.7 × 8.17)', 'rear', '#d9b44a', butterfly14(_lx, _ly, _lz))
+add('LLB', 'Laser label', 'rear', '#f4f1e8', box(_lx + 3, _lx + 18, _ly + 2, _ly + 10.7, _lz + 8.2, _lz + 8.4))
+add('LDC', 'Driver ICs and connectors', 'rear', '#111111',
+    U(box(ox + 60, ox + 70, oy + 30, oy + 40, FL + 10.1, FL + 11.6), box(ox + 76, ox + 82, oy + 24, oy + 30, FL + 10.1, FL + 11.2),
+      box(ox + 90, ox + 98, oy + 44, oy + 52, FL + 10.1, FL + 11.2), box(ox + 96, ox + 112, oy + 66, oy + 74, FL + 10.1, FL + 17)))
 PZ = AZ; YO = m.Y_A1; YI = m.Y_A1 - m.T
 pn = m.PANEL
 _fz = m.H + 3.0                                                       # fan sits on top of the rear lid

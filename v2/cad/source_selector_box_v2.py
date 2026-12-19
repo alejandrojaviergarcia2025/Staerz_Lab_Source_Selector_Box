@@ -97,6 +97,7 @@ LED_STAR_D, LED_STAR_T = 19.25, 1.5   # measured 19.25
 HS, HS_L = 25.0, 20.0
 LED425_DOME_H = 5.46                     # visual only (lens top above board, from the stack readings)
 MOD_W, MOD_H = 36.0, 34.0
+MOD_TOP_EXTRA = 4.0                      # Rev 1.16: LED modules 4 mm taller (top only; the optical axis does not move)
 MOD_TAB = 6.0
 DRV_W, DRV_L = 21.0, 33.0                # LDD-700H bay
 UV_DRV_W, UV_DRV_L = 26.0, 40.0          # LM317 board bay
@@ -140,7 +141,7 @@ def make_front_bay():
     # ports 1 and 2: a window per bay; the module nose comes through it, flush with the outside
     for xs in ST[:2]:
         b = b.cut(box(xs - MOD_W / 2 - WIN_C, xs + MOD_W / 2 + WIN_C, -1, T + 1,
-                      TOP_BASE - WIN_C, AXIS_Z + MOD_H / 2 + WIN_C))
+                      TOP_BASE - WIN_C, AXIS_Z + MOD_H / 2 + MOD_TOP_EXTRA + WIN_C))
     # guide rails between the 3 bays (each module drops in between them)
     for xr in RAIL_X:
         b = b.union(box(xr - RAIL_T / 2, xr + RAIL_T / 2, T - 0.01, T + RAIL_L, FLOOR - 0.01, TOP_BASE + RAIL_H))
@@ -176,7 +177,7 @@ def make_led_module(xs, star_d, star_t, hs, hs_l, S, chamber_d, drv_w, drv_l):
     Base plate with 3 M3 floor screws and the driver bay."""
     y0, y1 = led_module_span(star_t, hs_l, S)
     zc = AXIS_Z
-    z0, z1 = zc - MOD_H / 2, zc + MOD_H / 2
+    z0, z1 = zc - MOD_H / 2, zc + MOD_H / 2 + MOD_TOP_EXTRA
     base = box(xs - MOD_HALF, xs + MOD_HALF, T, y1 + drv_l + 5, FLOOR, TOP_BASE)     # base front edge stops on the wall
     for dx, y in ((-14, 12.0), (14, 12.0), (0, 40.0)):
         base = base.cut(cyl_z(xs + dx, y, M3_PILOT, FLOOR - 1, TOP_BASE + 1))
