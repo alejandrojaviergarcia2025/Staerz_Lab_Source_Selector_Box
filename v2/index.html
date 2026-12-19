@@ -132,13 +132,13 @@ aside h3{margin-top:2px}aside .k{font-size:13px;color:var(--mut)}
     <figcaption class="mut" style="font-size:13px;padding:8px 14px">The 3 modules centred at the front, the laser driver and RS-485 adapter at the back, the fiber tray on top. The fan sits on the rear lid (not shown).</figcaption>
   </figure>
   <div class="two" style="margin-bottom:18px">
-    <figure style="margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="wire_path.png?v=1911" alt="Side section of the 425 nm module: the LED pressed onto the gold piece" style="display:block;width:100%;height:auto"><figcaption class="mut" style="font-size:13px;padding:8px 14px">Inside an LED module: the LED is pushed against the gold piece, and the wires run along the floor channel.</figcaption></figure>
+    <figure style="margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="wire_path.png?v=1915" alt="425 nm module seen from above: the LED wires leave through a slot in the side" style="display:block;width:100%;height:auto"><figcaption class="mut" style="font-size:13px;padding:8px 14px">Inside an LED module, from above: the LED is pushed against the gold piece, and the wires come straight out the side.</figcaption></figure>
     <figure style="margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="tray.png?v=1911" alt="Coil tray from above with the fiber slot and open centre" style="display:block;width:100%;height:auto"><figcaption class="mut" style="font-size:13px;padding:8px 14px">The fiber comes up through the slot, coils around, and goes back down the same slot to port 3.</figcaption></figure>
   </div>
   <div class="hold">
     <div style="--c:var(--uvb)"><h3>Port 1 · UVB LED</h3><ol>
       <li>Screw the gold piece onto the front of M1 (4× M2 × 4).</li>
-      <li>Stick the LED board to its pusher block (or heatsink) with thermal tape and drop it in. The cable goes out its slot in the back.</li>
+      <li>Stick the LED board to its pusher block (or heatsink) with thermal tape and drop it in. Lay both wires into the slot on the left side; they come straight out.</li>
       <li>Turn the back grub until the LED touches the gold, then ¼ turn more.</li>
       <li>Slide M1 into its bay and fix it with 3 M3 screws from below.</li></ol>
       <p class="note">You run it at 0.145 A, which is right at its limit. Check that it doesn’t get hot.</p></div>
@@ -237,7 +237,7 @@ A1:['Enclosure','One printed piece, 210 × 207 × 69 mm. Front bay: a window for
 A2:['Enclosure','One-piece lid. 2 big vents with a light baffle over the 425 nm LED only (none over the UVB port), and the fan hole over the laser driver. Engraved "UVB KEEP CLOSED" and "LASER 1392 nm".'],
 PRB:['Probe','Avantes UV-Vis reflection probe, 7 × 400 µm, NA 0.22, SMA905. Its nut screws onto the gold piece’s thread (about 8 mm free in front of the module face) and the ferrule enters the gold through-bore.'],
 SMA1:['Port 1 · SO₂','Gold receptacle #1 (measured: flange 12.6–12.8, total 14.36, neck Ø4.58). Screwed on the face of M1: 13.3 square pocket 1 mm deep, Ø5.6 neck hole, 4× M2 × 4 into pilots slotted for pitch 8.4–9.8.'],
-M1:['Port 1 · SO₂','UVB LED module. Gold piece screwed on its face. The LED board slides in a centring bore (0.25 mm/side, ±0.8 mm) and is pushed onto the gold neck by the rear grub. Solder pocket, 7 mm side drops, 12 × 5 floor channel, wire comb, LM317 rails.'],
+M1:['Port 1 · SO₂','UVB LED module. Gold piece screwed on its face. The LED board slides in a centring bore (0.25 mm/side, ±0.8 mm) and is pushed onto the gold neck by the rear grub. Solder pocket with a side slot on the left: the wires come straight out the side. Optional LM317 rails.'],
 UVBB:['Port 1 · SO₂','UVB aluminium board, Ø15.60 measured (15.35 across the notches). Centring bore Ø16.1.'],
 UVBL:['Port 1 · SO₂','UVB LED 290–300 nm, 1 W, 3535 with a flat quartz window, 5–7 V. 20 mA for the first test, 50–100 mA in use, never > 150 mA. Pressed directly onto the gold neck.'],
 TP1:['Port 1 · SO₂','Thermal tape between the board and the heatsink. No glue on the optics.'],

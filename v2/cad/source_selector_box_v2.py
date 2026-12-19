@@ -90,6 +90,7 @@ COMB_GAP, COMB_H = 3.4, 6.0              # wire comb behind each LED module (pai
 NECK_DROP_W = 4.58 + 2 * 0.5              # slot above the gold neck so the piece can drop in from the top
 BOARD_TRAVEL = 0.8                       # board/heatsink can slide this far either way to reach contact
 WIRE_CH_W, WIRE_CH_H = 12.0, 5.0         # floor wire channel through each LED module
+WIRE_SIDE_DZ = 4.0                       # Rev 1.15: side wire slot starts 4 mm below the LED axis
 SOLDER_RELIEF = 3.0                      # depth of the solder/wire pocket in front of the board
 DOME_GAP = 0.25                          # dome tip 0.25 mm behind the neck tip (for NECK_DESIGN)
 LED_STAR_D, LED_STAR_T = 19.25, 1.5   # measured 19.25
@@ -206,24 +207,15 @@ def make_led_module(xs, star_d, star_t, hs, hs_l, S, chamber_d, drv_w, drv_l):
     # from that ring out to the board edge there is a 3 mm deep pocket for solder blobs and wire bends,
     # open to the top (wires go up and out), plus side slots down to the floor channel.
     blk = blk.cut(box(xs - (star_d + 2 * ALIGN_C) / 2, xs + (star_d + 2 * ALIGN_C) / 2, yb - SOLDER_RELIEF, yh + 0.01, zc, z1 + 1))
-    for sx_ in (-1, 1):                                                                   # wire drops (Rev 1.5: 7 mm)
-        blk = blk.cut(box(xs + sx_ * (star_d / 2 - 3.0) - 3.5, xs + sx_ * (star_d / 2 - 3.0) + 3.5,
-                          yb - SOLDER_RELIEF, yh, TOP_BASE - 1, zc + 1))
+    # Rev 1.15: wires leave from the SIDE (Alejandro). One slot through the left wall at LED height, open to the top:
+    # both wires are laid in from above through the solder pocket and come straight out the side. No floor drops.
+    blk = blk.cut(box(xs - MOD_W / 2 - 1, xs, yb - SOLDER_RELIEF - 1.0, max(yh, T + 6.0) + 1.0, zc - WIRE_SIDE_DZ, z1 + 1))
     blk = blk.cut(box(xs - hs / 2 - GRACE, xs + hs / 2 + GRACE, yh, y1 - MOD_TAB, zc - hs / 2 - GRACE, z1 + 1))
-    # Rev 1.5 wire path: solder pocket -> side drops -> floor channel (12 x 5 mm, room for 2 wires + a cable clip)
-    # under the heatsink -> out the back, open. A zip-tie bridge on the base holds the wires so they never pull the LED.
-    blk = blk.cut(box(xs - WIRE_CH_W / 2, xs + WIRE_CH_W / 2, yb - SOLDER_RELIEF, y1 + 1, TOP_BASE - 1, TOP_BASE + WIRE_CH_H))
     blk = blk.cut(cyl_y(xs, zc, INS_D, y1 - MOD_TAB - 0.1, y1 + 1))                      # grub insert
     m_ = base.union(blk)
     for x0 in (T - 1, W - T - 10 - 1.0):                        # clear the lid-insert corner bosses (+1 mm)
         m_ = m_.cut(box(x0, x0 + 12.0, 0, T + 11.0, 0, H + 1))
         m_ = m_.cut(box(x0, x0 + 12.0, D - T - 11.0 - MOD_SLIDE, D, 0, H + 1))   # rear bosses too
-    # wire comb behind the module: 2 posts with a 3.4 mm gap, the red/black pair presses in (top lips 0.4 mm)
-    for sx in (-1, 1):
-        x_in, x_out = xs + sx * COMB_GAP / 2, xs + sx * (COMB_GAP / 2 + 3.0)
-        m_ = m_.union(box(min(x_in, x_out), max(x_in, x_out), y1 + 0.5, y1 + 3.0, TOP_BASE - 0.01, TOP_BASE + COMB_H))
-        lip_x0, lip_x1 = (x_in - 0.4, x_in) if sx > 0 else (x_in, x_in + 0.4)
-        m_ = m_.union(box(lip_x0, lip_x1, y1 + 0.5, y1 + 3.0, TOP_BASE + COMB_H - 1.0, TOP_BASE + COMB_H))
     yd = y1 + 4
     for sx in (-1, 1):                                                                    # driver bay rails
         x_in = xs + sx * (drv_w / 2 + C)

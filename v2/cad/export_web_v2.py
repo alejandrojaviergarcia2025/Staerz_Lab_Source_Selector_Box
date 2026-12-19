@@ -243,17 +243,26 @@ def fc_apc_plug(x):
 
 
 def wire_path(xs, yb, star_d, y_out, y_drv, side, dx):
-    """Visual LED wire (Rev 1.5 path): pad in the solder pocket -> side drop -> floor channel under the heatsink ->
-    out the back under the zip-tie bar -> rises at the driver input."""
-    r = 0.8                                        # ~1.6 mm silicone wire
-    xp = xs + side * (star_d / 2 - 3.0)
-    xc = xs + dx
-    yp = yb - 1.5
-    zf = m.TOP_BASE + 1.0 + (1.8 if side > 0 else 0.0)   # pair stacked in the comb gap
-    xc = xs
-    return U(box(xp - r, xp + r, yp - r, yp + r, zf - r, AZ + 2),
-             box(min(xp, xc) - r, max(xp, xc) + r, yp - r, yp + r, zf - r, zf + r),
-             box(xc - r, xc + r, yp - r, y_drv - 0.3, zf - r, zf + r))
+    """Visual LED wire (Rev 1.15): pad in front of the board -> sideways past the board edge -> out the LEFT side
+    slot (behind the box front wall) -> back along the outside of the module -> down to the driver."""
+    r = 0.8
+    red = side > 0
+    xp = xs + side * (star_d / 2 - 1.8)
+    yp = yb - 1.2                                         # in front of the board, in the solder pocket
+    ye = max(yp, m.T + 1.6)                               # behind the front wall before leaving the module
+    xb = xs - star_d / 2 - 1.5                            # past the board edge
+    zw = AZ + (6.0 if red else 2.0)                       # red runs above black (and over the LED)
+    xo = xs - m.MOD_W / 2 - (2.5 if red else 4.3)
+    yr = y_drv + 4
+    zd = m.TOP_BASE + (7.8 if red else 6.0)
+    xe = xs - 12.0
+    return U(box(xp - r, xp + r, yp - r, yp + r, AZ - r, zw + r),
+             box(min(xp, xb) - r, max(xp, xb) + r, yp - r, yp + r, zw - r, zw + r),
+             box(xb - r, xb + r, min(yp, ye) - r, max(yp, ye) + r, zw - r, zw + r),
+             box(xo - r, xb + r, ye - r, ye + r, zw - r, zw + r),
+             box(xo - r, xo + r, ye - r, yr + r, zw - r, zw + r),
+             box(xo - r, xo + r, yr - r, yr + r, zd - r, zw + r),
+             box(xo - r, xe + r, yr - r, yr + r, zd - r, zd + r))
 
 
 def zip_tie(xs, y_out):
@@ -296,7 +305,7 @@ eb, ed = emitter3w(ST[1], AZ, y425)
 add('LED2', 'JH-3V14G45-T2B-M425 emitter + dome', 'st2', '#efe9da', eb.union(ed))
 
 for _xs, _yb, _d, _span, _yd, _st in ((ST[0], yuvb, m.UV_STAR_D, s1, yd1, 'st1'), (ST[1], y425, m.LED_STAR_D, s2, yd2, 'st2')):
-    add('WR' + _st[-1], f'LED wire + (red), port {_st[-1]}: pad → side drop → floor channel → zip tie → driver', _st, '#d62828',
+    add('WR' + _st[-1], f'LED wire + (red), port {_st[-1]}: pad → out the side slot → driver', _st, '#d62828',
         wire_path(_xs, _yb, _d, _span[1], _yd, +1, +1.8))
     add('WK' + _st[-1], f'LED wire − (black), port {_st[-1]}', _st, '#1b1b1b', wire_path(_xs, _yb, _d, _span[1], _yd, -1, -1.8))
 add('TP2', 'Thermal tape 20 mm', 'st2', '#9ad0c2', disc_y(ST[1], AZ, 19, y425 + 1.5, y425 + 1.8))
