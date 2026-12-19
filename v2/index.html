@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source Selector Box v2 — SCOPE CO₂</title>
+<meta name="claude:search" content="Interactive 3D documentation page for a 3D-printed light-source selector box: a UVB LED, a 425 nm LED and a 1392 nm fiber laser feed one sliding fiber probe. You can move the carriage between stations, switch each light path on to see it animated, explode the assembly, and click any part to read what it does. Light page with dark-blue text and orange accents, like an engineering datasheet or product teardown viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--bg:#ffffff;--card:#ffffff;--ink:#14234b;--mut:#4d5a7a;--line:#dfe3ec;--acc:#e8833a;--accd:#b85a16;--uvb:#a855f7;--blu:#5b4bff;--nir:#ef4444}
+:root,:root[data-theme=dark]{color-scheme:only light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}h3{font-size:19px;margin-bottom:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}section{padding:44px 0;border-top:1px solid var(--line)}
+p{max-width:70ch}.mut{color:var(--mut)}code{font-size:.92em;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}button{font:inherit}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{padding:26px 0 10px}header .row{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accd);margin-bottom:8px}
+.kpi{display:flex;flex-wrap:wrap;gap:10px 26px}.kpi div{font-size:13px;color:var(--mut)}.kpi b{display:block;font:700 22px Archivo,sans-serif;color:var(--ink)}
+</style>
+<header class="wrap">
+  <span class="tag">SCOPE CO₂ · Staerz Lab</span>
+  <div class="row">
+    <div><h1>One box, three lights, one probe</h1>
+    <p class="mut" style="margin:10px 0 0">Screw the probe onto the port of the gas you want to measure. The thread centres it, so there’s nothing to align.</p></div>
+    <div class="kpi">
+      <div><b>3</b>SMA905 ports, 50 mm pitch</div>
+      <div><b>210 × 207 × 69</b>mm box</div>
+          </div>
+  </div>
+</header>
+
+<style>
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;margin-top:14px}
+@media(max-width:900px){.viewer{grid-template-columns:minmax(0,1fr)}}
+#stage{position:relative;height:min(64vh,620px);min-height:380px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(#1b2744,#0d1424);overflow:hidden;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#c9d2e6;font-size:14px}
+#hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:#c9d2e6;pointer-events:none}
+#beamtag{position:absolute;right:12px;top:12px;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line);display:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.ctl button,.chip{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:500}
+.ctl button:focus-visible,.chip:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ctl button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);color:var(--accd)}
+.st1[aria-pressed=true]{border-color:var(--uvb)!important;box-shadow:inset 0 0 0 1px var(--uvb)!important;color:var(--uvb)!important}
+.st2[aria-pressed=true]{border-color:var(--blu)!important;box-shadow:inset 0 0 0 1px var(--blu)!important;color:var(--blu)!important}
+.st3[aria-pressed=true]{border-color:var(--nir)!important;box-shadow:inset 0 0 0 1px var(--nir)!important;color:var(--nir)!important}
+.ctl label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);min-height:44px}
+input[type=range]{accent-color:var(--acc);width:130px}
+aside .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+aside h3{margin-top:2px}aside .k{font-size:13px;color:var(--mut)}
+#plist{display:flex;flex-direction:column;gap:4px;margin-top:12px;max-height:330px;overflow:auto;padding-right:4px}
+#plist button{display:flex;gap:8px;align-items:center;text-align:left;min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid transparent;background:none;color:var(--ink);cursor:pointer;font-size:14px}
+#plist button:hover,#plist button.on{border-color:var(--line);background:#f4f6fb}
+#plist i{width:12px;height:12px;border-radius:3px;flex:none}
+#plist .g{font-size:12px;color:var(--mut);margin:8px 0 2px 2px;font-weight:600}
+</style>
+<div class="wrap">
+  <div class="viewer">
+    <div>
+      <div id="stage"><div id="load">Loading 3D model…</div><div id="beamtag"></div><div id="tip" style="position:absolute;pointer-events:none;font-size:13px;padding:4px 8px;border-radius:7px;background:var(--card);border:1px solid var(--line);display:none"></div><div id="hint">Drag to rotate · scroll or pinch to zoom · click a part</div></div>
+      <div class="ctl" role="toolbar" aria-label="Viewer controls">
+        <button class="st1" data-st="1" aria-pressed="false">Probe on port 1 · UVB</button>
+        <button class="st2" data-st="2" aria-pressed="true">Probe on port 2 · 425 nm</button>
+        <button class="st3" data-st="3" aria-pressed="false">Probe on port 3 · 1392 nm</button>
+        <button id="bLight" aria-pressed="true">Light path on</button>
+        <button id="bAll" aria-pressed="false">All 3 paths</button>
+        <button id="bLid" aria-pressed="false">Lid</button>
+        <button id="bXray" aria-pressed="true">See-through box</button>
+        <label>Explode <input id="ex" type="range" min="0" max="100" value="0" aria-label="Explode assembly"></label>
+        <button id="bReset">Reset view</button>
+      </div>
+      <div class="ctl" role="toolbar" aria-label="Zoom to">
+        <span style="font-size:14px;color:var(--mut)">Zoom to:</span>
+        <button data-f="all" aria-pressed="true">Whole box</button>
+        <button data-f="s1">Port 1</button>
+        <button data-f="s2">Port 2</button>
+        <button data-f="s3">Port 3</button>
+        <button data-f="rear">Laser bay</button>
+        <button data-f="panel">Back panel</button>
+      </div>
+    </div>
+    <aside>
+      <div class="card" aria-live="polite">
+        <span class="k" id="iGroup">Selected</span>
+        <h3 id="iName">Click any part</h3>
+        <div id="iSize" class="k" style="margin-top:4px"></div>
+        <p id="iText" class="mut" style="margin:6px 0 0;font-size:15px">Pick a port, or click any part to see what it is. The light colours are just for show: UVB and 1392 nm are invisible.</p>
+        <div class="ctl" style="margin-top:8px"><button id="bIso" aria-pressed="false" disabled>Show only this part</button></div>
+        <div id="plist"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.steps div::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font:700 15px Archivo,sans-serif;margin-bottom:8px}
+.steps b{display:block;margin-bottom:4px}.steps p{margin:0;font-size:15px;color:var(--mut)}
+</style>
+
+<style>
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;border-top:5px solid var(--c)}
+.pc h3{color:var(--c)}.pc dl{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:6px 10px;margin:10px 0 12px;font-size:14px}.pc dt{color:var(--mut)}.pc dd{margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.flow span{padding:4px 8px;border-radius:7px;background:#f2f4f9}.flow em{font-style:normal;color:var(--c)}
+.pc button{margin-top:12px;min-height:40px;border-radius:9px;border:1px solid var(--c);background:none;color:var(--c);padding:0 12px;cursor:pointer;font-weight:600}
+</style>
+<style>
+.hold{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.hold>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;border-top:5px solid var(--c)}
+.hold ol{margin:10px 0 0;padding-left:20px;display:grid;gap:7px;font-size:15px}.hold li::marker{color:var(--c);font-weight:700}
+.hold .note{font-size:13px;color:var(--mut);margin-top:10px}
+</style>
+<section><div class="wrap">
+  <h2>How each port is built</h2>
+  <figure style="margin:0 0 18px;background:#fbfbfd;border:1px solid var(--line);border-radius:14px;overflow:hidden">
+    <img src="overview.png?v=1913" alt="Box overview: the 3 modules centred at the front, laser driver and RS-485 adapter at the back, fiber tray on top" style="display:block;width:100%;height:auto">
+    <figcaption class="mut" style="font-size:13px;padding:8px 14px">The 3 modules centred at the front, the laser driver and RS-485 adapter at the back, the fiber tray on top. The fan sits on the rear lid (not shown).</figcaption>
+  </figure>
+  <div class="two" style="margin-bottom:18px">
+    <figure style="margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="wire_path.png?v=1911" alt="Side section of the 425 nm module: the LED pressed onto the gold piece" style="display:block;width:100%;height:auto"><figcaption class="mut" style="font-size:13px;padding:8px 14px">Inside an LED module: the LED is pushed against the gold piece, and the wires run along the floor channel.</figcaption></figure>
+    <figure style="margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="tray.png?v=1911" alt="Coil tray from above with the fiber slot and open centre" style="display:block;width:100%;height:auto"><figcaption class="mut" style="font-size:13px;padding:8px 14px">The fiber comes up through the slot, coils around, and goes back down the same slot to port 3.</figcaption></figure>
+  </div>
+  <div class="hold">
+    <div style="--c:var(--uvb)"><h3>Port 1 · UVB LED</h3><ol>
+      <li>Screw the gold piece onto the front of M1 (4× M2 × 4).</li>
+      <li>Stick the LED board to its pusher block (or heatsink) with thermal tape and drop it in. The cable goes out its slot in the back.</li>
+      <li>Turn the back grub until the LED touches the gold, then ¼ turn more.</li>
+      <li>Slide M1 into its bay and fix it with 3 M3 screws from below.</li></ol>
+      <p class="note">You run it at 0.145 A, which is right at its limit. Check that it doesn’t get hot.</p></div>
+    <div style="--c:var(--blu)"><h3>Port 2 · 425 nm LED</h3><ol>
+      <li>Same as port 1, with 4× M2 × 6 and the aluminium heatsink.</li>
+      <li>The cable goes out its own slot in the back to the bench supply.</li></ol>
+      <p class="note">At 0.665 A it needs the aluminium heatsink: the printed block would soften.</p></div>
+    <div style="--c:var(--nir)"><h3>Port 3 · laser</h3><ol>
+      <li>Screw the laser fiber (FC) onto the SMA → FC adapter.</li>
+      <li>Push the adapter into M3 and tighten the 2 grubs.</li>
+      <li>Run the fiber through the partition, under the tray and up through its slot, then coil it.</li>
+      <li>Slide M3 into its bay and screw it down.</li></ol>
+      <p class="note">Don’t bend the fiber tighter than 20 mm.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>The three light paths</h2>
+  <p class="mut" style="margin-top:-4px">Each port has its own source and detector. "Show in 3D" puts the probe there.</p>
+  <div class="paths" id="paths"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;align-items:start}
+.al{list-style:none;padding:0;margin:0;display:grid;gap:10px}.al li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.al .ax{font:800 18px Archivo,sans-serif;color:var(--acc);text-align:center;padding-top:2px}.al b{display:block}.al span{font-size:15px;color:var(--mut)}
+</style>
+<section><div class="wrap two">
+  <div>
+    <h2>Changing ports</h2>
+    <ul class="al">
+      <li><div class="ax">1</div><div><b>Turn the source off</b><span>Supply output off, or laser current to 0.</span></div></li>
+      <li><div class="ax">2</div><div><b>Move the probe</b><span>Turn only the nut, finger-tight. Cap the port you leave.</span></div></li>
+      <li><div class="ax">3</div><div><b>Turn it back on</b><span>Give the LED 10–15 min before taking a reference.</span></div></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Power</h2>
+    <p class="mut" style="margin-top:-4px">The LEDs run straight from the bench power supply (KIPRIM DC310S) in constant-current mode. Set the current first, then turn the output on.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Port</th><th>Current</th><th>Supply</th></tr></thead>
+      <tbody>
+        <tr><td>1 · UVB LED</td><td>0.145 A</td><td>Bench supply, CC</td></tr>
+        <tr><td>2 · 425 nm LED</td><td>0.665 A, with aluminium heatsink</td><td>Bench supply, CC</td></tr>
+        <tr><td>3 · 1392 nm laser</td><td>50 mA (under 100), set in the PC software</td><td>Its own 5 V adapter</td></tr>
+      </tbody>
+    </table></div>
+    <p class="mut" style="font-size:14px">Before you switch LEDs, lower the current. 0.665 A into the UVB LED would burn it out.</p>
+  </div>
+</div></section>
+
+<style>
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.safe div{border-left:5px solid var(--c);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0}
+.safe b{display:block;color:var(--c)}.safe span{font-size:15px;color:var(--mut)}
+</style>
+<style>
+.fit .scroll table td:nth-child(4){font-weight:600}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#e7f6ec;color:#1d6b38}
+</style>
+
+
+<section><div class="wrap">
+  <h2>Safety</h2>
+  <div class="safe">
+    <div style="--c:var(--uvb)"><b>UVB</b><span>Burns skin and eyes, and you can’t see it. Keep the box closed and wear UV glasses.</span></div>
+    <div style="--c:var(--blu)"><b>425 nm</b><span>Very bright at 0.665 A. Don’t stare into it.</span></div>
+    <div style="--c:var(--nir)"><b>1392 nm laser</b><span>Invisible. Wear laser glasses and set the current to 0 before switching off.</span></div>
+    <div style="--c:var(--acc)"><b>Current</b><span>Check red goes to + and the current is set before turning the output on.</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap two">
+  <div>
+    <h2>Parts to print</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Part</th><th>What it is</th><th>Print</th></tr></thead>
+      <tbody id="bomP"></tbody>
+    </table></div>
+  </div>
+  <div>
+    <h2>Still to measure</h2>
+    <p class="mut" style="margin-top:-4px">Quick checks before putting it together. You can print now.</p>
+    <ul class="al" id="todo"></ul>
+  </div>
+</div></section>
+
+<footer class="wrap" style="padding:26px 18px 40px;font-size:13px;color:var(--mut)">© 2026 Colorado School of Mines — Staerz Lab.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const INFO={
+A1:['Enclosure','One printed piece, 210 × 207 × 69 mm. Front bay: a window for each module with 1 mm of room on every side, 2 guide rails (also 1 mm each side), labels on top. The 3 ports are centred across the box. Open partition with 3 windows of 40 mm. Rear bay: laser driver pads, USB–RS485 cradle, coil-tray posts, 2 air-intake slots on the left side and the back panel.'],
+A2:['Enclosure','One-piece lid. 2 big vents with a light baffle over the 425 nm LED only (none over the UVB port), and the fan hole over the laser driver. Engraved "UVB KEEP CLOSED" and "LASER 1392 nm".'],
+PRB:['Probe','Avantes UV-Vis reflection probe, 7 × 400 µm, NA 0.22, SMA905. Its nut screws onto the gold piece’s thread (about 8 mm free in front of the module face) and the ferrule enters the gold through-bore.'],
+SMA1:['Port 1 · SO₂','Gold receptacle #1 (measured: flange 12.6–12.8, total 14.36, neck Ø4.58). Screwed on the face of M1: 13.3 square pocket 1 mm deep, Ø5.6 neck hole, 4× M2 × 4 into pilots slotted for pitch 8.4–9.8.'],
+M1:['Port 1 · SO₂','UVB LED module. Gold piece screwed on its face. The LED board slides in a centring bore (0.25 mm/side, ±0.8 mm) and is pushed onto the gold neck by the rear grub. Solder pocket, 7 mm side drops, 12 × 5 floor channel, wire comb, LM317 rails.'],
+UVBB:['Port 1 · SO₂','UVB aluminium board, Ø15.60 measured (15.35 across the notches). Centring bore Ø16.1.'],
+UVBL:['Port 1 · SO₂','UVB LED 290–300 nm, 1 W, 3535 with a flat quartz window, 5–7 V. 20 mA for the first test, 50–100 mA in use, never > 150 mA. Pressed directly onto the gold neck.'],
+TP1:['Port 1 · SO₂','Thermal tape between the board and the heatsink. No glue on the optics.'],
+HS1:['Port 1 · SO₂','Printed pusher block 20 × 20 × 10 (or an aluminium heatsink of the same size). It pushes board → LED → gold neck.'],
+GRB1:['Port 1 · SO₂','M3 × 8 grub in a heat-set insert: pushes the pusher/heatsink, board and LED forward onto the gold neck. About ¼ turn after contact.'],
+DRV1:['Port 1 · SO₂','Optional LM317 current driver. You don’t need it while the bench supply sets the current; the bay is there if the LED ever runs from a fixed voltage.'],
+SMA2:['Port 2 · NO₂','Gold receptacle #2, screwed on the face of M2 with 4× M2 × 6.'],
+M2M:['Port 2 · NO₂','425 nm LED module: same principle as M1, sized for the 19.25 mm star, the 25 × 25 × 20 aluminium heatsink (needed at 0.665 A).'],
+STAR:['Port 2 · NO₂','Hex star MCPCB, Ø19.25 measured, 1.5 mm. Centring bore Ø19.75.'],
+LED2:['Port 2 · NO₂','LEDGUHON JH-3V14G45-T2B-M425: 420–425 nm, VF 3.2–3.6 V, IF 700 mA max (1000 mA peak), 3 W. The lens tip sits 0.3 mm behind the gold neck tip (measured stack 12.66 mm).'],
+TP2:['Port 2 · NO₂','Thermal tape 20 mm.'],
+HS2:['Port 2 · NO₂','Printed pusher block 25 × 25 × 20 (or an aluminium heatsink). With plastic, keep ≤ 350 mA.'],
+GRB2:['Port 2 · NO₂','M3 × 8 grub: presses the 425 nm stack onto the gold neck.'],
+DRV2:['Port 2 · NO₂','Optional Mean Well LDD-700H. Not needed while the bench supply sets the current.'],
+BH3:['Port 3 · H₂O','SMA905 → FC hybrid adapter (silver; any body up to Ø14 works). The probe screws onto its SMA end outside, and the laser pigtail’s FC/APC onto its FC end inside. The fibers meet inside the adapter, so its position in the box does not affect alignment.'],
+PLG:['Port 3 · H₂O','FC/APC connector at the end of the laser’s SM pigtail. The 8° APC face meets the flat SMA probe face: a small loss, but the light still fits the probe’s NA 0.22.'],
+GRB3:['Port 3 · H₂O','2× M3 × 12 grub screws in heat-set inserts, pressing the adapter body. Two positions, so a short body is still caught.'],
+M3G:['Port 3 · H₂O','Port-3 module: nose with an Ø14.6 bore for the SMA → FC adapter + 2 grub inserts, then 2 cradles for the pigtail.'],
+CRD:['Port 3 · H₂O','Laser SM pigtail (Ø0.9): from M3, through the open partition, under the tray and up through the tray slot.'],
+A6:['Rear bay · laser','Coil tray, 38 mm above the driver pads. Coil channel Ø84–100 with 3 mm walls, open centre (the laser is visible), bigger rear window, and a 12 × 30 slot: the pigtail goes up through it to the coil and back down to port 3.'],
+COIL:['Rear bay · laser','Extra length of the laser’s SM pigtail, coiled on the tray (R ≈ 45 mm ≥ 20 mm).'],
+LDB:['Rear bay · laser','LD-DRV-2601-V1-TYPE1 butterfly driver (current + TEC, RS-485, 5 V). Red frame about 118 × 86 mm on 4 flat 16 × 16 pads (VHB, or drill on assembly).'],
+ZIF:['Rear bay · laser','Zero-insertion-force socket for the 14-pin butterfly package.'],
+LAS:['Rear bay · laser','BeamQ BFLD-1392-10SM-FA, 1392.5 nm DFB. Factory test: λp 1393.00 nm, Io 50.12 mA, Ith 10.89 mA, ≥ 10 mW, SMSR 49.8 dB, TEC 25 °C. Keep it below 100 mA, and the pigtail at R ≥ 20 mm.'],};
+Object.assign(INFO,{CB1:['Port 1 · SO₂','UVB LED cable: through the partition, along the left side and out the small back slot to the bench supply.'],CB2:['Port 2 · NO₂','425 nm LED cable: out its own back slot to the bench supply.'],FAN:['Rear bay · laser','40 × 40 × 10 mm 5 V fan on top of the rear lid, blowing out. It pulls fresh air in through the 2 side slots and across the laser driver. Power it from the laser’s 5 V adapter.'],M2F1:['Port 1 · SO₂','4× M2 × 4 self-tapping screws: gold flange onto the face of M1.'],M2F2:['Port 2 · NO₂','4× M2 × 6 self-tapping screws: gold flange onto the face of M2.'],RS485:['Rear bay · laser','LINGFEI USB–RS485 adapter (about 92 × 33 × 20), inside on 2 rails right of the driver. USB cable out through the back-wall notch; 4 wires to the driver.'],WR1:['Port 1 · SO₂','LED + (red): pad → side drop → floor channel → wire comb → LM317.'],WK1:['Port 1 · SO₂','LED − (black).'],WR2:['Port 2 · NO₂','LED + (red) → LDD-700H.'],WK2:['Port 2 · NO₂','LED − (black).']});
+const GROUPS={enclosure:'Enclosure',lid:'Enclosure',probe:'Probe',st1:'Port 1 · SO₂ · UVB',st2:'Port 2 · NO₂ · 425 nm',st3:'Port 3 · H₂O · 1392 nm',rear:'Rear bay · laser',power:'Power · LEDs (KIPRIM input)'};
+const EXP={A2:[0,0,80],PRB:[0,-40,0],SMA1:[0,-18,0],SMA2:[0,-18,0],M1:[0,34,0],M2M:[0,34,0],
+UVBB:[0,40,30],UVBL:[0,40,30],TP1:[0,48,38],HS1:[0,56,46],GRB1:[0,70,30],DRV1:[0,34,16],STAR:[0,40,30],LED2:[0,40,30],TP2:[0,48,38],HS2:[0,58,46],GRB2:[0,80,30],DRV2:[0,34,16],
+BH3:[0,-18,0],PLG:[0,22,0],M3G:[0,30,0],GRB3:[0,30,24],CRD:[0,30,0],A6:[0,0,50],COIL:[0,0,58],LAS:[0,0,36],ZIF:[0,0,22],LDB:[0,0,10],FAN:[0,0,30]};
+const FOCUS={all:null,s1:[55,10,30,1],s2:[105,10,30,1],s3:[155,10,30,1],rear:[105,150,25,1.6],panel:[80,207,30,1.0]};
+const PATHS=[
+ {st:1,c:'#a855f7',t:'Port 1 · SO₂',gas:'SO₂, strong band 280–320 nm',src:'UVB LED 290–300 nm, 1 W 3535, flat quartz window, 15.6 mm board',drv:'Bench supply in constant current, 0.145 A',det:'AvaSpec-ULS2048XL+-EVO (200–871 nm)',flow:['bench supply 0.145 A','UVB LED','gold bore','probe 6×400 µm','gas cell','read fiber','AvaSpec']},
+ {st:2,c:'#5b4bff',t:'Port 2 · NO₂',gas:'NO₂, 400–500 nm',src:'LEDGUHON JH-3V14G45-T2B-M425, 420–425 nm, 3 W',drv:'Bench supply in constant current, 0.665 A',det:'AvaSpec-ULS2048XL+-EVO',flow:['bench supply 0.665 A','425 nm LED','gold bore','probe','gas cell','read fiber','AvaSpec']},
+ {st:3,c:'#ef4444',t:'Port 3 · H₂O',gas:'H₂O line at 1392 nm',src:'BFLD-1392-10SM-FA DFB, λp 1393.00 nm, ≥ 10 mW',drv:'LD-DRV-2601 TYPE1, RS-485, 50 mA (< 100 mA), TEC 25 °C',det:'PDA10CS-EC InGaAs (900–1700 nm) via AD3; the AvaSpec cannot see 1392 nm',flow:['5 V','driver + TEC','laser','SM pigtail','tray slot + coil','open partition','SMA → FC adapter (M3)','probe','gas cell','PDA10CS-EC']}];
+const BOMP=[['A1','Enclosure 210 × 207 × 69, one piece','Upright, open top up, about 9–10 h, 4 walls'],['A2','Lid, one piece','Plate down'],['M1 + pusher','UVB LED module + 20 × 20 × 10 pusher (plates/ file)','Base down, flat'],['M2 + pusher','425 nm LED module + 25 × 25 × 20 pusher (plates/ file)','Base down, flat'],['M3','Port-3 module: SMA→FC adapter bore + pigtail cradles','Base down; 2 M3 inserts from the top'],['A6','Fiber coil tray (slot, open centre)','Flat'],['ONE PLATE','M1 + M2 + both pushers in one STL (163 × 77 mm)','Open, slice, print']];
+const TODO=[['Gold piece hole','Hold it up to a lamp: you should see a clean round hole.'],['Laser driver height','Measure it. There’s room for up to 38 mm.'],['SMA → FC adapter','Buy or borrow one for port 3.'],['Heatsink for 425 nm','An aluminium heatsink 25 × 25 × 20 mm, because it runs at 0.665 A.'],['Screws','8× M2 (4 short, 4 long), M3 inserts, M3 screws and grubs, thermal tape.']];
+
+document.getElementById('paths').innerHTML=PATHS.map(p=>`<div class="pc" style="--c:${p.c}"><h3>${p.t}</h3><dl><dt>Gas band</dt><dd>${p.gas}</dd><dt>Source</dt><dd>${p.src}</dd><dt>Driver</dt><dd>${p.drv}</dd><dt>Detector</dt><dd>${p.det}</dd></dl><div class="flow">${p.flow.map((f,i)=>`<span>${f}</span>${i<p.flow.length-1?'<em>→</em>':''}`).join('')}</div><button data-go="${p.st}">Show in 3D</button></div>`).join('');
+document.getElementById('bomP').innerHTML=BOMP.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+document.getElementById('todo').innerHTML=TODO.map((t,i)=>`<li><div class="ax">${i+1}</div><div><b>${t[0]}</b><span>${t[1]}</span></div></li>`).join('');
+
+const stage=document.getElementById('stage'),load=document.getElementById('load');
+let renderer,scene,camera,controls,root,meta,parts={},carriageObjs=[],beams={},cur=2,target=2,carX=0,light=true,all=false,exT=0,sel=null,clock=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function b64(s,T){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)}
+function stripes(col){const c=document.createElement('canvas');c.width=64;c.height=4;const g=c.getContext('2d');g.fillStyle=col;g.globalAlpha=.35;g.fillRect(0,0,64,4);g.globalAlpha=1;g.fillRect(0,0,22,4);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+function tube(pts,r,col,len){const cv=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'centripetal');const tx=stripes(col);tx.repeat.set(Math.max(2,cv.getLength()/len),1);
+  const m=new THREE.Mesh(new THREE.TubeGeometry(cv,Math.max(40,pts.length*24),r,10,false),new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:.95,depthWrite:false}));m.userData.tx=tx;return m}
+function glow(p,col,s){const g=new THREE.Mesh(new THREE.SphereGeometry(s,20,14),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.55,depthWrite:false}));g.position.set(...p);return g}
+
+function buildBeams(){
+  const M=meta,AZ=M.AZ,tip=M.PW-M.BL;
+  const probeOut=(x,dy)=>[[x,M.FB,AZ],[x,tip+dy,AZ],[x,-30+dy,AZ],[x,-60+dy,AZ],[x,-72+dy,AZ-4],[x,-85+dy,AZ-16]];
+  const mk=(st,col,src)=>{const g=new THREE.Group();const x=M.ST[st-1];
+    g.add(glow([x,src,AZ],col,3.6));
+    g.add(tube(probeOut(x,0),1.5,col,8));return g};
+  beams[1]=mk(1,'#a855f7',M.u0-1.6);
+  beams[2]=mk(2,'#5b4bff',M.l0-2.5);
+  const g=new THREE.Group(),x3=M.ST[2],col='#ef4444';
+  const las=M.laser;g.add(glow(las,col,5));
+  g.add(tube([las,[M.ox+50,M.oy-2,M.zt+2],[M.xc+30,M.yc-20,M.zt+3.7]],1.0,col,7));
+  const coil=[];const R=45.3;for(let k=0;k<=20;k++){const a=-0.2+k/20*Math.PI*2;coil.push([M.xc+R*Math.cos(a),M.yc+R*Math.sin(a),M.zt+3.7])}
+  g.add(tube([[M.xc+30,M.yc-20,M.zt+3.7],...coil.slice(1),[M.xc+10,M.yc-R-2,M.zt+5],[x3-6,M.D+12,M.zt+3],[x3,M.D+4,AZ+3],[x3,M.D-10,AZ],[x3,50,AZ],[x3,20,AZ],[x3,M.PW-M.BL+1,AZ]],1.0,col,9));
+  g.add(tube(probeOut(x3,0),1.5,col,8));
+  beams[3]=g;
+  for(const k in beams){beams[k].visible=false;root.add(beams[k])}
+}
+function init(data){
+  meta=data.meta;
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));stage.prepend(renderer.domElement);
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(38,1,1,4000);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8892a6,.95));const d=new THREE.DirectionalLight(0xffffff,.75);d.position.set(200,400,300);scene.add(d);const d2=new THREE.DirectionalLight(0xffffff,.3);d2.position.set(-300,150,-200);scene.add(d2);
+  root=new THREE.Group();root.rotation.x=-Math.PI/2;root.position.set(-85,-28,120);scene.add(root);
+  const list=document.getElementById('plist');let lastG='';
+  data.parts.forEach(p=>{
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(b64(p.v,Float32Array),3));g.setIndex(new THREE.BufferAttribute(b64(p.i,Uint32Array),1));g.computeVertexNormals();
+    const mat=new THREE.MeshStandardMaterial({color:p.color,roughness:.65,metalness:p.id==='SMA'||p.id==='PLG'||p.id.startsWith('HS')?.55:.05,transparent:false,opacity:1,side:THREE.DoubleSide});
+    const mesh=new THREE.Mesh(g,mat);mesh.userData=p;root.add(mesh);parts[p.id]=mesh;if(p.carriage)carriageObjs.push(mesh);
+    const gn=GROUPS[p.group];if(gn!==lastG){list.insertAdjacentHTML('beforeend',`<div class="g">${gn}</div>`);lastG=gn}
+    list.insertAdjacentHTML('beforeend',`<button data-id="${p.id}"><i style="background:${p.color}"></i>${p.name}</button>`);
+  });
+  buildBeams();
+  controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,0,0);
+  reset();resize();new ResizeObserver(resize).observe(stage);
+  load.remove();setXray(true);setLid(false);setStation(2,true);
+  renderer.domElement.addEventListener('pointerdown',e=>{renderer.domElement._d=[e.clientX,e.clientY]});
+  const tip=document.getElementById('tip');
+  renderer.domElement.addEventListener('pointermove',e=>{if(e.buttons){tip.style.display='none';return}const r=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);const rc=new THREE.Raycaster();rc.setFromCamera(v,camera);const h=rc.intersectObjects(Object.values(parts).filter(m=>m.visible&&m.userData.id!=='A1'&&m.userData.id!=='A2'),false);if(h.length){const p=h[0].object.userData;tip.textContent=p.name+' · '+p.size.join('×')+' mm';tip.style.left=Math.min(e.clientX-r.left+14,r.width-260)+'px';tip.style.top=(e.clientY-r.top+14)+'px';tip.style.display='block'}else tip.style.display='none'});
+  renderer.domElement.addEventListener('pointerleave',()=>tip.style.display='none');
+  renderer.domElement.addEventListener('pointerup',e=>{const s=renderer.domElement._d;if(!s||Math.hypot(e.clientX-s[0],e.clientY-s[1])>5)return;pick(e)});
+  requestAnimationFrame(loop);
+}
+function reset(){camera.position.set(250,230,300);controls.target.set(0,0,0);controls.update()}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+function setXray(on){document.getElementById('bXray').setAttribute('aria-pressed',on);for(const k of ['A1','A2']){const mt=parts[k].material;mt.opacity=on?(k==='A1'?.28:.3):1;mt.transparent=on;mt.depthWrite=!on;mt.needsUpdate=true}}
+function setLid(on){document.getElementById('bLid').setAttribute('aria-pressed',on);parts.A2.visible=on}
+function setStation(n,instant){target=n;document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.st===n));if(instant||reduce){cur=n;carX=meta.ST[n-1]-meta.ST[1]}updBeams()}
+function updBeams(){
+  const arrived=Math.abs(carX-(meta.ST[target-1]-meta.ST[1]))<0.6;
+  for(const k in beams){const on=light&&(all?true:(+k===target&&arrived));beams[k].visible=on;
+  }
+  const tag=document.getElementById('beamtag');const P=PATHS[target-1];
+  if(light&&!all&&arrived){tag.style.display='block';tag.style.color=P.c;tag.textContent=P.t+(target===2?' · 425 nm (violet-blue)':target===1?' · UVB, false colour':' · 1392 nm IR, false colour')}
+  else if(light&&all){tag.style.display='block';tag.style.color='var(--ink)';tag.textContent='All three paths (false colour)'}else tag.style.display='none';
+}
+function applyExplode(){
+  for(const id in parts){const o=EXP_OFF(id);parts[id].position.set(o[0],o[1],o[2])}
+  for(const k in beams){beams[k].position.set(0,0,0)}
+  const off=exT>0.02||iso;if(off){for(const k in beams)beams[k].visible=false;document.getElementById('beamtag').style.display='none'}else updBeams();
+}
+function pick(e){
+  const r=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+  const rc=new THREE.Raycaster();rc.setFromCamera(v,camera);
+  const hits=rc.intersectObjects(Object.values(parts).filter(m=>m.visible&&m.userData.id!=='A1'&&m.userData.id!=='A2'),false);
+  select(hits.length?hits[0].object.userData.id:null);
+}
+function select(id){
+  sel=id;document.querySelectorAll('#plist button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+  for(const k in parts){const m=parts[k];if(k==='A1'||k==='A2')continue;const f=!id||k===id;m.material.opacity=f?1:.22;m.material.transparent=!f;m.material.depthWrite=f;m.material.needsUpdate=true;m.material.emissive=new THREE.Color(k===id?0x3a1c00:0x000000)}
+  const n=document.getElementById('iName'),t=document.getElementById('iText'),g=document.getElementById('iGroup');
+  if(!id){document.getElementById('iSize').textContent='';document.getElementById('bIso').disabled=true;if(iso)setIso(false);g.textContent='Selected';n.textContent='Click any part';t.textContent='Pick a port, or click any part to see what it is. The light colours are just for show: UVB and 1392 nm are invisible.';return}
+  const p=parts[id].userData;g.textContent=INFO[id][0];n.textContent=p.name;t.textContent=INFO[id][1];
+  document.getElementById('iSize').textContent='Size: '+p.size.join(' × ')+' mm (X × Y × Z)';
+  document.getElementById('bIso').disabled=false;
+}
+let iso=false;
+function setIso(on){iso=on&&!!sel;const b=document.getElementById('bIso');b.setAttribute('aria-pressed',iso);b.textContent=iso?'Show everything':'Show only this part';
+  for(const k in parts){const m=parts[k];m.visible=iso?k===sel:(k!=='A2'||document.getElementById('bLid').getAttribute('aria-pressed')==='true')}
+  for(const k in beams)beams[k].visible=false;if(!iso)updBeams();
+  if(iso){const m=parts[sel],c=m.userData.c,sz=Math.max(...m.userData.size);flyTo([c[0]+EXP_OFF(sel)[0],c[1]+EXP_OFF(sel)[1],c[2]+EXP_OFF(sel)[2]],Math.max(30,sz*2.4))}}
+function EXP_OFF(id){const e=EXP[id]||[0,0,0],c=parts[id].userData.carriage,cx=c?carX:0,cy=0;return [e[0]*exT+cx,e[1]*exT+cy,e[2]*exT]}
+function cad(p){return root.localToWorld(new THREE.Vector3(...p))}
+function flyTo(p,dist){const t=cad(p);const dir=camera.position.clone().sub(controls.target).normalize();controls.target.copy(t);camera.position.copy(t.clone().add(dir.multiplyScalar(dist)));controls.update()}
+function loop(){
+  requestAnimationFrame(loop);clock+=1/60;
+  const tx=meta.ST[target-1]-meta.ST[1];if(Math.abs(carX-tx)>0.01){carX+=(tx-carX)*(reduce?1:.08);applyExplode()}
+  if(!reduce)for(const k in beams)if(beams[k].visible)beams[k].traverse(o=>{if(o.userData&&o.userData.tx)o.userData.tx.offset.x-=0.02;if(o.geometry&&o.geometry.type==='SphereGeometry')o.material.opacity=.4+.2*Math.sin(clock*4)});
+  controls.update();renderer.render(scene,camera);
+}
+
+document.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{all=false;document.getElementById('bAll').setAttribute('aria-pressed',false);setStation(+b.dataset.st)}));
+document.getElementById('paths').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;all=false;light=true;document.getElementById('bLight').setAttribute('aria-pressed',true);document.getElementById('bAll').setAttribute('aria-pressed',false);document.getElementById('ex').value=0;exT=0;setStation(+b.dataset.go);stage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+document.getElementById('bLight').addEventListener('click',e=>{light=!light;e.currentTarget.setAttribute('aria-pressed',light);updBeams()});
+document.getElementById('bAll').addEventListener('click',e=>{all=!all;if(all)light=true;e.currentTarget.setAttribute('aria-pressed',all);document.getElementById('bLight').setAttribute('aria-pressed',light);updBeams()});
+document.getElementById('bLid').addEventListener('click',e=>setLid(e.currentTarget.getAttribute('aria-pressed')!=='true'));
+document.getElementById('bXray').addEventListener('click',e=>setXray(e.currentTarget.getAttribute('aria-pressed')!=='true'));
+document.getElementById('ex').addEventListener('input',e=>{exT=e.target.value/100;applyExplode()});
+document.getElementById('bReset').addEventListener('click',()=>{reset();select(null);document.getElementById('ex').value=0;exT=0;applyExplode()});
+document.getElementById('bIso').addEventListener('click',()=>setIso(!iso));
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=FOCUS[b.dataset.f];if(!f){reset();return}flyTo([f[0],f[1],f[2]],150*f[3]);if(b.dataset.f.startsWith('s')){all=false;setStation(+b.dataset.f[1])}}));
+document.getElementById('plist').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)select(sel===b.dataset.id?null:b.dataset.id)});
+
+fetch('meshes.json').then(async r=>{
+  const total=+r.headers.get('Content-Length')||0,rd=r.body.getReader();let got=0,chunks=[];
+  for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;load.textContent=`Loading 3D model… ${(got/1e6).toFixed(1)} MB${total?' of '+(total/1e6).toFixed(1)+' MB':''}`}
+  const all_=new Uint8Array(got);let o=0;for(const c of chunks){all_.set(c,o);o+=c.length}
+  init(JSON.parse(new TextDecoder().decode(all_)));
+}).catch(err=>{load.textContent='Could not load the 3D model ('+err.message+')'});
+}
+</script>
+</body>
+</html>

@@ -1,4 +1,8 @@
-# Staerz Lab — 3-Source Selector Box → Avantes SMA905 Probe (Rev 0.2, PRELIMINARY dimensions)
+# Staerz Lab — 3-Source Selector Box → Avantes SMA905 Probe
+
+> **Current design: v2 (SO₂ / NO₂ / H₂O)** → see [`v2/`](v2/) · live page: https://alejandrojaviergarcia2025.github.io/Staerz_Lab_Source_Selector_Box/v2/
+>
+> Everything below is the older v1 (Rev 0.2).
 
 **Live documentation:** https://alejandrojaviergarcia2025.github.io/Staerz_Lab_Source_Selector_Box/
 
