@@ -164,8 +164,8 @@ def butterfly14(x0, y0, z0):
     body = box(bx0, bx0 + 20.8, y0, y0 + 12.7, z0, z0 + 8.17)
     tabs = box(x0, x0 + 29.97, y0 + 2.5, y0 + 10.2, z0, z0 + 1.0).cut(U(cyl_z(x0 + 2.0, y0 + 6.35, 2.6, z0 - 1, z0 + 2),
                                                                         cyl_z(x0 + 27.97, y0 + 6.35, 2.6, z0 - 1, z0 + 2)))
-    pins = U(*[box(bx0 + 2.78 + k * 2.54 - 0.25, bx0 + 2.78 + k * 2.54 + 0.25, yy, yy + 4, z0 + 2.2, z0 + 2.6)
-               for k in range(7) for yy in (y0 - 4, y0 + 12.7)])
+    pins = U(*[box(bx0 + 2.78 + k * 2.54 - 0.25, bx0 + 2.78 + k * 2.54 + 0.25, yy, yy + 6, z0 + 2.2, z0 + 2.6)
+               for k in range(7) for yy in (y0 - 6, y0 + 12.7)])
     nose = cq.Workplane("YZ", origin=(bx0 + 20.8, 0, 0)).center(y0 + 6.35, z0 + 4.5).circle(2.9).extrude(5)
     boot = cq.Workplane("YZ", origin=(bx0 + 25.8, 0, 0)).center(y0 + 6.35, z0 + 4.5).circle(1.6).extrude(14)
     return U(body, tabs, pins, nose, boot)
@@ -348,26 +348,36 @@ add('USB', 'USB cable (out the back notch)', 'rear', '#d9dde3', cyl_y(_rx, _rz +
 # butterfly laser between them, a few ICs, white RS-485 lead, 5 V power lead.
 add('LDF', 'Laser driver red base plate (118 × 86, tape)', 'rear', '#c0392b',
     box(ox, ox + m.DRV_BOARD[0], oy, oy + m.DRV_BOARD[1], FL + 5, FL + 8))
+# Rev 1.17: driver layout read from Alejandro's top photo of the board, scaled to the 118 x 86 frame (tape).
+# Photo is portrait: px = mm from the photo's left edge (0..86), py = mm from the photo's top (0..118).
+# In the box the board is turned 90 deg clockwise (ZIF end on the left, as in the tape photo):
+#   box x = ox + 118 - py,  box y = oy + 86 - px.
+_BL, _BW = m.DRV_BOARD
+def _pr(px0, px1, py0, py1, z0, z1):
+    return box(ox + _BL - py1, ox + _BL - py0, oy + _BW - px1, oy + _BW - px0, z0, z1)
+_zp = FL + 10.1                                                       # top of the green PCB
 add('LDB', 'LD-DRV-2601 driver PCB (green)', 'rear', '#1f7a3a',
-    box(ox + 3, ox + m.DRV_BOARD[0] - 3, oy + 3, oy + m.DRV_BOARD[1] - 3, FL + 8.5, FL + 10.1).union(
-    box(ox + 4, ox + 6, oy + 4, oy + 6, FL + 8, FL + 8.5)))
-_lx, _ly, _lz = ox + 16, oy + m.DRV_BOARD[1] - 34, FL + 10.1          # butterfly near the back-left, as in the photo
+    box(ox + 2.5, ox + _BL - 2.5, oy + 2.5, oy + _BW - 2.5, FL + 8.5, _zp).cut(_pr(26, 46, 78, 119, FL + 8, _zp + 1)).cut(_pr(34, 42, 60, 80, FL + 8, _zp + 1)).cut(U(*[cyl_z(x_, y_, 4.6, FL + 8, _zp + 1) for x_ in (ox + 4, ox + _BL - 4) for y_ in (oy + 4, oy + _BW - 4)])))
+add('LTP', 'Red thermal pad under the laser (with the fiber channel)', 'rear', '#c8503c',
+    U(_pr(27, 45, 80, 117, FL + 8, FL + 9.6), _pr(35, 41, 62, 80, FL + 8, FL + 9.6)))
 add('ZIF', 'Butterfly ZIF sockets (2 black strips, 7 pins each)', 'rear', '#1b1b1b',
-    U(box(_lx - 2, _lx + 24, _ly - 8.5, _ly - 2.5, _lz, _lz + 7), box(_lx - 2, _lx + 24, _ly + 15.2, _ly + 21.2, _lz, _lz + 7)))
-add('LAS', 'BFLD-1392-10SM-FA butterfly laser (14-pin, 29.97 × 12.7 × 8.17)', 'rear', '#d9b44a', butterfly14(_lx, _ly, _lz))
-add('LLB', 'Laser label', 'rear', '#f4f1e8', box(_lx + 3, _lx + 18, _ly + 2, _ly + 10.7, _lz + 8.2, _lz + 8.4))
-add('LDC', 'Driver ICs and connectors', 'rear', '#111111',
-    U(box(ox + 60, ox + 70, oy + 30, oy + 40, FL + 10.1, FL + 11.6), box(ox + 76, ox + 82, oy + 24, oy + 30, FL + 10.1, FL + 11.2),
-      box(ox + 90, ox + 98, oy + 44, oy + 52, FL + 10.1, FL + 11.2), box(ox + 96, ox + 112, oy + 66, oy + 74, FL + 10.1, FL + 17)))
+    U(_pr(9, 24, 75, 120, _zp, _zp + 9), _pr(46, 63, 75, 120, _zp, _zp + 9)))
+_lcx, _lcy = ox + _BL - 98.5, oy + _BW - 36.0                       # laser centre over the red pad
+add('LAS', 'BFLD-1392-10SM-FA butterfly laser (14-pin, 29.97 × 12.7 × 8.17)', 'rear', '#d9b44a',
+    butterfly14(_lcx - 29.97 / 2, _lcy - 6.35, FL + 9.6))
+add('LLB', 'Laser label', 'rear', '#f4f1e8', box(_lcx - 8, _lcx + 6, _lcy - 4.5, _lcy + 4.5, FL + 9.6 + 8.17, FL + 9.6 + 8.37))
+add('LDC', 'Driver chips, inductors and connectors (from the photo)', 'rear', '#111111',
+    U(_pr(47, 56, 17, 26, _zp, _zp + 1.6), _pr(49, 57, 40, 50, _zp, _zp + 1.6),          # 2 QFP chips
+      _pr(27, 36, 33, 39, _zp, _zp + 1.6), _pr(19, 27, 56, 62, _zp, _zp + 1.6),          # SOIC chips
+      _pr(39, 46, 33, 42, _zp, _zp + 4.5), _pr(59, 66, 52, 60, _zp, _zp + 4.5),          # "100" inductors
+      _pr(4, 12, 41, 52, _zp, _zp + 3.0)))                                               # regulator
+add('LDT', 'Tantalum capacitors (yellow)', 'rear', '#e8b923', U(_pr(72, 80, 39, 45, _zp, _zp + 2.2), _pr(72, 80, 69, 75, _zp, _zp + 2.2)))
+add('LDW', 'White connectors (RS-485 / I/O)', 'rear', '#f2f2f2', U(_pr(30, 37, 3, 7.5, _zp, _zp + 5), _pr(42, 52, 3, 7.5, _zp, _zp + 5)))
+add('LDP', '5 V power terminal (green, 2 screws)', 'rear', '#2e9e5b', _pr(69, 77.5, -3, 5, _zp, _zp + 9))
+add('LDS', 'Board corner screws (×4)', 'rear', '#c8ccd2',
+    U(*[cyl_z(x_, y_, 4.5, FL + 8, _zp + 2.0) for x_ in (ox + 4, ox + _BL - 4) for y_ in (oy + 4, oy + _BW - 4)]))
 PZ = AZ; YO = m.Y_A1; YI = m.Y_A1 - m.T
 pn = m.PANEL
-_fz = m.H + 3.0                                                       # fan sits on top of the rear lid
-_fan = box(m.FAN_X - 20, m.FAN_X + 20, m.FAN_Y - 20, m.FAN_Y + 20, _fz, _fz + 10).cut(cyl_z(m.FAN_X, m.FAN_Y, 37, _fz - 1, _fz + 11))
-_fan = _fan.union(cyl_z(m.FAN_X, m.FAN_Y, 14, _fz + 1, _fz + 9))
-for _k in range(7):
-    _a = _k * 2 * np.pi / 7
-    _fan = _fan.union(box(m.FAN_X - 1.2, m.FAN_X + 1.2, m.FAN_Y + 6, m.FAN_Y + 18, _fz + 3, _fz + 7).rotate((m.FAN_X, m.FAN_Y, 0), (m.FAN_X, m.FAN_Y, 1), np.degrees(_a)))
-add('FAN', 'Fan 40 × 40 × 10 mm, 5 V (on top of the rear lid, blowing out)', 'rear', '#2b2b2b', _fan)
 # internal wiring (visual): switch -> partition pass-throughs -> drivers ; fuse/posts chain
 def wire(pts, d=1.6):
     w = None

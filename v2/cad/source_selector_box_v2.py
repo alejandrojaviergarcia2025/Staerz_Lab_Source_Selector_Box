@@ -277,7 +277,7 @@ def make_front_lid():
     hood = hood.cut(box(xs - 13, xs + 13, 13.0, 36.0, top - 0.1, top + 3))
     hood = hood.cut(box(xs - 16, xs - 12, 16.0, 33.0, top - 0.1, top + 3)).cut(box(xs + 12, xs + 16, 16.0, 33.0, top - 0.1, top + 3))
     lid = lid.union(hood)
-    for xl, yl, txt, size in [(ST[0], 30.0, 'UVB', 9.0), (ST[0], 46.0, 'KEEP CLOSED', 4.5), (ST[2], 30.0, '1392', 7.0)]:
+    for xl, yl, txt, size in []:                                  # Rev 1.17: no text on the lid (Alejandro)
         try:
             lid = lid.cut(cq.Workplane("XY", origin=(xl, yl, top)).text(txt, size, -0.6, halign="center", valign="center"))
         except Exception as e:
@@ -345,9 +345,11 @@ def make_annex():
     for x in PANEL.values():                                   # Rev 1.14: 3 rectangular cable slots
         a = a.cut(box(x - CABLE_SLOT_W / 2, x + CABLE_SLOT_W / 2, Y_A1 - T - 1, Y_A1 + 1,
                       AXIS_Z - CABLE_SLOT_H / 2, AXIS_Z + CABLE_SLOT_H / 2))
-    # Rev 1.13: air intake, 2 big slots low on the left wall (the fan on the lid pulls air across the driver)
-    for y0 in (Y_A0 + 30.0, Y_A0 + 70.0):
-        a = a.cut(box(-1, T + 1, y0, y0 + 30.0, FLOOR + 6, FLOOR + 16))
+    # Rev 1.17: side vents on BOTH side walls of the rear bay (no fan): warm air rises out the lid slots
+    for xw in ((-1, T + 1), (W - T - 1, W + 1)):
+        for k in range(4):
+            y0 = Y_A0 + 22.0 + k * 22.0
+            a = a.cut(box(xw[0], xw[1], y0, y0 + 14.0, FLOOR + 8, FLOOR + 32))
     # USB-RS485 adapter (LINGFEI, ~92 x 33 x 20 + USB boot) lies along Y on the right, USB end to the back wall
     rx0, rx1 = RS485_X - RS485_W / 2, RS485_X + RS485_W / 2
     for xr in (rx0 - 2.0, rx1):
@@ -403,12 +405,11 @@ def make_annex_lid():
     lid = lid.union(lip)
     for (x, y) in [(T + 5, Y_A1 - T - 5), (W - T - 5, Y_A1 - T - 5)]:
         lid = lid.cut(cyl_z(x, y, M3_CLR, H - 5, top + 1))
-    # Rev 1.13: one fan hole (40 mm fan, exhaust up) instead of 6 thin slots
-    lid = lid.cut(cyl_z(FAN_X, FAN_Y, FAN_HOLE, H - 5, top + 1))
-    for dx in (-1, 1):
-        for dy in (-1, 1):
-            lid = lid.cut(cyl_z(FAN_X + dx * FAN_PITCH / 2, FAN_Y + dy * FAN_PITCH / 2, M3_CLR, H - 5, top + 1))
-    for xl, yl, txt, size in [(85, Y_A1 - 12, 'LASER 1392 nm - INVISIBLE', 5.0)]:
+    # Rev 1.17: no fan. 6 vent slots over the laser driver, where the coil tray is open underneath (as printed)
+    for k in range(6):
+        y = Y_A1 - T - 48.0 + k * 8.0
+        lid = lid.cut(box(W / 2 - 55.0, W / 2 + 55.0, y, y + 3.0, H - 5, top + 1))
+    for xl, yl, txt, size in []:                                  # Rev 1.17: '1392' text removed
         try:
             lid = lid.cut(cq.Workplane("XY", origin=(xl, yl, top)).text(txt, size, -0.6, halign="center", valign="center"))
         except Exception as e:
