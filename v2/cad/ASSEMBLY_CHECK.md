@@ -1,4 +1,4 @@
-# Assembly and print check — Rev 1.24
+# Assembly and print check — Rev 1.25
 
 | Check | Result | |
 |---|---|---|

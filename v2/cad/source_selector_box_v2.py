@@ -92,7 +92,10 @@ BOARD_TRAVEL = 0.8                       # board/heatsink can slide this far eit
 WIRE_CH_W, WIRE_CH_H = 12.0, 5.0         # floor wire channel through each LED module
 WIRE_SIDE_DZ = 6.0                       # Rev 1.21: side wire slot starts 6 mm below the LED axis
 WIRE_SIDE_W = 9.0                        # Rev 1.21: slot 9 mm wide (2 thick silicone wires, ~3 mm each, side by side)
-SOLDER_RELIEF = 3.0                      # depth of the solder/wire pocket in front of the board
+SOLDER_RELIEF = 3.0                      # (pre-1.25) depth of the solder/wire pocket in front of the board
+SOLDER_RELIEF_MAX = 5.0                  # Rev 1.25: deeper solder room (less where the UVB front wall needs >= 1.5 mm)
+BOARD_PLAY = 1.5                         # Rev 1.25: free space around the LED board, per side (adjust by hand)
+PUSH_PLAY = 1.0                          # Rev 1.25: free space around the pusher / heatsink, per side
 DOME_GAP = 0.25                          # dome tip 0.25 mm behind the neck tip (for NECK_DESIGN)
 LED_STAR_D, LED_STAR_T = 19.25, 1.5   # measured 19.25
 HS, HS_L = 25.0, 10.0                     # Rev 1.22: pusher 10 mm thick (was 20); alu 25x25x10 heatsink fits
@@ -209,20 +212,24 @@ def make_led_module(xs, star_d, star_t, hs, hs_l, S, chamber_d, drv_w, drv_l):
     # Rev 1.6: no fixed ledge in front of the board. The board slides in a centring bore (+/-BOARD_TRAVEL) and is
     # pushed forward by the heatsink + rear grub screw until the LED touches the gold neck (direct contact).
     yh = yb + star_t - BOARD_TRAVEL                                                        # heatsink pocket start
-    blk = blk.cut(cyl_y(xs, zc, star_d + 2 * ALIGN_C, yb - SOLDER_RELIEF, yh + 0.01))        # board centring bore + solder room
+    # Rev 1.25 (Alejandro): no LED-shaped bore. A plain square space, BOARD_PLAY bigger per side, open to the top, so the
+    # board can be placed and adjusted by hand; deeper room in front for solder blobs and wire bends.
+    relief = min(SOLDER_RELIEF_MAX, yb - (y0 + FACE_POCKET) - 1.5)
+    sq = star_d + 2 * BOARD_PLAY
+    blk = blk.cut(box(xs - sq / 2, xs + sq / 2, yb - relief, yh + 0.01, zc - sq / 2, z1 + 1))
     # Rev 1.2d: solder/wire relief. The board front rests only on a narrow ring around the LED body;
     # from that ring out to the board edge there is a 3 mm deep pocket for solder blobs and wire bends,
     # open to the top (wires go up and out), plus side slots down to the floor channel.
-    blk = blk.cut(box(xs - (star_d + 2 * ALIGN_C) / 2, xs + (star_d + 2 * ALIGN_C) / 2, yb - SOLDER_RELIEF, yh + 0.01, zc, z1 + 1))
+
     # Rev 1.15: wires leave from the SIDE (Alejandro). One slot through the left wall at LED height, open to the top:
     # both wires are laid in from above through the solder pocket and come straight out the side. No floor drops.
     # Rev 1.24: drop slot for the LED dome — the 425 nm lens sits inside the neck hole, so the stack could not be
     # lowered straight in. A slot as wide as the neck hole runs from the hole up to the top, behind the face skin.
-    blk = blk.cut(box(xs - NECK_DROP_W / 2, xs + NECK_DROP_W / 2, y0 + FACE_POCKET, yb, zc, z1 + 1))
+    blk = blk.cut(box(xs - NECK_DROP_W / 2, xs + NECK_DROP_W / 2, y0 + 2.0, yb, zc, z1 + 1))     # 2 mm face skin kept
     for sx_ in (-1, 1):                                        # Rev 1.21: one slot on EACH side (Alejandro)
         xa_, xb_ = (xs - MOD_W / 2 - 1, xs) if sx_ < 0 else (xs, xs + MOD_W / 2 + 1)
-        blk = blk.cut(box(xa_, xb_, yb - SOLDER_RELIEF - 1.0, yb - SOLDER_RELIEF - 1.0 + WIRE_SIDE_W, zc - WIRE_SIDE_DZ, z1 + 1))
-    blk = blk.cut(box(xs - hs / 2 - GRACE, xs + hs / 2 + GRACE, yh, y1 - MOD_TAB, zc - hs / 2 - GRACE, z1 + 1))
+        blk = blk.cut(box(xa_, xb_, yb - relief - 1.0, yb - relief - 1.0 + WIRE_SIDE_W, zc - WIRE_SIDE_DZ, z1 + 1))
+    blk = blk.cut(box(xs - hs / 2 - PUSH_PLAY, xs + hs / 2 + PUSH_PLAY, yh, y1 - MOD_TAB, zc - hs / 2 - PUSH_PLAY, z1 + 1))
     blk = blk.cut(cyl_y(xs, zc, INS_D, y1 - MOD_TAB - 0.1, y1 + 1))                      # grub insert
     m_ = base.union(blk)
     for x0 in (T - 1, W - T - 10 - 1.0):                        # clear the lid-insert corner bosses (+1 mm)

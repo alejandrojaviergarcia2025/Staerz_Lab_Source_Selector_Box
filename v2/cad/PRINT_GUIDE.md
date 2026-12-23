@@ -1,4 +1,4 @@
-# Source Selector Box v2 (SCOPE CO₂) — Print & Assembly Guide, Rev 1.24
+# Source Selector Box v2 (SCOPE CO₂) — Print & Assembly Guide, Rev 1.25
 
 Checked before release: every part against every other part (0 unexpected clashes, see `FIT_REPORT.md`) and every assembly step simulated along its real path (27/27 OK, see `ASSEMBLY_CHECK.md`). All files are closed solids and fit a 256 × 256 or 250 × 210 bed.
 
@@ -35,7 +35,7 @@ Checked before release: every part against every other part (0 unexpected clashe
 1. **Inserts.** Press the 10 heat-set inserts with a soldering iron (lid bosses, laser module top, LED module back tabs).
 2. **Modules into the box.** For each module: lower it in ~6 mm behind the front wall, then slide it forward until its nose sits flush in its window (1 mm of room per side). Fix it with 3 × M3 × 8 from under the floor — the screws centre it.
 3. **Gold pieces.** From the outside, screw each gold SMA receptacle onto the face of its module (UVB: M2 × 4, 425 nm: M2 × 6). The neck goes into the Ø5.6 hole.
-4. **LEDs.** Solder the red/black wires to each LED board. Stick the board to its pusher block (flat side to the board, fins facing back and standing vertical) or to the aluminium heatsink. Lower the stack into the module from the top. Lay the wires into the 9 mm slot on either side of the module; they come straight out the side.
+4. **LEDs.** Solder the red/black wires to each LED board. Stick the board to its pusher block (flat side to the board, fins facing back and standing vertical) or to the aluminium heatsink. Lower the stack into the module from the top. The board has 1.5 mm of free space on every side: centre it by eye on the gold neck (the 425 nm dome finds the neck hole by itself). There is 5 mm (425 nm) / 3.8 mm (UVB) of room in front of the board for the solder. Lay the wires into the 9 mm slot on either side of the module; they come straight out the side.
 5. **Contact.** Turn the back grub (M3 × 8, 1.5 mm hex key, reached from behind the module) until the LED touches the gold neck, then about ¼ turn more. UVB: light finger pressure only — the quartz window presses on brass.
 6. **Laser driver.** Stick the red base plate on its 4 pads (VHB), ZIF/laser end on the left. Seat the laser in the ZIF sockets.
 7. **Laser port.** Screw the laser fiber's FC/APC onto the adapter, push the adapter into the laser module bore until 4–5 mm of SMA thread sticks out, tighten the 2 grubs (M3 × 12).
