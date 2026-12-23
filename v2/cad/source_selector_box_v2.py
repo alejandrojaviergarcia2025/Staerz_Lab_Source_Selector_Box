@@ -352,9 +352,9 @@ def make_annex():
         a = a.cut(box(x - w_ / 2, x + w_ / 2, Y_A1 - T - 1, Y_A1 + 1, AXIS_Z - h_ / 2, AXIS_Z + h_ / 2))
     # Rev 1.17: side vents on BOTH side walls of the rear bay (no fan): warm air rises out the lid slots
     for xw in ((-1, T + 1), (W - T - 1, W + 1)):
-        for k in range(4):
-            y0 = Y_A0 + 22.0 + k * 22.0
-            a = a.cut(box(xw[0], xw[1], y0, y0 + 14.0, FLOOR + 8, FLOOR + 32))
+        for k in range(8):                                     # Rev 1.20: thinner stripes (4 mm), more of them
+            y0 = Y_A0 + 22.0 + k * 10.0
+            a = a.cut(box(xw[0], xw[1], y0, y0 + 4.0, FLOOR + 8, FLOOR + 32))
     # USB-RS485 adapter (LINGFEI, ~92 x 33 x 20 + USB boot) lies along Y on the right, USB end to the back wall
     rx0, rx1 = RS485_X - RS485_W / 2, RS485_X + RS485_W / 2
     for xr in (rx0 - 2.0, rx1):

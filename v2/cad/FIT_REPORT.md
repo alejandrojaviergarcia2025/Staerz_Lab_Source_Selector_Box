@@ -1,4 +1,4 @@
-# Fit report — Source Selector Box v2 Rev 1.19 (LED cable exits 20 x 18 mm, side vents next to the UVB module)
+# Fit report — Source Selector Box v2 Rev 1.20 (thinner side vent stripes in the laser bay)
 
 **Interference check:** 4 overlaps found, **0 unexpected**.
 
