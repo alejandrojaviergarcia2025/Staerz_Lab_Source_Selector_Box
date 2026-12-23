@@ -3,10 +3,18 @@ block (stands in for the aluminium heatsink: it pushes board -> LED -> gold neck
 import os, cadquery as cq
 import source_selector_box_v2 as m
 
-def pusher(hs, hs_l):
-    b = cq.Workplane('XY').box(hs, hs, hs_l, centered=(True, True, False))       # lies flat: hs x hs footprint, hs_l tall
-    b = b.faces('>Z').workplane().hole(3.2, 2.0)                                  # dimple for the grub tip
-    return b.edges('|Z').chamfer(0.6)
+def pusher(hs, hs_l, base_t=2.0, fin_t=1.6, gap=2.0, core=4.0):
+    """Rev 1.23: finned pusher (Alejandro). Thin base plate against the LED board, vertical fins behind it with
+    open channels (warm air rises out of the module's open top), and a thicker centre fin where the grub pushes."""
+    b = cq.Workplane('XY').box(hs, hs, hs_l, centered=(True, True, False))       # lies flat: base down, fins up
+    x = core / 2 + gap / 2
+    while x + gap / 2 <= hs / 2 - fin_t * 0.6:                                     # cut channels, keep fins
+        for sgn in (-1, 1):
+            b = b.cut(cq.Workplane('XY').box(gap, hs + 2, hs_l, centered=(True, True, False))
+                      .translate((sgn * x, 0, base_t)))
+        x += gap + fin_t
+    b = b.faces('>Z').workplane().hole(2.6, 1.2)                                  # dimple for the grub tip (centre fin)
+    return b
 
 def plate(module, hs, hs_l, gap=8.0):
     bb = module.val().BoundingBox()

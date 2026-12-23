@@ -1,4 +1,4 @@
-# Fit report — Source Selector Box v2 Rev 1.22 (thinner pusher blocks: UVB 6 mm, 425 nm 10 mm)
+# Fit report — Source Selector Box v2 Rev 1.23 (finned pusher blocks)
 
 **Interference check:** 4 overlaps found, **0 unexpected**.
 

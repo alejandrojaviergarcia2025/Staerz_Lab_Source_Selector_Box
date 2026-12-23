@@ -133,7 +133,7 @@ aside h3{margin-top:2px}aside .k{font-size:13px;color:var(--mut)}
   </figure>
   <div class="two" style="margin-bottom:18px">
     <figure style="margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="wire_path.png?v=1915" alt="425 nm module seen from above: the LED wires leave through a slot in the side" style="display:block;width:100%;height:auto"><figcaption class="mut" style="font-size:13px;padding:8px 14px">Inside an LED module, from above: the LED is pushed against the gold piece, and the wires come straight out the side.</figcaption></figure>
-    <figure style="margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;grid-column:1/-1"><img src="wire_cut.png?v=1922" alt="Both LED modules cut through the middle: gold piece, LED, board, pusher block and grub screw" style="display:block;width:100%;height:auto"><figcaption class="mut" style="font-size:13px;padding:8px 14px">Both LED modules cut through the middle: the gold piece is screwed on the front, the LED touches its neck, and the thinner pusher block leaves room for the grub screw.</figcaption></figure>
+    <figure style="margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;grid-column:1/-1"><img src="wire_cut.png?v=1922" alt="Both LED modules cut through the middle: gold piece, LED, board, pusher block and grub screw" style="display:block;width:100%;height:auto"><figcaption class="mut" style="font-size:13px;padding:8px 14px">Both LED modules cut through the middle: the gold piece is screwed on the front, the LED touches its neck, and the finned pusher block leaves room for the grub screw. Put the fins vertical so air rises through them.</figcaption></figure>
     <figure style="margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="tray.png?v=1911" alt="Coil tray from above with the fiber slot and open centre" style="display:block;width:100%;height:auto"><figcaption class="mut" style="font-size:13px;padding:8px 14px">The fiber comes up through the slot, coils around, and goes back down the same slot to port 3.</figcaption></figure>
   </div>
   <div class="hold">
@@ -242,7 +242,7 @@ M1:['Port 1 · SO₂','UVB LED module. Gold piece screwed on its face. The LED b
 UVBB:['Port 1 · SO₂','UVB aluminium board, Ø15.60 measured (15.35 across the notches). Centring bore Ø16.1.'],
 UVBL:['Port 1 · SO₂','UVB LED 290–300 nm, 1 W, 3535 with a flat quartz window, 5–7 V. 20 mA for the first test, 50–100 mA in use, never > 150 mA. Pressed directly onto the gold neck.'],
 TP1:['Port 1 · SO₂','Thermal tape between the board and the heatsink. No glue on the optics.'],
-HS1:['Port 1 · SO₂','Printed pusher block 20 × 20 × 6 (or an aluminium heatsink of the same size). It pushes board → LED → gold neck.'],
+HS1:['Port 1 · SO₂','Printed finned pusher block 20 × 20 × 6: thin base against the LED board, vertical fins behind it so warm air rises out the open top, and a thick centre fin where the grub pushes. An aluminium heatsink of the same size also fits.'],
 GRB1:['Port 1 · SO₂','M3 × 8 grub in a heat-set insert: pushes the pusher/heatsink, board and LED forward onto the gold neck. About ¼ turn after contact.'],
 DRV1:['Port 1 · SO₂','Optional LM317 current driver. You don’t need it while the bench supply sets the current; the bay is there if the LED ever runs from a fixed voltage.'],
 SMA2:['Port 2 · NO₂','Gold receptacle, screwed on the face of the 425 nm module with 4× M2 × 6.'],
@@ -250,7 +250,7 @@ M2M:['Port 2 · NO₂','425 nm LED module: same principle as the UVB module, siz
 STAR:['Port 2 · NO₂','Hex star MCPCB, Ø19.25 measured, 1.5 mm. Centring bore Ø19.75.'],
 LED2:['Port 2 · NO₂','LEDGUHON JH-3V14G45-T2B-M425: 420–425 nm, VF 3.2–3.6 V, IF 700 mA max (1000 mA peak), 3 W. The lens tip sits 0.3 mm behind the gold neck tip (measured stack 12.66 mm).'],
 TP2:['Port 2 · NO₂','Thermal tape 20 mm.'],
-HS2:['Port 2 · NO₂','Printed pusher block 25 × 25 × 10 (or an aluminium heatsink). With plastic, keep ≤ 350 mA.'],
+HS2:['Port 2 · NO₂','Printed finned pusher block 25 × 25 × 10 (same idea). At 0.665 A use an aluminium heatsink 25 × 25 × 10 instead: plastic fins push the LED but barely cool it.'],
 GRB2:['Port 2 · NO₂','M3 × 8 grub: presses the 425 nm stack onto the gold neck.'],
 DRV2:['Port 2 · NO₂','Optional Mean Well LDD-700H. Not needed while the bench supply sets the current.'],
 BH3:['Port 3 · H₂O','SMA905 → FC hybrid adapter (silver; any body up to Ø14 works). The probe screws onto its SMA end outside, and the laser pigtail’s FC/APC onto its FC end inside. The fibers meet inside the adapter, so its position in the box does not affect alignment.'],
