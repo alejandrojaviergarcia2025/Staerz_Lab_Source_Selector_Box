@@ -90,7 +90,8 @@ COMB_GAP, COMB_H = 3.4, 6.0              # wire comb behind each LED module (pai
 NECK_DROP_W = 4.58 + 2 * 0.5              # slot above the gold neck so the piece can drop in from the top
 BOARD_TRAVEL = 0.8                       # board/heatsink can slide this far either way to reach contact
 WIRE_CH_W, WIRE_CH_H = 12.0, 5.0         # floor wire channel through each LED module
-WIRE_SIDE_DZ = 4.0                       # Rev 1.15: side wire slot starts 4 mm below the LED axis
+WIRE_SIDE_DZ = 6.0                       # Rev 1.21: side wire slot starts 6 mm below the LED axis
+WIRE_SIDE_W = 9.0                        # Rev 1.21: slot 9 mm wide (2 thick silicone wires, ~3 mm each, side by side)
 SOLDER_RELIEF = 3.0                      # depth of the solder/wire pocket in front of the board
 DOME_GAP = 0.25                          # dome tip 0.25 mm behind the neck tip (for NECK_DESIGN)
 LED_STAR_D, LED_STAR_T = 19.25, 1.5   # measured 19.25
@@ -151,10 +152,11 @@ def make_front_bay():
     for xs in ST:
         for dx, y in ((-14, 12.0), (14, 12.0), (0, 40.0)):
             b = b.cut(slot_z(xs + dx, y, M3_CLR, -1, FLOOR + 1)).cut(slot_z(xs + dx, y, CB_D, -1, CB_DEPTH))
-    # Rev 1.19: 4 horizontal vent slots on the LEFT side wall of the front bay, next to the UVB module (Alejandro's sketch)
-    for k in range(4):
-        z_ = FLOOR + 14.0 + k * 7.0
-        b = b.cut(box(-1, T + 1, T + 18.0, T + 68.0, z_, z_ + 3.5))
+    # Rev 1.19/1.21: 4 horizontal vent slots on BOTH side walls of the front bay
+    for xw_ in ((-1, T + 1), (W - T - 1, W + 1)):
+        for k in range(4):
+            z_ = FLOOR + 14.0 + k * 7.0
+            b = b.cut(box(xw_[0], xw_[1], T + 18.0, T + 68.0, z_, z_ + 3.5))
     # partition (back wall of the front bay): wire pass-throughs + patch-cord notch
     # Rev 1.9: the partition is OPEN: one big window per station, centred on each port (wires, pigtail, air)
     for x in ST:
@@ -214,7 +216,9 @@ def make_led_module(xs, star_d, star_t, hs, hs_l, S, chamber_d, drv_w, drv_l):
     blk = blk.cut(box(xs - (star_d + 2 * ALIGN_C) / 2, xs + (star_d + 2 * ALIGN_C) / 2, yb - SOLDER_RELIEF, yh + 0.01, zc, z1 + 1))
     # Rev 1.15: wires leave from the SIDE (Alejandro). One slot through the left wall at LED height, open to the top:
     # both wires are laid in from above through the solder pocket and come straight out the side. No floor drops.
-    blk = blk.cut(box(xs - MOD_W / 2 - 1, xs, yb - SOLDER_RELIEF - 1.0, max(yh, T + 6.0) + 1.0, zc - WIRE_SIDE_DZ, z1 + 1))
+    for sx_ in (-1, 1):                                        # Rev 1.21: one slot on EACH side (Alejandro)
+        xa_, xb_ = (xs - MOD_W / 2 - 1, xs) if sx_ < 0 else (xs, xs + MOD_W / 2 + 1)
+        blk = blk.cut(box(xa_, xb_, yb - SOLDER_RELIEF - 1.0, yb - SOLDER_RELIEF - 1.0 + WIRE_SIDE_W, zc - WIRE_SIDE_DZ, z1 + 1))
     blk = blk.cut(box(xs - hs / 2 - GRACE, xs + hs / 2 + GRACE, yh, y1 - MOD_TAB, zc - hs / 2 - GRACE, z1 + 1))
     blk = blk.cut(cyl_y(xs, zc, INS_D, y1 - MOD_TAB - 0.1, y1 + 1))                      # grub insert
     m_ = base.union(blk)
@@ -348,7 +352,7 @@ def make_annex():
         a = a.cut(cyl_z(px, py, M3_PILOT, COIL_TRAY_Z - 8, COIL_TRAY_Z + 1))
     # back-wall ports: 12 V for st.1 and st.2 LED drivers, 5 V for the laser driver, RS-485 cable notch
     for k, x in PANEL.items():                                 # Rev 1.14: 3 rectangular cable slots
-        w_, h_ = (LED_SLOT_W, LED_SLOT_H) if k != 'laser' else (CABLE_SLOT_W, CABLE_SLOT_H)   # Rev 1.18: LED ones bigger
+        w_, h_ = (LED_SLOT_W, LED_SLOT_H)                          # Rev 1.21: laser power exit as big as the LED ones   # Rev 1.18: LED ones bigger
         a = a.cut(box(x - w_ / 2, x + w_ / 2, Y_A1 - T - 1, Y_A1 + 1, AXIS_Z - h_ / 2, AXIS_Z + h_ / 2))
     # Rev 1.17: side vents on BOTH side walls of the rear bay (no fan): warm air rises out the lid slots
     for xw in ((-1, T + 1), (W - T - 1, W + 1)):

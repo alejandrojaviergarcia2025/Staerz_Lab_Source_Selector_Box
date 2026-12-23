@@ -1,8 +1,8 @@
-# Fit report — Source Selector Box v2 Rev 1.20 (thinner side vent stripes in the laser bay)
+# Fit report — Source Selector Box v2 Rev 1.21 (wire slot on both sides of the LED modules, bigger laser power exit, vents on both front sides)
 
 **Interference check:** 4 overlaps found, **0 unexpected**.
 
-- M2 × 4 self-tapping screws (×4) ↔ UVB LED module: 2.58 mm³ — M2 screws self-tap into the module face (intended)
+- M2 × 4 self-tapping screws (×4) ↔ UVB LED module: 1.78 mm³ — M2 screws self-tap into the module face (intended)
 - M2 × 6 self-tapping screws (×4) ↔ 425 nm LED module: 5.65 mm³ — M2 screws self-tap into the module face (intended)
 - SMA905 → FC hybrid adapter (silver) ↔ Laser pigtail FC/APC connector (inside): 228.23 mm³ — pigtail FC/APC nut threaded onto the adapter FC end (intended)
 - Butterfly ZIF sockets (2 black strips, 7 pins each) ↔ BFLD-1392-10SM-FA butterfly laser (14-pin, 29.97 × 12.7 × 8.17): 3.78 mm³ — laser pins seated in the ZIF socket (intended)

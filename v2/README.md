@@ -1,4 +1,4 @@
-# Source Selector Box v2 — SCOPE CO₂ (Rev 1.20)
+# Source Selector Box v2 — SCOPE CO₂ (Rev 1.21)
 
 **Live page:** https://alejandrojaviergarcia2025.github.io/Staerz_Lab_Source_Selector_Box/v2/
 
@@ -19,7 +19,7 @@ One 3D-printed box with three light sources. Screw the Avantes SMA905 probe onto
 | `cad/` | CadQuery model, STEP, fit check, print guide |
 
 ## Print
-Reprint everything for Rev 1.20: box A1, lid A2, modules M1, M2, M3 and tray A6.
+Reprint everything for Rev 1.21: box A1, lid A2, modules M1, M2, M3 and tray A6.
 Black ASA or PETG, 0.2 mm layers, 4 walls, 30 % gyroid, no supports. Each module has 1 mm of room per side in its bay; the 3 M3 screws underneath centre it.
 
 © 2026 Colorado School of Mines — Staerz Lab. All rights reserved.

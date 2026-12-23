@@ -248,16 +248,16 @@ def fc_apc_plug(x):
 def wire_path(xs, yb, star_d, y_out, y_drv, side, dx):
     """Visual LED wire (Rev 1.15): pad in front of the board -> sideways past the board edge -> out the LEFT side
     slot (behind the box front wall) -> back along the outside of the module -> down to the driver."""
-    r = 0.8
+    r = 1.4                                               # Rev 1.21: thick silicone wire, Ø2.8
     red = side > 0
     xp = xs + side * (star_d / 2 - 1.8)
-    yp = yb - 1.2                                         # in front of the board, in the solder pocket
+    yp = yb - 1.6                                         # in front of the board, in the solder pocket
     ye = max(yp, m.T + 1.6)                               # behind the front wall before leaving the module
     xb = xs - star_d / 2 - 1.5                            # past the board edge
-    zw = AZ + (6.0 if red else 2.0)                       # red runs above black (and over the LED)
-    xo = xs - m.MOD_W / 2 - (2.5 if red else 4.3)
+    zw = AZ + (6.5 if red else 1.5)                       # red runs above black (and over the LED)
+    xo = xs - m.MOD_W / 2 - (2.5 if red else 5.6)
     yr = y_drv + 4
-    zd = m.TOP_BASE + (7.8 if red else 6.0)
+    zd = m.TOP_BASE + (9.5 if red else 6.3)
     xe = xs - 12.0
     return U(box(xp - r, xp + r, yp - r, yp + r, AZ - r, zw + r),
              box(min(xp, xb) - r, max(xp, xb) + r, yp - r, yp + r, zw - r, zw + r),
