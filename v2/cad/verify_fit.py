@@ -64,7 +64,7 @@ for id_, fn in printed.items():
                      fits_256=bb.xlen <= 256 and bb.ylen <= 256, fits_250x210=(max(bb.xlen, bb.ylen) <= 250 and min(bb.xlen, bb.ylen) <= 210)))
 res = dict(interference=rows_int, problems=len(bad), fits=fits, optic=optic, gap=gap, bend=bend, beds=beds)
 json.dump(res, open('/home/claude/site/fit.json', 'w'), ensure_ascii=False, indent=1)
-md = ['# Fit report — Source Selector Box v2 Rev 1.21 (wire slot on both sides of the LED modules, bigger laser power exit, vents on both front sides)', '',
+md = ['# Fit report — Source Selector Box v2 Rev 1.22 (thinner pusher blocks: UVB 6 mm, 425 nm 10 mm)', '',
       f"**Interference check:** {len(rows_int)} overlaps found, **{len(bad)} unexpected**.", '']
 for r in rows_int: md.append(f"- {r['a']} ↔ {r['b']}: {r['mm3']} mm³ — {r['note']}")
 md += ['', '## Designed fits', '', '| Interface | Part | Printed | Clearance | Note |', '|---|---|---|---|---|'] + [f'| {a} | {b} | {c} | {d} | {e} |' for a, b, c, d, e in fits]

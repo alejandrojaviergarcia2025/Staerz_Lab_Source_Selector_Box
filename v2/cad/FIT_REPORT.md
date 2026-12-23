@@ -1,4 +1,4 @@
-# Fit report — Source Selector Box v2 Rev 1.21 (wire slot on both sides of the LED modules, bigger laser power exit, vents on both front sides)
+# Fit report — Source Selector Box v2 Rev 1.22 (thinner pusher blocks: UVB 6 mm, 425 nm 10 mm)
 
 **Interference check:** 4 overlaps found, **0 unexpected**.
 
@@ -48,7 +48,7 @@
 |---|---|---|---|
 | A1_box | 210.0 × 207.0 × 69.0 | ✔ | ✔ |
 | A2_lid | 210.0 × 207.0 × 11.0 | ✔ | ✔ |
-| M1_UVB_module | 45.0 × 70.1 × 45.0 | ✔ | ✔ |
-| M2_LED425_module | 45.0 × 77.2 × 45.0 | ✔ | ✔ |
+| M1_UVB_module | 45.0 × 66.1 × 45.0 | ✔ | ✔ |
+| M2_LED425_module | 45.0 × 67.2 × 45.0 | ✔ | ✔ |
 | M3_laser_cord_guide | 45.0 × 80.0 × 40.0 | ✔ | ✔ |
 | A6_fiber_coil_tray | 197.0 × 105.8 × 12.0 | ✔ | ✔ |

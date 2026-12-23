@@ -79,7 +79,7 @@ FLANGE_BACK_Y = PORT_WALL + SMAF_T       # = 5.5 nominal (5.0-6.0 with the real 
 
 # ---------------- LED MODULES ----------------
 UV_STAR_D, UV_STAR_T = 15.6, 1.5      # measured 15.60 (15.35 across the notches)
-UV_HS, UV_HS_L = 20.0, 10.0
+UV_HS, UV_HS_L = 20.0, 6.0                # Rev 1.22: pusher 6 mm thick (was 10)
 UVB_DOME_H = 1.3                         # visual only (3535 flat quartz window)
 # 2026-12-16 calipers, gold neck resting on the LED: board bottom -> flange front face
 UVB_STACK_M, LED425_STACK_M = 8.59, 12.66  # (UVB 0.338 in re-read, 425: 0.4985 in)
@@ -95,7 +95,7 @@ WIRE_SIDE_W = 9.0                        # Rev 1.21: slot 9 mm wide (2 thick sil
 SOLDER_RELIEF = 3.0                      # depth of the solder/wire pocket in front of the board
 DOME_GAP = 0.25                          # dome tip 0.25 mm behind the neck tip (for NECK_DESIGN)
 LED_STAR_D, LED_STAR_T = 19.25, 1.5   # measured 19.25
-HS, HS_L = 25.0, 20.0
+HS, HS_L = 25.0, 10.0                     # Rev 1.22: pusher 10 mm thick (was 20); alu 25x25x10 heatsink fits
 LED425_DOME_H = 5.46                     # visual only (lens top above board, from the stack readings)
 MOD_W, MOD_H = 36.0, 34.0
 MOD_TOP_EXTRA = 4.0                      # Rev 1.16: LED modules 4 mm taller (top only; the optical axis does not move)
