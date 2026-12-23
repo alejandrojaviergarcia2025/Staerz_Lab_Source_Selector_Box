@@ -1,4 +1,4 @@
-# Fit report — Source Selector Box v2 Rev 1.17 (driver laid out from the photo, no fan, side + lid vents, no lid text)
+# Fit report — Source Selector Box v2 Rev 1.18 (bigger back exits for the 2 LED cables, 10 x 10 mm)
 
 **Interference check:** 4 overlaps found, **0 unexpected**.
 

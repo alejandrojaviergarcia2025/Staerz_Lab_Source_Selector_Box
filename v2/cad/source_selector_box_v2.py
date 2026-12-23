@@ -156,7 +156,7 @@ def make_front_bay():
     for x in ST:
         b = b.cut(box(x - PART_WIN_W / 2, x + PART_WIN_W / 2, D - T - 1, D + 1, FLOOR + 4, H - 8))
     # engraved port labels on the front face
-    for xs, txt in zip(ST, ("1 SO2 UVB", "2 NO2 425", "3 H2O 1392")):
+    for xs, txt in zip(ST, ("SO2", "NO2", "H2O")):          # Rev 1.18: gas only, no numbers, no wavelengths
         try:
             lab = cq.Workplane("XZ", origin=(0, 0, 0)).center(xs, H - 4.0).text(txt, 4.0, -0.6, halign="center", valign="center")
             b = b.cut(lab.translate((0, 0.0, 0)))
@@ -295,13 +295,14 @@ DRV_BOARD_STACK_H = 38.0                 # frame + ZIF height allowance under th
 COIL_ID, COIL_OD = 84.0, 100.0
 COIL_TRAY_Z = FLOOR + DRV_STANDOFF_H + DRV_BOARD_STACK_H + 2.0
 LASER_JACK_D = 8.2
-RS485_NOTCH_W = 7.0
+RS485_NOTCH_W = 14.0   # Rev 1.18: wider USB cable exit (was narrower)
 RS485_W = 34.0                           # cradle inner width (adapter 33 wide)
 RS485_X = 177.5
 RS485_Y0, RS485_Y1 = D + 10.0, D + 95.0
 JOIN_INS = []
-PANEL = dict(uvb=27.0, led425=34.0, laser=124.0)   # Rev 1.14: 3 small cable slots (x), no panel parts
-CABLE_SLOT_W, CABLE_SLOT_H = 6.0, 6.0             # cable exits only; the KIPRIM / 5 V adapter connect outside
+PANEL = dict(uvb=27.0, led425=38.0, laser=124.0)   # Rev 1.18: LED slots 10 x 10   # Rev 1.14: 3 small cable slots (x), no panel parts
+CABLE_SLOT_W, CABLE_SLOT_H = 6.0, 6.0
+LED_SLOT = 10.0                                    # Rev 1.18: purple/pink LED cable exits, 10 x 10 mm             # cable exits only; the KIPRIM / 5 V adapter connect outside
 
 FAN = 40.0                               # Rev 1.13: 40 x 40 x 10 mm fan on top of the rear lid, blowing out
 FAN_X, FAN_Y = 150.0, D + 80.0           # over the coil tray's rear window, right above the laser driver
@@ -342,9 +343,9 @@ def make_annex():
         a = a.union(cyl_z(px, py, 8.0, FLOOR, COIL_TRAY_Z))
         a = a.cut(cyl_z(px, py, M3_PILOT, COIL_TRAY_Z - 8, COIL_TRAY_Z + 1))
     # back-wall ports: 12 V for st.1 and st.2 LED drivers, 5 V for the laser driver, RS-485 cable notch
-    for x in PANEL.values():                                   # Rev 1.14: 3 rectangular cable slots
-        a = a.cut(box(x - CABLE_SLOT_W / 2, x + CABLE_SLOT_W / 2, Y_A1 - T - 1, Y_A1 + 1,
-                      AXIS_Z - CABLE_SLOT_H / 2, AXIS_Z + CABLE_SLOT_H / 2))
+    for k, x in PANEL.items():                                 # Rev 1.14: 3 rectangular cable slots
+        w_, h_ = (LED_SLOT, LED_SLOT) if k != 'laser' else (CABLE_SLOT_W, CABLE_SLOT_H)   # Rev 1.18: LED ones bigger
+        a = a.cut(box(x - w_ / 2, x + w_ / 2, Y_A1 - T - 1, Y_A1 + 1, AXIS_Z - h_ / 2, AXIS_Z + h_ / 2))
     # Rev 1.17: side vents on BOTH side walls of the rear bay (no fan): warm air rises out the lid slots
     for xw in ((-1, T + 1), (W - T - 1, W + 1)):
         for k in range(4):
