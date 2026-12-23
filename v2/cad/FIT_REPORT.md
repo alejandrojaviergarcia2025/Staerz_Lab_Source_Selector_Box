@@ -1,4 +1,4 @@
-# Fit report — Source Selector Box v2 Rev 1.23 (finned pusher blocks)
+# Fit report — Source Selector Box v2 Rev 1.24 (assembly review: LED drop slot, tray ledge notch, clean tray mesh)
 
 **Interference check:** 4 overlaps found, **0 unexpected**.
 

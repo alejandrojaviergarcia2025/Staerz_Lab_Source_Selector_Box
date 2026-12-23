@@ -216,6 +216,9 @@ def make_led_module(xs, star_d, star_t, hs, hs_l, S, chamber_d, drv_w, drv_l):
     blk = blk.cut(box(xs - (star_d + 2 * ALIGN_C) / 2, xs + (star_d + 2 * ALIGN_C) / 2, yb - SOLDER_RELIEF, yh + 0.01, zc, z1 + 1))
     # Rev 1.15: wires leave from the SIDE (Alejandro). One slot through the left wall at LED height, open to the top:
     # both wires are laid in from above through the solder pocket and come straight out the side. No floor drops.
+    # Rev 1.24: drop slot for the LED dome — the 425 nm lens sits inside the neck hole, so the stack could not be
+    # lowered straight in. A slot as wide as the neck hole runs from the hole up to the top, behind the face skin.
+    blk = blk.cut(box(xs - NECK_DROP_W / 2, xs + NECK_DROP_W / 2, y0 + FACE_POCKET, yb, zc, z1 + 1))
     for sx_ in (-1, 1):                                        # Rev 1.21: one slot on EACH side (Alejandro)
         xa_, xb_ = (xs - MOD_W / 2 - 1, xs) if sx_ < 0 else (xs, xs + MOD_W / 2 + 1)
         blk = blk.cut(box(xa_, xb_, yb - SOLDER_RELIEF - 1.0, yb - SOLDER_RELIEF - 1.0 + WIRE_SIDE_W, zc - WIRE_SIDE_DZ, z1 + 1))
@@ -393,8 +396,8 @@ def make_coil_tray():
         t = t.cut(box(x0, x0 + 12, Y_A1 - T - 11, Y_A1, z0 - 1, z0 + 3))
     hub = cyl_z(xc, yc, COIL_ID, z0 + 2, z0 + 12).cut(cyl_z(xc, yc, COIL_ID - 6, z0 + 1, z0 + 13))   # 3 mm walls (were 2, warped)
     rim = cyl_z(xc, yc, COIL_OD + 6, z0 + 2, z0 + 12).cut(cyl_z(xc, yc, COIL_OD, z0 + 1, z0 + 13))
-    rim = rim.cut(box(xc + 10, xc + COIL_OD, yc - 4, yc + 4, z0 + 1, z0 + 13))          # cord exit gap
-    rim = rim.cut(box(xc - 4, xc + 4, yc - COIL_OD, yc - 10, z0 + 1, z0 + 13))          # cord entry gap (toward E3)
+    rim = rim.cut(box(xc + 10, xc + COIL_OD, yc - 4, yc + 4.6, z0 + 2, z0 + 13))        # cord exit gap (Rev 1.24: no groove, edge off the window line)
+    rim = rim.cut(box(xc - 4, xc + 4, yc - COIL_OD, yc - 10, z0 + 2, z0 + 13))          # cord entry gap (toward E3)
     t = t.union(hub).union(rim)
     # (Rev 1.11: FC/APC sleeve clip removed: the pigtail goes straight to the SMA-FC adapter at port 3)
     for px, py in COIL_POSTS():
@@ -429,7 +432,10 @@ def make_annex_lid():
 
 def make_box():
     """ONE printed enclosure: front bay (3 screw-in ports + LED modules) + rear bay (laser driver)."""
-    return make_front_bay().union(make_annex())
+    b = make_front_bay().union(make_annex())
+    # Rev 1.24: trim the lid ledge behind the partition where the coil-tray rim passes, so the tray drops straight in
+    xc_, yc_ = coil_center()
+    return b.cut(box(xc_ - 30, xc_ + 30, D + 2.5, D + 6, H - 6, H + 1))
 
 
 def make_full_lid():
