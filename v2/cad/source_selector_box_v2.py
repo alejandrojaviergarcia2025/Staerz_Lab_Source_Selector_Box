@@ -151,6 +151,10 @@ def make_front_bay():
     for xs in ST:
         for dx, y in ((-14, 12.0), (14, 12.0), (0, 40.0)):
             b = b.cut(slot_z(xs + dx, y, M3_CLR, -1, FLOOR + 1)).cut(slot_z(xs + dx, y, CB_D, -1, CB_DEPTH))
+    # Rev 1.19: 4 horizontal vent slots on the LEFT side wall of the front bay, next to the UVB module (Alejandro's sketch)
+    for k in range(4):
+        z_ = FLOOR + 14.0 + k * 7.0
+        b = b.cut(box(-1, T + 1, T + 18.0, T + 68.0, z_, z_ + 3.5))
     # partition (back wall of the front bay): wire pass-throughs + patch-cord notch
     # Rev 1.9: the partition is OPEN: one big window per station, centred on each port (wires, pigtail, air)
     for x in ST:
@@ -300,9 +304,9 @@ RS485_W = 34.0                           # cradle inner width (adapter 33 wide)
 RS485_X = 177.5
 RS485_Y0, RS485_Y1 = D + 10.0, D + 95.0
 JOIN_INS = []
-PANEL = dict(uvb=27.0, led425=38.0, laser=124.0)   # Rev 1.18: LED slots 10 x 10   # Rev 1.14: 3 small cable slots (x), no panel parts
+PANEL = dict(uvb=27.0, led425=50.0, laser=124.0)   # Rev 1.19: LED exits 20 wide x 18 tall   # Rev 1.14: 3 small cable slots (x), no panel parts
 CABLE_SLOT_W, CABLE_SLOT_H = 6.0, 6.0
-LED_SLOT = 10.0                                    # Rev 1.18: purple/pink LED cable exits, 10 x 10 mm             # cable exits only; the KIPRIM / 5 V adapter connect outside
+LED_SLOT_W, LED_SLOT_H = 20.0, 18.0                # Rev 1.19: purple/pink LED cable exits, much bigger             # cable exits only; the KIPRIM / 5 V adapter connect outside
 
 FAN = 40.0                               # Rev 1.13: 40 x 40 x 10 mm fan on top of the rear lid, blowing out
 FAN_X, FAN_Y = 150.0, D + 80.0           # over the coil tray's rear window, right above the laser driver
@@ -344,7 +348,7 @@ def make_annex():
         a = a.cut(cyl_z(px, py, M3_PILOT, COIL_TRAY_Z - 8, COIL_TRAY_Z + 1))
     # back-wall ports: 12 V for st.1 and st.2 LED drivers, 5 V for the laser driver, RS-485 cable notch
     for k, x in PANEL.items():                                 # Rev 1.14: 3 rectangular cable slots
-        w_, h_ = (LED_SLOT, LED_SLOT) if k != 'laser' else (CABLE_SLOT_W, CABLE_SLOT_H)   # Rev 1.18: LED ones bigger
+        w_, h_ = (LED_SLOT_W, LED_SLOT_H) if k != 'laser' else (CABLE_SLOT_W, CABLE_SLOT_H)   # Rev 1.18: LED ones bigger
         a = a.cut(box(x - w_ / 2, x + w_ / 2, Y_A1 - T - 1, Y_A1 + 1, AXIS_Z - h_ / 2, AXIS_Z + h_ / 2))
     # Rev 1.17: side vents on BOTH side walls of the rear bay (no fan): warm air rises out the lid slots
     for xw in ((-1, T + 1), (W - T - 1, W + 1)):
