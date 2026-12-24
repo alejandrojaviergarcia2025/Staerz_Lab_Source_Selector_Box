@@ -29,7 +29,7 @@ PART_WIN_W = 40.0                        # partition windows (Rev 1.9)
 D = 92.0                                 # front bay depth (partition outer face)
 INS_D, INS_DEPTH = 4.0, 6.7
 M3_CLR, M3_PILOT = 3.4, 2.8
-CB_D, CB_DEPTH = 6.5, 2.5
+CB_D, CB_DEPTH = 6.5, 3.2                 # Rev 1.26: deep enough for an M3 socket head (3 mm)
 DC_JACK_D = 8.2
 
 # ---------------- PORTS ----------------
@@ -214,7 +214,7 @@ def make_led_module(xs, star_d, star_t, hs, hs_l, S, chamber_d, drv_w, drv_l):
     yh = yb + star_t - BOARD_TRAVEL                                                        # heatsink pocket start
     # Rev 1.25 (Alejandro): no LED-shaped bore. A plain square space, BOARD_PLAY bigger per side, open to the top, so the
     # board can be placed and adjusted by hand; deeper room in front for solder blobs and wire bends.
-    relief = min(SOLDER_RELIEF_MAX, yb - (y0 + FACE_POCKET) - 1.5)
+    relief = min(SOLDER_RELIEF_MAX, yb - (y0 + FACE_POCKET) - 2.3)   # Rev 1.26: >= 2.3 mm wall for the M2 screws
     sq = star_d + 2 * BOARD_PLAY
     blk = blk.cut(box(xs - sq / 2, xs + sq / 2, yb - relief, yh + 0.01, zc - sq / 2, z1 + 1))
     # Rev 1.2d: solder/wire relief. The board front rests only on a narrow ring around the LED body;
@@ -225,13 +225,15 @@ def make_led_module(xs, star_d, star_t, hs, hs_l, S, chamber_d, drv_w, drv_l):
     # both wires are laid in from above through the solder pocket and come straight out the side. No floor drops.
     # Rev 1.24: drop slot for the LED dome — the 425 nm lens sits inside the neck hole, so the stack could not be
     # lowered straight in. A slot as wide as the neck hole runs from the hole up to the top, behind the face skin.
-    blk = blk.cut(box(xs - NECK_DROP_W / 2, xs + NECK_DROP_W / 2, y0 + 2.0, yb, zc, z1 + 1))     # 2 mm face skin kept
+    # (Rev 1.26: dome drop slot removed — the stack is lowered held 1 mm back, then the grub pushes it forward)
     for sx_ in (-1, 1):                                        # Rev 1.21: one slot on EACH side (Alejandro)
         xa_, xb_ = (xs - MOD_W / 2 - 1, xs) if sx_ < 0 else (xs, xs + MOD_W / 2 + 1)
         blk = blk.cut(box(xa_, xb_, yb - relief - 1.0, yb - relief - 1.0 + WIRE_SIDE_W, zc - WIRE_SIDE_DZ, z1 + 1))
     blk = blk.cut(box(xs - hs / 2 - PUSH_PLAY, xs + hs / 2 + PUSH_PLAY, yh, y1 - MOD_TAB, zc - hs / 2 - PUSH_PLAY, z1 + 1))
     blk = blk.cut(cyl_y(xs, zc, INS_D, y1 - MOD_TAB - 0.1, y1 + 1))                      # grub insert
     m_ = base.union(blk)
+    for dx, y in ((-14, 12.0), (14, 12.0), (0, 40.0)):                                    # Rev 1.26: pilots into the block
+        m_ = m_.cut(cyl_z(xs + dx, y, M3_PILOT, FLOOR - 1, TOP_BASE + 3.5))
     for x0 in (T - 1, W - T - 10 - 1.0):                        # clear the lid-insert corner bosses (+1 mm)
         m_ = m_.cut(box(x0, x0 + 12.0, 0, T + 11.0, 0, H + 1))
         m_ = m_.cut(box(x0, x0 + 12.0, D - T - 11.0 - MOD_SLIDE, D, 0, H + 1))   # rear bosses too
@@ -291,9 +293,11 @@ def make_front_lid():
     xs = ST[1]                                                  # vents + light baffle over the 425 nm heatsink
     for y in (17.0, 26.0):                                      # Rev 1.13: 2 big slots (were 3 small)
         lid = lid.cut(box(xs - 10, xs + 10, y, y + 5.0, H - 1, top + 1))
-    hood = box(xs - 15, xs + 15, 11.0, 38.0, top, top + 5)
-    hood = hood.cut(box(xs - 13, xs + 13, 13.0, 36.0, top - 0.1, top + 3))
-    hood = hood.cut(box(xs - 16, xs - 12, 16.0, 33.0, top - 0.1, top + 3)).cut(box(xs + 12, xs + 16, 16.0, 33.0, top - 0.1, top + 3))
+    # Rev 1.26: the light baffle hangs INSIDE (under the vents) instead of sitting on top, so the lid's outside face is
+    # flat and it prints face-down with no supports. Air goes out sideways under the baffle roof, then up the vents.
+    hood = box(xs - 15, xs + 15, 11.0, 38.0, H - 5, H)
+    hood = hood.cut(box(xs - 13, xs + 13, 13.0, 36.0, H - 3, H + 0.1))
+    hood = hood.cut(box(xs - 16, xs - 12, 16.0, 33.0, H - 3, H + 0.1)).cut(box(xs + 12, xs + 16, 16.0, 33.0, H - 3, H + 0.1))
     lid = lid.union(hood)
     for xl, yl, txt, size in []:                                  # Rev 1.17: no text on the lid (Alejandro)
         try:

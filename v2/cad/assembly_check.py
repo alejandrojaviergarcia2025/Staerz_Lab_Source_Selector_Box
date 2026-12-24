@@ -1,4 +1,4 @@
-"""Rev 1.25 assembly + printability review: insertion sweeps along each real path, clearances, grub travel,
+"""Rev 1.26 assembly + printability review: insertion sweeps along each real path, clearances, grub travel,
 screw bite, lid/tray clearance, bed fit, watertight STLs, overhang check."""
 import os, sys, numpy as np, cadquery as cq
 import source_selector_box_v2 as m
@@ -20,8 +20,9 @@ M1, M2, M3, A6 = m.make_module_uvb(), m.make_module_425(), m.make_cord_guide(), 
 for name, mod, ids in (('UVB', M1, ['UVBB', 'UVBL', 'TP1', 'HS1']), ('425', M2, ['STAR', 'LED2', 'TP2', 'HS2'])):
     stack = P[ids[0]]
     for i in ids[1:]: stack = stack.union(P[i])
-    worst = max(ov(stack.translate((0, 0, dz)), mod) for dz in np.arange(30, -0.01, -1.0))
-    row(f'{name}: LED board + pusher drop into the module from the top', f'max overlap {worst:.2f} mm³ over a 30 mm sweep', worst < 0.5)
+    worst = max(ov(stack.translate((0, 1.0, dz)), mod) for dz in np.arange(30, -0.01, -1.0))      # held 1 mm back
+    push = max(ov(stack.translate((0, dy, 0)), mod) for dy in np.arange(1.0, -0.01, -0.25))         # grub pushes forward
+    row(f'{name}: LED board + pusher lowered from the top (held 1 mm back), then pushed forward by the grub', f'max overlap {max(worst, push):.2f} mm³', max(worst, push) < 0.5)
 # 2) gold piece onto the module face from the front (screwed), swept 15 mm
 for name, mod, g in (('UVB', M1, 'SMA1'), ('425', M2, 'SMA2')):
     worst = max(ov(P[g].translate((0, -dy, 0)), mod) for dy in np.arange(15, -0.01, -0.5))
@@ -70,5 +71,5 @@ for f in sorted(os.listdir('stl')) + ['plates/' + x for x in sorted(os.listdir('
     fits = [all(a <= b for a, b in zip(ext, sorted(bd[:2], reverse=True) + [bd[2]])) for bd in beds]
     row(f'{os.path.basename(p)}', f'{ext[0]:.0f} × {ext[1]:.0f} × {ext[2]:.0f} mm, watertight {t.is_watertight}, fits 256² {fits[0]}, fits 250×210 {fits[1]}', t.is_watertight and fits[0])
 with open('ASSEMBLY_CHECK.md', 'w') as fh:
-    fh.write('# Assembly and print check — Rev 1.25\n\n| Check | Result | |\n|---|---|---|\n')
+    fh.write('# Assembly and print check — Rev 1.26\n\n| Check | Result | |\n|---|---|---|\n')
     for a, b, c in out: fh.write(f'| {a} | {b} | {c} |\n')

@@ -64,7 +64,7 @@ for id_, fn in printed.items():
                      fits_256=bb.xlen <= 256 and bb.ylen <= 256, fits_250x210=(max(bb.xlen, bb.ylen) <= 250 and min(bb.xlen, bb.ylen) <= 210)))
 res = dict(interference=rows_int, problems=len(bad), fits=fits, optic=optic, gap=gap, bend=bend, beds=beds)
 json.dump(res, open('/home/claude/site/fit.json', 'w'), ensure_ascii=False, indent=1)
-md = ['# Fit report — Source Selector Box v2 Rev 1.25 (free space around the LED boards, deeper solder room)', '',
+md = ['# Fit report — Source Selector Box v2 Rev 1.26 (deep review: screw bite, pilots, counterbores, inside light baffle)', '',
       f"**Interference check:** {len(rows_int)} overlaps found, **{len(bad)} unexpected**.", '']
 for r in rows_int: md.append(f"- {r['a']} ↔ {r['b']}: {r['mm3']} mm³ — {r['note']}")
 md += ['', '## Designed fits', '', '| Interface | Part | Printed | Clearance | Note |', '|---|---|---|---|---|'] + [f'| {a} | {b} | {c} | {d} | {e} |' for a, b, c, d, e in fits]
