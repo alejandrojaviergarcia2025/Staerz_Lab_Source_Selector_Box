@@ -215,8 +215,11 @@ def make_led_module(xs, star_d, star_t, hs, hs_l, S, chamber_d, drv_w, drv_l):
     # Rev 1.25 (Alejandro): no LED-shaped bore. A plain square space, BOARD_PLAY bigger per side, open to the top, so the
     # board can be placed and adjusted by hand; deeper room in front for solder blobs and wire bends.
     relief = min(SOLDER_RELIEF_MAX, yb - (y0 + FACE_POCKET) - 2.3)   # Rev 1.26: >= 2.3 mm wall for the M2 screws
-    sq = star_d + 2 * BOARD_PLAY
-    blk = blk.cut(box(xs - sq / 2, xs + sq / 2, yb - relief, yh + 0.01, zc - sq / 2, z1 + 1))
+    # Rev 1.27 (Alejandro): ONE even space from the solder room to the back wall — no steps or narrowing.
+    # As wide as the pusher + PUSH_PLAY per side, open to the top. Its floor is at the pusher's bottom (zc - hs/2), so the
+    # pusher (with the LED board taped to it) rests on it and sits centred on the gold neck without any adjusting.
+    cav_w = hs + 2 * PUSH_PLAY
+    blk = blk.cut(box(xs - cav_w / 2, xs + cav_w / 2, yb - relief, y1 - MOD_TAB, zc - hs / 2, z1 + 1))
     # Rev 1.2d: solder/wire relief. The board front rests only on a narrow ring around the LED body;
     # from that ring out to the board edge there is a 3 mm deep pocket for solder blobs and wire bends,
     # open to the top (wires go up and out), plus side slots down to the floor channel.
@@ -229,7 +232,7 @@ def make_led_module(xs, star_d, star_t, hs, hs_l, S, chamber_d, drv_w, drv_l):
     for sx_ in (-1, 1):                                        # Rev 1.21: one slot on EACH side (Alejandro)
         xa_, xb_ = (xs - MOD_W / 2 - 1, xs) if sx_ < 0 else (xs, xs + MOD_W / 2 + 1)
         blk = blk.cut(box(xa_, xb_, yb - relief - 1.0, yb - relief - 1.0 + WIRE_SIDE_W, zc - WIRE_SIDE_DZ, z1 + 1))
-    blk = blk.cut(box(xs - hs / 2 - PUSH_PLAY, xs + hs / 2 + PUSH_PLAY, yh, y1 - MOD_TAB, zc - hs / 2 - PUSH_PLAY, z1 + 1))
+
     blk = blk.cut(cyl_y(xs, zc, INS_D, y1 - MOD_TAB - 0.1, y1 + 1))                      # grub insert
     m_ = base.union(blk)
     for dx, y in ((-14, 12.0), (14, 12.0), (0, 40.0)):                                    # Rev 1.26: pilots into the block

@@ -1,4 +1,4 @@
-# Deep review — Rev 1.26
+# Deep review — Rev 1.27
 
 | Area | Check | Result | |
 |---|---|---|---|
@@ -27,5 +27,5 @@
 | Print | M3_laser_cord_guide.stl: down-facing surfaces (bridges) | 447 mm², widest bridge 10.2 mm | OK |
 | Print | A6_fiber_coil_tray.stl: thinnest walls | 1st percentile 2.00 mm, min 0.76 mm | OK |
 | Print | A6_fiber_coil_tray.stl: down-facing surfaces (bridges) | 602 mm², widest bridge 48.4 mm | OK |
-| Print | M1_M2_both_modules_plus_pushers_ONE_PLATE.stl: thinnest walls | 1st percentile 1.30 mm, min 1.00 mm | OK |
+| Print | M1_M2_both_modules_plus_pushers_ONE_PLATE.stl: thinnest walls | 1st percentile 1.30 mm, min 0.73 mm | OK |
 | Print | M1_M2_both_modules_plus_pushers_ONE_PLATE.stl: down-facing surfaces (bridges) | 508 mm², widest bridge 5.0 mm | OK |

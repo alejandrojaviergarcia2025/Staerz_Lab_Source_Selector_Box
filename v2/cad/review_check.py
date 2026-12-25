@@ -1,4 +1,4 @@
-"""Rev 1.26 deep review: screw-hole alignment (rod tests), probe access, wall thickness and overhangs per STL."""
+"""Rev 1.27 deep review: screw-hole alignment (rod tests), probe access, wall thickness and overhangs per STL."""
 import os, numpy as np, trimesh
 import source_selector_box_v2 as m
 src = open('export_web_v2.py').read().split("\nmeta = dict(")[0].replace("def add(", "def _old_add(")
@@ -110,5 +110,5 @@ for f in ['stl/A1_box.stl', 'stl/A2_lid.stl', 'stl/M3_laser_cord_guide.stl', 'st
             worst = max(worst, ext[0])
     row('Print', f'{os.path.basename(f)}: down-facing surfaces (bridges)', f'{area:.0f} mm², widest bridge {worst:.1f} mm', worst <= 52)
 with open('REVIEW_CHECK.md', 'w') as fh:
-    fh.write('# Deep review — Rev 1.26\n\n| Area | Check | Result | |\n|---|---|---|---|\n')
+    fh.write('# Deep review — Rev 1.27\n\n| Area | Check | Result | |\n|---|---|---|---|\n')
     for r in rows: fh.write('| ' + ' | '.join(r) + ' |\n')

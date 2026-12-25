@@ -1,4 +1,4 @@
-"""Rev 1.26 assembly + printability review: insertion sweeps along each real path, clearances, grub travel,
+"""Rev 1.27 assembly + printability review: insertion sweeps along each real path, clearances, grub travel,
 screw bite, lid/tray clearance, bed fit, watertight STLs, overhang check."""
 import os, sys, numpy as np, cadquery as cq
 import source_selector_box_v2 as m
@@ -71,5 +71,5 @@ for f in sorted(os.listdir('stl')) + ['plates/' + x for x in sorted(os.listdir('
     fits = [all(a <= b for a, b in zip(ext, sorted(bd[:2], reverse=True) + [bd[2]])) for bd in beds]
     row(f'{os.path.basename(p)}', f'{ext[0]:.0f} × {ext[1]:.0f} × {ext[2]:.0f} mm, watertight {t.is_watertight}, fits 256² {fits[0]}, fits 250×210 {fits[1]}', t.is_watertight and fits[0])
 with open('ASSEMBLY_CHECK.md', 'w') as fh:
-    fh.write('# Assembly and print check — Rev 1.26\n\n| Check | Result | |\n|---|---|---|\n')
+    fh.write('# Assembly and print check — Rev 1.27\n\n| Check | Result | |\n|---|---|---|\n')
     for a, b, c in out: fh.write(f'| {a} | {b} | {c} |\n')

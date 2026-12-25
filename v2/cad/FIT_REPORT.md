@@ -1,4 +1,4 @@
-# Fit report — Source Selector Box v2 Rev 1.26 (deep review: screw bite, pilots, counterbores, inside light baffle)
+# Fit report — Source Selector Box v2 Rev 1.27 (one even space inside the LED modules, no steps)
 
 **Interference check:** 4 overlaps found, **0 unexpected**.
 
