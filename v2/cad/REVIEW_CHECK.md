@@ -7,8 +7,8 @@
 | Screws | Laser module: 3 floor screws line up (box slot ↔ module pilot) | all 3 clear | OK |
 | Screws | Lid: 6 screws line up with the 6 inserts (with plastic around each insert) | all 6 clear | OK |
 | Screws | Fiber tray: 3 screws line up with the posts | all clear | OK |
-| Screws | UVB: back grub M3 × 10 reaches into the push-plate dimple and can still push | needs ≥ 8.5 mm, has 10 mm | OK |
-| Screws | 425: back grub M3 × 10 reaches into the push-plate dimple and can still push | needs ≥ 8.5 mm, has 10 mm | OK |
+| Screws | UVB: back grub M3 × 10 reaches into the pusher dimple and can still push | needs ≥ 8.7 mm, has 10 mm | OK |
+| Screws | 425: back grub M3 × 10 reaches into the pusher dimple and can still push | needs ≥ 8.7 mm, has 10 mm | OK |
 | Screws | Laser module: both grub holes run free to the bore | both clear | OK |
 | Screws | Laser module: at least one M3 × 12 grub lands on the silver adapter body | the grub at y = [9.0] reaches it | OK |
 | Screws | UVB: M2 flange screws find a pilot for any hole pitch 8.4–9.8 mm | all pitches OK | OK |

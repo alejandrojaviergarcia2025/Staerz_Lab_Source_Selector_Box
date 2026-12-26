@@ -17,7 +17,7 @@ box_, lid = m.make_box(), m.make_full_lid()
 M1, M2, M3, A6 = m.make_module_uvb(), m.make_module_425(), m.make_cord_guide(), m.make_coil_tray()
 
 # 1) stacks drop into each module from the top (board + LED + tape + pusher), swept down 30 mm
-for name, mod, ids in (('UVB', M1, ['UVBB', 'UVBL', 'TP1', 'HS1', 'PP1']), ('425', M2, ['STAR', 'LED2', 'TP2', 'HS2', 'PP2'])):
+for name, mod, ids in (('UVB', M1, ['UVBB', 'UVBL', 'TP1', 'HS1']), ('425', M2, ['STAR', 'LED2', 'TP2', 'HS2'])):
     stack = P[ids[0]]
     for i in ids[1:]: stack = stack.union(P[i])
     worst = max(ov(stack.translate((0, 1.0, dz)), mod) for dz in np.arange(30, -0.01, -1.0))      # held 1 mm back

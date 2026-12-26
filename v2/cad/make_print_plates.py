@@ -1,11 +1,10 @@
 """One STL per LED module with everything it needs, laid out on the bed: module (base down) + printed pusher
-block (TEST ONLY, LED at <= 20 mA) + printed push plate (goes behind the aluminium heatsink for normal running)."""
+block (Rev 1.28b: the pusher in use until aluminium heatsinks are bought; then heatsink + push_plate())."""
 import os, cadquery as cq
 import source_selector_box_v2 as m
 
 def pusher(hs, hs_l, base_t=2.0, fin_t=1.6, gap=2.0, core=5.0, board_d=None):
-    """Finned printed pusher (Rev 1.23), for first low-current tests only (Rev 1.28: use the aluminium heatsink + push
-    plate for normal running). Thin base against the LED board, vertical fins, a 5 mm centre fin for the grub (Rev 1.28:
+    """Finned printed pusher (Rev 1.23). Pushes board -> LED -> gold neck; it barely cools (see the guide's current limits). Thin base against the LED board, vertical fins, a 5 mm centre fin for the grub (Rev 1.28:
     was 4, the dimple walls were 0.7 mm), flat base face."""
     b = cq.Workplane('XY').box(hs, hs, hs_l, centered=(True, True, False))       # lies flat: base down, fins up
     x = core / 2 + gap / 2
@@ -25,12 +24,13 @@ def push_plate(hs, t=None):
     return cq.Workplane('XY').box(hs, hs, t, centered=(True, True, False)).faces('>Z').workplane().hole(2.6, 1.0)
 
 def plate(module, hs, hs_l, gap=8.0, board_d=None):
+    """Rev 1.28b: module + its printed finned pusher (hs_l + PUSH_PLATE_T long, so it fills the same space as a
+    future aluminium heatsink + push plate). No push plate on the plate: print it only when the aluminium arrives."""
     bb = module.val().BoundingBox()
     mod = module.translate((-bb.xmin, -bb.ymin, -bb.zmin))
     w = bb.xmax - bb.xmin
-    p = pusher(hs, hs_l + m.PUSH_PLATE_T, board_d=board_d).translate((w + gap + hs / 2, hs / 2 + 4, 0))   # test pusher
-    q = push_plate(hs).translate((w + gap + hs / 2, hs * 1.5 + 4 + gap, 0))                               # push plate
-    return cq.Workplane('XY').add(mod.vals()).add(p.vals()).add(q.vals())       # separate bodies, one file
+    p = pusher(hs, hs_l + m.PUSH_PLATE_T).translate((w + gap + hs / 2, hs / 2 + 4, 0))
+    return cq.Workplane('XY').add(mod.vals()).add(p.vals())       # separate bodies, one file
 
 if __name__ == "__main__":
     os.makedirs('plates', exist_ok=True)

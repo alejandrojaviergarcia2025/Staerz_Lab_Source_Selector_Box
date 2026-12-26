@@ -1,4 +1,4 @@
-# Fit report — Source Selector Box v2 Rev 1.28 (independent review fixes)
+# Fit report — Source Selector Box v2 Rev 1.28b (review fixes, printed pushers)
 
 **Interference check:** 4 overlaps found, **0 unexpected**.
 
@@ -22,8 +22,8 @@
 | Pigtail FC/APC on adapter | FC M8 × 0.75 | free in Ø14.6 bore | ≥ 2.5 radial | screw on before inserting |
 | UVB board in its cavity | Ø15.6 (measured) | free cavity 22 wide, no seat | ≥ 3 mm radial | solder room ≥ 3.0 mm in front of the board |
 | 425 nm star in its cavity | Ø19.25 (measured) | free cavity 27 wide, no seat | ≥ 3.8 mm radial | solder room 5 mm in front of the star |
-| Aluminium heatsink 20 × 20 × ≤ 6 | 20.0 | 22.0 cavity | 1.0 / side | flat face on the board, fins back; + 2 mm push plate |
-| Aluminium heatsink 25 × 25 × 10 | 25.0 | 27.0 cavity | 1.0 / side | CUI HSB24-252510; + 2 mm push plate |
+| Printed pusher 20 × 20 × 8 (UVB) | 20.0 | 22.0 cavity | 1.0 / side | later: aluminium 20 × 20 × 6 + 2 mm push plate in the same space |
+| Printed pusher 25 × 25 × 12 (425) | 25.0 | 27.0 cavity | 1.0 / side | later: aluminium 25 × 25 × 10 + 2 mm push plate in the same space |
 | M3 heat-set inserts | M3 × 5.7 insert | Ø4.0 × 6.7 | — | standard for M3 × 4.6 OD inserts |
 | M3 floor screws | M3 | Ø3.4 clr / Ø2.8 pilot | — | M3 × 8 front pair of M1/M2; M3 × 6 rear-centre and all 3 on M3 |
 | Laser driver pads | 118 × 86, holes ≈111 × 76 (tape) | 16 × 16 pads | ±3 mm | VHB tape, or drill on assembly |

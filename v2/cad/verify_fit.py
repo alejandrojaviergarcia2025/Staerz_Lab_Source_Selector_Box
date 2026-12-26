@@ -35,8 +35,8 @@ fits = [
  ('Pigtail FC/APC on adapter', 'FC M8 × 0.75', 'free in Ø14.6 bore', '≥ 2.5 radial', 'screw on before inserting'),
  ('UVB board in its cavity', f'Ø{m.UV_STAR_D} (measured)', f'free cavity {m.UV_HS + 2*m.PUSH_PLAY:.0f} wide, no seat', '≥ 3 mm radial', 'solder room ≥ 3.0 mm in front of the board'),
  ('425 nm star in its cavity', f'Ø{m.LED_STAR_D} (measured)', f'free cavity {m.HS + 2*m.PUSH_PLAY:.0f} wide, no seat', '≥ 3.8 mm radial', f'solder room {m.SOLDER_RELIEF_MAX:.0f} mm in front of the star'),
- ('Aluminium heatsink 20 × 20 × ≤ 6', '20.0', f'{m.UV_HS + 2*m.PUSH_PLAY:.1f} cavity', f'{m.PUSH_PLAY:.1f} / side', 'flat face on the board, fins back; + 2 mm push plate'),
- ('Aluminium heatsink 25 × 25 × 10', '25.0', f'{m.HS + 2*m.PUSH_PLAY:.1f} cavity', f'{m.PUSH_PLAY:.1f} / side', 'CUI HSB24-252510; + 2 mm push plate'),
+ ('Printed pusher 20 × 20 × 8 (UVB)', '20.0', f'{m.UV_HS + 2*m.PUSH_PLAY:.1f} cavity', f'{m.PUSH_PLAY:.1f} / side', 'later: aluminium 20 × 20 × 6 + 2 mm push plate in the same space'),
+ ('Printed pusher 25 × 25 × 12 (425)', '25.0', f'{m.HS + 2*m.PUSH_PLAY:.1f} cavity', f'{m.PUSH_PLAY:.1f} / side', 'later: aluminium 25 × 25 × 10 + 2 mm push plate in the same space'),
   ('M3 heat-set inserts', 'M3 × 5.7 insert', f'Ø{m.INS_D:.1f} × {m.INS_DEPTH}', '—', 'standard for M3 × 4.6 OD inserts'),
  ('M3 floor screws', 'M3', f'Ø{m.M3_CLR} clr / Ø{m.M3_PILOT} pilot', '—', 'M3 × 8 front pair of M1/M2; M3 × 6 rear-centre and all 3 on M3'),
  ('Laser driver pads', '118 × 86, holes ≈111 × 76 (tape)', f'{m.DRV_PAD:.0f} × {m.DRV_PAD:.0f} pads', '±3 mm', 'VHB tape, or drill on assembly'),
@@ -63,7 +63,7 @@ for id_, fn in printed.items():
                      fits_256=bb.xlen <= 256 and bb.ylen <= 256, fits_250x210=(max(bb.xlen, bb.ylen) <= 250 and min(bb.xlen, bb.ylen) <= 210)))
 res = dict(interference=rows_int, problems=len(bad), fits=fits, optic=optic, gap=gap, bend=bend, beds=beds)
 json.dump(res, open('/home/claude/site/fit.json', 'w'), ensure_ascii=False, indent=1)
-md = ['# Fit report — Source Selector Box v2 Rev 1.28 (independent review fixes)', '',
+md = ['# Fit report — Source Selector Box v2 Rev 1.28b (review fixes, printed pushers)', '',
       f"**Interference check:** {len(rows_int)} overlaps found, **{len(bad)} unexpected**.", '']
 for r in rows_int: md.append(f"- {r['a']} ↔ {r['b']}: {r['mm3']} mm³ — {r['note']}")
 md += ['', '## Designed fits', '', '| Interface | Part | Printed | Clearance | Note |', '|---|---|---|---|---|'] + [f'| {a} | {b} | {c} | {d} | {e} |' for a, b, c, d, e in fits]

@@ -510,5 +510,5 @@ if __name__ == "__main__":
         print(f"{name:26s} {bb.xlen:6.1f} x {bb.ylen:6.1f} x {bb.zlen:6.1f} mm  vol={wp.val().Volume()/1000:6.1f} cm3")
         asm.add(wp, name=name)
     asm.save(os.path.join(OUT, "source_selector_box_v2.step"))
-    cq.exporters.export(make_coupon(), os.path.join(stl_dir, "P_face_test_coupon.stl"), tolerance=0.05, angularTolerance=0.1)
+    # Rev 1.28b: no coupon in the print package (make_coupon() kept for reference)
     print("OK")
