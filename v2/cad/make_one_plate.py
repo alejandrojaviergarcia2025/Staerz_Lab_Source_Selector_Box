@@ -1,9 +1,9 @@
-"""Both LED modules + both printed pusher blocks on ONE bed plate (single STL)."""
+"""Both LED modules + their test pushers + push plates on ONE bed plate (single STL)."""
 import cadquery as cq
 import source_selector_box_v2 as m
 from make_print_plates import plate
-p1 = plate(m.make_module_uvb(), m.UV_HS, m.UV_HS_L)
-p2 = plate(m.make_module_425(), m.HS, m.HS_L)
+p1 = plate(m.make_module_uvb(), m.UV_HS, m.UV_HS_L, board_d=m.UV_STAR_D)
+p2 = plate(m.make_module_425(), m.HS, m.HS_L, board_d=m.LED_STAR_D)
 w1 = cq.Compound.makeCompound(p1.vals()).BoundingBox().xmax
 bodies = list(p1.vals()) + [v.translate(cq.Vector(w1 + 10, 0, 0)) for v in p2.vals()]
 comp = cq.Compound.makeCompound(bodies)

@@ -1,4 +1,4 @@
-"""Rev 1.27 deep review: screw-hole alignment (rod tests), probe access, wall thickness and overhangs per STL."""
+"""Rev 1.28 deep review: screw-hole alignment (rod tests), probe access, wall thickness and overhangs per STL."""
 import os, numpy as np, trimesh
 import source_selector_box_v2 as m
 src = open('export_web_v2.py').read().split("\nmeta = dict(")[0].replace("def add(", "def _old_add(")
@@ -41,15 +41,15 @@ for px, py in m.COIL_POSTS():
     if ov(m.cyl_z(px, py, 7.0, m.COIL_TRAY_Z - 6, m.COIL_TRAY_Z - 0.2), box_) < 60: bad.append(('post missing', px, py))
 row('Screws', f'Fiber tray: {len(m.COIL_POSTS())} screws line up with the posts', 'all clear' if not bad else str(bad), not bad)
 # --- LED grub: rod along the grub axis through the insert hole, then it must meet the pusher
-for name, s_, hs in (('UVB', ns['s1'], 'HS1'), ('425', ns['s2'], 'HS2')):
+for name, s_, hs in (('UVB', ns['s1'], 'PP1'), ('425', ns['s2'], 'PP2')):
     xs = m.ST[0] if name == 'UVB' else m.ST[1]
     y1 = s_[1]
     rod = m.cyl_y(xs, m.AXIS_Z, R3, y1 - m.MOD_TAB - 0.05, y1 + 1)
     a = ov(rod, mods[name])
     hb = P[hs].val().BoundingBox().ymax                                   # pusher back face
-    need = (y1 - hb) + 1.2 + 0.5                                         # to the back face + dimple depth + 0.5 mm push
+    need = (y1 - hb) + 1.0 + 0.5                                         # to the plate back + dimple depth + 0.5 mm push
     for L in (10,):                                                     # M3 x 10 (an M3 x 8 is 0.7 mm short)
-        row('Screws', f'{name}: back grub M3 × {L} reaches into the pusher dimple and can still push', f'needs ≥ {need:.1f} mm, has {L} mm', L >= need)
+        row('Screws', f'{name}: back grub M3 × {L} reaches into the push-plate dimple and can still push', f'needs ≥ {need:.1f} mm, has {L} mm', L >= need)
 # --- laser grubs: rod from the top into the bore, M3x12 reaches the adapter
 bad = []; reached = False; bad_reach = None
 for yg in m.P3_GRUB_Y:
@@ -110,5 +110,5 @@ for f in ['stl/A1_box.stl', 'stl/A2_lid.stl', 'stl/M3_laser_cord_guide.stl', 'st
             worst = max(worst, ext[0])
     row('Print', f'{os.path.basename(f)}: down-facing surfaces (bridges)', f'{area:.0f} mm², widest bridge {worst:.1f} mm', worst <= 52)
 with open('REVIEW_CHECK.md', 'w') as fh:
-    fh.write('# Deep review — Rev 1.27\n\n| Area | Check | Result | |\n|---|---|---|---|\n')
+    fh.write('# Deep review — Rev 1.28\n\n| Area | Check | Result | |\n|---|---|---|---|\n')
     for r in rows: fh.write('| ' + ' | '.join(r) + ' |\n')

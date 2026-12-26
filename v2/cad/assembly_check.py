@@ -1,4 +1,4 @@
-"""Rev 1.27 assembly + printability review: insertion sweeps along each real path, clearances, grub travel,
+"""Rev 1.28 assembly + printability review: insertion sweeps along each real path, clearances, grub travel,
 screw bite, lid/tray clearance, bed fit, watertight STLs, overhang check."""
 import os, sys, numpy as np, cadquery as cq
 import source_selector_box_v2 as m
@@ -17,7 +17,7 @@ box_, lid = m.make_box(), m.make_full_lid()
 M1, M2, M3, A6 = m.make_module_uvb(), m.make_module_425(), m.make_cord_guide(), m.make_coil_tray()
 
 # 1) stacks drop into each module from the top (board + LED + tape + pusher), swept down 30 mm
-for name, mod, ids in (('UVB', M1, ['UVBB', 'UVBL', 'TP1', 'HS1']), ('425', M2, ['STAR', 'LED2', 'TP2', 'HS2'])):
+for name, mod, ids in (('UVB', M1, ['UVBB', 'UVBL', 'TP1', 'HS1', 'PP1']), ('425', M2, ['STAR', 'LED2', 'TP2', 'HS2', 'PP2'])):
     stack = P[ids[0]]
     for i in ids[1:]: stack = stack.union(P[i])
     worst = max(ov(stack.translate((0, 1.0, dz)), mod) for dz in np.arange(30, -0.01, -1.0))      # held 1 mm back
@@ -43,7 +43,7 @@ worst = max(ov(P['BH3'].translate((0, -dy, 0)), M3) for dy in np.arange(20, -0.0
 row('SMA→FC adapter pushes into the laser module bore', f'{worst:.2f} mm³', worst < 0.5)
 # 5) tray drops onto its posts, lid drops on
 worst = max(ov(A6.translate((0, 0, dz)), box_) for dz in np.arange(30, -0.01, -1.0))
-row('Fiber tray drops onto its 4 posts', f'{worst:.2f} mm³', worst < 0.5)
+row('Fiber tray drops onto its 3 posts', f'{worst:.2f} mm³', worst < 0.5)
 everything = box_.union(M1).union(M2).union(M3).union(A6)
 for i in ('LDF', 'LDB', 'ZIF', 'LAS', 'LDC', 'RS485', 'RSG', 'HS1', 'HS2', 'SMA1', 'SMA2', 'BH3'):
     everything = everything.union(P[i])
@@ -71,5 +71,5 @@ for f in sorted(os.listdir('stl')) + ['plates/' + x for x in sorted(os.listdir('
     fits = [all(a <= b for a, b in zip(ext, sorted(bd[:2], reverse=True) + [bd[2]])) for bd in beds]
     row(f'{os.path.basename(p)}', f'{ext[0]:.0f} × {ext[1]:.0f} × {ext[2]:.0f} mm, watertight {t.is_watertight}, fits 256² {fits[0]}, fits 250×210 {fits[1]}', t.is_watertight and fits[0])
 with open('ASSEMBLY_CHECK.md', 'w') as fh:
-    fh.write('# Assembly and print check — Rev 1.27\n\n| Check | Result | |\n|---|---|---|\n')
+    fh.write('# Assembly and print check — Rev 1.28\n\n| Check | Result | |\n|---|---|---|\n')
     for a, b, c in out: fh.write(f'| {a} | {b} | {c} |\n')

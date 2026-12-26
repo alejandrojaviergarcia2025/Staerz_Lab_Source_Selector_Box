@@ -87,7 +87,10 @@ LED_PRESS_GAP = {'uvb': 0.0, '425': 0.0}  # Rev 1.6: DIRECT CONTACT (grub -> hea
 def board_s(stack_m, board_t, kind):     # flange BACK face -> board FRONT face
     return stack_m - board_t - SMAF_T + LED_PRESS_GAP[kind]
 COMB_GAP, COMB_H = 3.4, 6.0              # wire comb behind each LED module (pair of 1.6 mm wires, stacked)
-NECK_DROP_W = 4.58 + 2 * 0.5              # slot above the gold neck so the piece can drop in from the top
+NECK_DROP_W = 4.58 + 2 * 0.5              # (legacy name)
+NECK_HOLE_D = 5.0                        # Rev 1.28: neck hole Ø5.0 (Ø4.58 neck) so it centres the flange; ream with a 5 mm drill if tight
+CHAMBER_D = 6.4                          # Rev 1.28: small chamber in the front wall (neck + 425 dome Ø5.5); keeps >= 1 mm to the M2 pilots
+PUSH_PLATE_T = 2.0                       # Rev 1.28: printed push plate behind the aluminium heatsink, so the grub never lands in a fin gap
 BOARD_TRAVEL = 0.8                       # board/heatsink can slide this far either way to reach contact
 WIRE_CH_W, WIRE_CH_H = 12.0, 5.0         # floor wire channel through each LED module
 WIRE_SIDE_DZ = 6.0                       # Rev 1.21: side wire slot starts 6 mm below the LED axis
@@ -145,12 +148,12 @@ def make_front_bay():
     # ports 1 and 2: a window per bay; the module nose comes through it, flush with the outside
     for xs in ST[:2]:
         b = b.cut(box(xs - MOD_W / 2 - WIN_C, xs + MOD_W / 2 + WIN_C, -1, T + 1,
-                      TOP_BASE - WIN_C, AXIS_Z + MOD_H / 2 + MOD_TOP_EXTRA + WIN_C))
+                      TOP_BASE - WIN_C, AXIS_Z + MOD_H / 2 + MOD_TOP_EXTRA + WIN_C + 1.0))   # Rev 1.28: +1 mm for bridge sag
     # guide rails between the 3 bays (each module drops in between them)
     for xr in RAIL_X:
         b = b.union(box(xr - RAIL_T / 2, xr + RAIL_T / 2, T - 0.01, T + RAIL_L, FLOOR - 0.01, TOP_BASE + RAIL_H))
     # port 3: window for the M3 clamp nose
-    b = b.cut(box(ST[2] - 11 - WIN_C, ST[2] + 11 + WIN_C, -1, T + 1, TOP_BASE - WIN_C, P3_TOP + WIN_C))
+    b = b.cut(box(ST[2] - 11 - WIN_C, ST[2] + 11 + WIN_C, -1, T + 1, TOP_BASE - WIN_C, P3_TOP + WIN_C + 1.0))
     # module floor screws (M3 from below, counterbored), slotted +/-MOD_SLIDE in y so the modules can slide to clamp
     for xs in ST:
         for dx, y in ((-14, 12.0), (14, 12.0), (0, 40.0)):
@@ -159,7 +162,8 @@ def make_front_bay():
     for xw_ in ((-1, T + 1), (W - T - 1, W + 1)):
         for k in range(4):
             z_ = FLOOR + 14.0 + k * 7.0
-            b = b.cut(box(xw_[0], xw_[1], T + 18.0, T + 68.0, z_, z_ + 3.5))
+            for ya_, yb_ in ((T + 18.0, T + 42.0), (T + 44.0, T + 68.0)):   # Rev 1.28: 2 mm centre rib -> two 24 mm bridges
+                b = b.cut(box(xw_[0], xw_[1], ya_, yb_, z_, z_ + 3.5))
     # partition (back wall of the front bay): wire pass-throughs + patch-cord notch
     # Rev 1.9: the partition is OPEN: one big window per station, centred on each port (wires, pigtail, air)
     for x in ST:
@@ -175,9 +179,15 @@ def make_front_bay():
 
 
 # ---------------- LED MODULES (M1 UVB, M2 425 nm) ----------------
+def nose_chamfer(xs, half):
+    """Rev 1.28: 45° wedge removed under a module nose (y < T), so the nose doesn't overhang 5 mm at 3 mm above the bed."""
+    return cq.Workplane("YZ", origin=(xs - half, 0, 0)).polyline([(T + 0.01, TOP_BASE - 1.0), (T + 0.01, TOP_BASE),
+         (-1.0, TOP_BASE + T + 1.01), (-1.0, TOP_BASE - 1.0)]).close().extrude(2 * half)
+
+
 def led_module_span(star_t, hs_l, S):
     y0 = 0.0                                 # module nose flush with the box outside face
-    return y0, y0 + S + star_t + 0.3 + hs_l + 1.0 + MOD_TAB
+    return y0, y0 + S + star_t + 0.3 + hs_l + PUSH_PLATE_T + 1.0 + MOD_TAB   # Rev 1.28: + push plate
 
 
 def make_led_module(xs, star_d, star_t, hs, hs_l, S, chamber_d, drv_w, drv_l):
@@ -207,14 +217,15 @@ def make_led_module(xs, star_d, star_t, hs, hs_l, S, chamber_d, drv_w, drv_l):
     # Rev 1.7: drop path for the gold piece's rear neck (Ø4.58 x ~3.7). Without it the neck hits the block and the
     # piece can't go down into the slot. Open from the flange slot back to the board bore, Ø4.58 + 2 x GRACE wide.
 
-    blk = blk.cut(cyl_y(xs, zc, NECK_DROP_W, y0 - 1, y0 + FACE_POCKET + 1))                 # neck hole through the face
-    blk = blk.cut(cyl_y(xs, zc, max(NECK_SOCKET_D, chamber_d), y0 + FACE_POCKET + 1, yb + 0.01))   # neck socket + dome chamber
+    relief = min(SOLDER_RELIEF_MAX, yb - (y0 + FACE_POCKET) - 2.3)   # Rev 1.26: >= 2.3 mm wall for the M2 screws
+    blk = blk.cut(cyl_y(xs, zc, NECK_HOLE_D, y0 - 1, y0 + FACE_POCKET + 1))                 # neck hole through the face
+    # Rev 1.28: only a small chamber through the rest of the front wall (neck end + 425 dome); the big cavity starts behind
+    blk = blk.cut(cyl_y(xs, zc, CHAMBER_D, y0 + FACE_POCKET + 1, yb - relief + 0.01))
     # Rev 1.6: no fixed ledge in front of the board. The board slides in a centring bore (+/-BOARD_TRAVEL) and is
     # pushed forward by the heatsink + rear grub screw until the LED touches the gold neck (direct contact).
     yh = yb + star_t - BOARD_TRAVEL                                                        # heatsink pocket start
     # Rev 1.25 (Alejandro): no LED-shaped bore. A plain square space, BOARD_PLAY bigger per side, open to the top, so the
     # board can be placed and adjusted by hand; deeper room in front for solder blobs and wire bends.
-    relief = min(SOLDER_RELIEF_MAX, yb - (y0 + FACE_POCKET) - 2.3)   # Rev 1.26: >= 2.3 mm wall for the M2 screws
     # Rev 1.27 (Alejandro): ONE even space from the solder room to the back wall — no steps or narrowing.
     # As wide as the pusher + PUSH_PLAY per side, open to the top. Its floor is at the pusher's bottom (zc - hs/2), so the
     # pusher (with the LED board taped to it) rests on it and sits centred on the gold neck without any adjusting.
@@ -231,10 +242,12 @@ def make_led_module(xs, star_d, star_t, hs, hs_l, S, chamber_d, drv_w, drv_l):
     # (Rev 1.26: dome drop slot removed — the stack is lowered held 1 mm back, then the grub pushes it forward)
     for sx_ in (-1, 1):                                        # Rev 1.21: one slot on EACH side (Alejandro)
         xa_, xb_ = (xs - MOD_W / 2 - 1, xs) if sx_ < 0 else (xs, xs + MOD_W / 2 + 1)
-        blk = blk.cut(box(xa_, xb_, yb - relief - 1.0, yb - relief - 1.0 + WIRE_SIDE_W, zc - WIRE_SIDE_DZ, z1 + 1))
+        ys0_ = max(yb - relief - 1.0, T + 0.5)            # Rev 1.28: never in front of the box wall (keeps the face tied in)
+        blk = blk.cut(box(xa_, xb_, ys0_, ys0_ + WIRE_SIDE_W, zc - WIRE_SIDE_DZ, z1 + 1))
 
     blk = blk.cut(cyl_y(xs, zc, INS_D, y1 - MOD_TAB - 0.1, y1 + 1))                      # grub insert
     m_ = base.union(blk)
+    m_ = m_.cut(nose_chamfer(xs, MOD_W / 2 + 1))                                    # Rev 1.28
     for dx, y in ((-14, 12.0), (14, 12.0), (0, 40.0)):                                    # Rev 1.26: pilots into the block
         m_ = m_.cut(cyl_z(xs + dx, y, M3_PILOT, FLOOR - 1, TOP_BASE + 3.5))
     for x0 in (T - 1, W - T - 10 - 1.0):                        # clear the lid-insert corner bosses (+1 mm)
@@ -270,6 +283,7 @@ def make_cord_guide(xs=ST[2]):
     for yg in P3_GRUB_Y:
         blk = blk.cut(cyl_z(xs, yg, INS_D, top - INS_DEPTH, top + 1)).cut(cyl_z(xs, yg, M3_CLR, AXIS_Z, top + 1))
     g = g.union(blk)
+    g = g.cut(nose_chamfer(xs, 12.0))                                               # Rev 1.28
     for ya in (44.0, 70.0):
         c = box(xs - 8, xs + 8, ya, ya + 6, TOP_BASE - 0.01, AXIS_Z + 3)
         c = c.cut(cyl_y(xs, AXIS_Z, 3.6, ya - 1, ya + 7))
@@ -346,7 +360,7 @@ def make_annex():
     a = box(0, W, Y_A0, Y_A1, 0, H)
     a = a.cut(box(T, W - T, Y_A0 - 1, Y_A1 - T, FLOOR, H + 1))        # open toward A1, closed back
     # front flange (bolts to A1 back wall) — inner rim
-    rim = box(T, W - T, Y_A0, Y_A0 + 4, FLOOR, H).cut(box(T + 8, W - T - 8, Y_A0 - 1, Y_A0 + 5, FLOOR + 8, H - 6))
+    rim = box(T, W - T, Y_A0, Y_A0 + 4, FLOOR, H).cut(box(T + 8, W - T - 8, Y_A0 - 1, Y_A0 + 5, FLOOR + 8, H + 1))   # Rev 1.28: no top band (it printed in mid-air)
     a = a.union(rim)
     for x, z in JOIN_INS:
         a = a.cut(cyl_y(x, z, M3_CLR, Y_A0 - 1, Y_A0 + 5))
@@ -386,7 +400,7 @@ def make_annex():
 
 def COIL_POSTS():
     xc, yc = coil_center()
-    r = COIL_OD / 2 + 4
+    r = COIL_OD / 2 + 9                      # Rev 1.28: screw heads and hex key clear the coil rim
     return [(xc - r * 0.7, yc - r * 0.7), (xc + r * 0.7, Y_A0 + 12.0), (xc - r * 0.7, yc + r * 0.7)]   # all off the board
 
 
@@ -413,6 +427,10 @@ def make_coil_tray():
     rim = rim.cut(box(xc + 10, xc + COIL_OD, yc - 4, yc + 4.6, z0 + 2, z0 + 13))        # cord exit gap (Rev 1.24: no groove, edge off the window line)
     rim = rim.cut(box(xc - 4, xc + 4, yc - COIL_OD, yc - 10, z0 + 2, z0 + 13))          # cord entry gap (toward E3)
     t = t.union(hub).union(rim)
+    # Rev 1.28: keep a plate ring under the hub, the channel and the rim, so no wall prints in mid-air and the coil has a floor
+    t = t.union(cyl_z(xc, yc, COIL_OD + 6, z0, z0 + 2).cut(cyl_z(xc, yc, COIL_ID - 6, z0 - 1, z0 + 3)))
+    for x0 in (T - 1, W - T - 11):
+        t = t.cut(box(x0, x0 + 12, Y_A1 - T - 11, Y_A1, z0 - 1, z0 + 3))
     # (Rev 1.11: FC/APC sleeve clip removed: the pigtail goes straight to the SMA-FC adapter at port 3)
     for px, py in COIL_POSTS():
         t = t.cut(cyl_z(px, py, M3_CLR, z0 - 1, z0 + 3))
@@ -457,26 +475,16 @@ def make_full_lid():
 
 
 def make_coupon():
-    """90 x 44 x 5 test plate: gold-flange pocket + barrel hole + M2 pilots (as in the front wall), SMA905 bulkhead
-    D-hole, and the 16 / 20 mm board seats. Print it first and test-fit the real parts."""
-    p = box(0, 90, 0, 30, 0, 5)
-    s_ = SMAF_SQ + 2 * C
-    p = p.cut(box(15 - s_ / 2, 15 + s_ / 2, 15 - s_ / 2, 15 + s_ / 2, 5 - POCKET_D, 6))
-    p = p.cut(cyl_z(15, 15, SMAF_BARREL_D, -1, 6))
-    p = p.cut(cyl_z(15, 15, NUT_CB_D, -1, NUT_CB_DEPTH))
-    hole = cyl_z(38, 15, BH_D, -1, 6)
-    p = p.cut(hole.cut(box(30, 46, 15 + BH_FLAT - BH_D / 2, 30, -1, 6)))
-    p = p.cut(cyl_z(58, 15, UV_STAR_D + 0.6, 5 - UV_STAR_T - 0.3, 6))
-    p = p.cut(cyl_z(78, 15, LED_STAR_D + 0.6, 5 - LED_STAR_T - 0.3, 6))
-    # strip 2 (y 30..44): M3 heat-set insert hole, M3 self-tap pilot, M3 clearance, 20 / 25 heatsink fit slots
-    p = p.union(box(0, 90, 30, 44, 0, 5))
-    p = p.cut(cyl_z(8, 37, INS_D, 5 - INS_DEPTH + 1.7, 6))
-    p = p.cut(cyl_z(18, 37, M3_PILOT, -1, 6)).cut(cyl_z(28, 37, M3_CLR, -1, 6))
-    p = p.cut(box(36, 36 + UV_HS + 2 * C, 31.5, 42.5, 2, 6))                 # 20.6 mm heatsink slot (try the heatsink edge)
-    p = p.cut(box(60, 60 + HS + 2 * C, 31.5, 42.5, 2, 6))                    # 25.6 mm heatsink slot
-    for x, t in ((15, 'SMA'), (38, 'BH'), (58, '16'), (78, '20'), (8, 'IN'), (18, 'P'), (28, 'C')):
-        pass
-    return p
+    """Rev 1.28: face test coupon = the real front 6 mm of M1 (UVB) and M2 (425), cut from the module models,
+    z = AXIS_Z +- 13, same print orientation as the modules (base down). Screw the gold piece on with the real M2
+    screws, check the barrel, the neck hole and that the probe seats. Then print the modules."""
+    out = None
+    for i, mod in enumerate((make_module_uvb(), make_module_425())):
+        xs = ST[i]
+        sl = mod.intersect(box(xs - MOD_W / 2 - 1, xs + MOD_W / 2 + 1, -1.0, 6.0, AXIS_Z - 13, AXIS_Z + 13))
+        sl = sl.translate((-xs + i * 45.0, 0, -(AXIS_Z - 13)))
+        out = sl if out is None else out.union(sl)
+    return out
 
 
 def parts_for(variant='A'):
@@ -502,5 +510,5 @@ if __name__ == "__main__":
         print(f"{name:26s} {bb.xlen:6.1f} x {bb.ylen:6.1f} x {bb.zlen:6.1f} mm  vol={wp.val().Volume()/1000:6.1f} cm3")
         asm.add(wp, name=name)
     asm.save(os.path.join(OUT, "source_selector_box_v2.step"))
-    cq.exporters.export(make_coupon(), os.path.join(stl_dir, "P_tolerance_coupon.stl"), tolerance=0.05, angularTolerance=0.1)
+    cq.exporters.export(make_coupon(), os.path.join(stl_dir, "P_face_test_coupon.stl"), tolerance=0.05, angularTolerance=0.1)
     print("OK")

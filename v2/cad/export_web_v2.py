@@ -248,11 +248,11 @@ def fc_apc_plug(x):
 def wire_path(xs, yb, star_d, y_out, y_drv, side, dx):
     """Visual LED wire (Rev 1.15): pad in front of the board -> sideways past the board edge -> out the LEFT side
     slot (behind the box front wall) -> back along the outside of the module -> down to the driver."""
-    r = 1.4                                               # Rev 1.21: thick silicone wire, Ø2.8
+    r = 0.8                                               # Rev 1.28: 22-24 AWG silicone, Ø1.6 (review)
     red = side > 0
     xp = xs + side * (star_d / 2 - 1.8)
     yp = yb - 1.6                                         # in front of the board, in the solder pocket
-    ye = max(yp, m.T + 1.6)                               # behind the front wall before leaving the module
+    ye = max(yp, m.T + 1.9)                               # behind the front wall (slot starts at T + 0.5)
     xb = xs - star_d / 2 - 1.5                            # past the board edge
     zw = AZ + (6.5 if red else 1.5)                       # red runs above black (and over the LED)
     xo = xs - m.MOD_W / 2 - (2.5 if red else 5.6)
@@ -295,7 +295,8 @@ add('UVBB', 'UVB aluminium board, Ø15.6 (measured)', 'st1', '#f1f1f1', board16(
 pk, dm = pkg3535(ST[0], AZ, yuvb)
 add('UVBL', 'UVB LED 3535 + quartz dome (290–300 nm)', 'st1', '#e9e2c9', pk.union(dm))
 add('TP1', 'Thermal tape 16 mm', 'st1', '#9ad0c2', disc_y(ST[0], AZ, 15, yuvb + 1.5, yuvb + 1.8))
-add('HS1', 'Finned pusher block 20 × 20 × 6 (printed)', 'st1', '#aeb6c0', _pp.pusher(m.UV_HS, m.UV_HS_L).rotate((0, 0, 0), (1, 0, 0), -90).translate((ST[0], yuvb + 1.8, AZ)))
+add('HS1', 'Aluminium heatsink 20 × 20 × 6', 'st1', '#b8c0ca', finned_hs(ST[0], AZ, yuvb + 1.8, m.UV_HS, m.UV_HS_L, fins=5, base_t=2.0))
+add('PP1', 'Printed push plate 20 × 20 × 2 (the grub presses here)', 'st1', '#3d3d3d', box(ST[0] - m.UV_HS / 2, ST[0] + m.UV_HS / 2, yuvb + 1.8 + m.UV_HS_L, yuvb + 1.8 + m.UV_HS_L + m.PUSH_PLATE_T, AZ - m.UV_HS / 2, AZ + m.UV_HS / 2))
 add('GRB1', 'M3 grub screw (clamps stack forward)', 'st1', '#555555', cyl_y(ST[0], AZ, 3, s1[1] - m.MOD_TAB + 0.1, s1[1] - 0.2))
 add('DRV1', 'LM317 constant-current board (24 Ω)', 'st1', '#2e7d32',
     U(box(ST[0] - 12, ST[0] + 12, yd1 + 1, yd1 + 39, m.TOP_BASE + 0.2, m.TOP_BASE + 1.8),
@@ -313,7 +314,8 @@ for _xs, _yb, _d, _span, _yd, _st in ((ST[0], yuvb, m.UV_STAR_D, s1, yd1, 'st1')
         wire_path(_xs, _yb, _d, _span[1], _yd, +1, +1.8))
     add('WK' + _st[-1], 'LED wire − (black)', _st, '#1b1b1b', wire_path(_xs, _yb, _d, _span[1], _yd, -1, -1.8))
 add('TP2', 'Thermal tape 20 mm', 'st2', '#9ad0c2', disc_y(ST[1], AZ, 19, y425 + 1.5, y425 + 1.8))
-add('HS2', 'Finned pusher block 25 × 25 × 10 (printed)', 'st2', '#aeb6c0', _pp.pusher(m.HS, m.HS_L, base_t=2.5).rotate((0, 0, 0), (1, 0, 0), -90).translate((ST[1], y425 + 1.8, AZ)))
+add('HS2', 'Aluminium heatsink 25 × 25 × 10', 'st2', '#b8c0ca', finned_hs(ST[1], AZ, y425 + 1.8, m.HS, m.HS_L, fins=7, base_t=2.5))
+add('PP2', 'Printed push plate 25 × 25 × 2 (the grub presses here)', 'st2', '#3d3d3d', box(ST[1] - m.HS / 2, ST[1] + m.HS / 2, y425 + 1.8 + m.HS_L, y425 + 1.8 + m.HS_L + m.PUSH_PLATE_T, AZ - m.HS / 2, AZ + m.HS / 2))
 add('GRB2', 'M3 grub screw (clamps stack forward)', 'st2', '#555555', cyl_y(ST[1], AZ, 3, s2[1] - m.MOD_TAB + 0.1, s2[1] - 0.2))
 add('DRV2', 'Mean Well LDD-700H (31.8 × 20.3 × 12.2)', 'st2', '#202020',
     U(box(ST[1] - 10.15, ST[1] + 10.15, yd2 + 0.6, yd2 + 32.4, m.TOP_BASE + 2, m.TOP_BASE + 14.2),

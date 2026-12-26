@@ -26,20 +26,19 @@ fits = [
  ('Gold flange on the module FACE', '12.61–12.81 sq', f'{m.SMAF_SQ + 2*m.ALIGN_C:.1f} sq × {m.FACE_POCKET} pocket + 4× M2', '0.25–0.35 / side (centring)', 'screwed from the front, like the coupon; pilots slotted for pitch 8.4–9.8'),
  
  ('RS-485 adapter cradle', '≈92 × 33 × 20 + USB', f'{m.RS485_W:.0f} wide rails', '0.5 / side', 'USB cable out the back notch'),
- ('Laser driver height allowance', 'frame + ZIF (not measured)', f'{m.DRV_BOARD_STACK_H:.0f} mm under the coil tray', '—', 'raised from 24 because the tray sat tilted'),
- ('Module nose in its wall window', f'{m.MOD_W:.0f} wide', f'{m.MOD_W + 2*m.WIN_C:.1f} window', f'{m.WIN_C} / side', 'flush with the outside face'),
+ ('Laser driver height allowance', 'frame + ZIF (not measured)', f'{m.DRV_BOARD_STACK_H + 2:.0f} mm from pad top to the coil tray', '≥ 2 mm air', 'driver incl. tallest part ≤ 37 mm above the pads (VHB ≈ 1 mm)'),
+ ('Module nose in its wall window', f'{m.MOD_W:.0f} wide', f'{m.MOD_W + 2*m.WIN_C:.1f} window', f'{m.WIN_C} / side, 2.0 on top', 'top +1 mm for bridge sag; nose chamfered 45° underneath'),
  ('Module between guide rails', f'base {2*m.MOD_HALF:.0f} wide', f'bay {m.RAIL_X[1]-m.RAIL_X[0]-m.RAIL_T:.1f}', f'{m.BAY_C} / side', 'loose; the 3 M3 floor screws centre it (±0.2)'),
- ('Rear neck in module socket', f'Ø{m.SMAF_NECK_D} (measured)', f'Ø{m.NECK_SOCKET_D} × {m.NECK_DESIGN}', f'{(m.NECK_SOCKET_D - m.SMAF_NECK_D)/2:.2f} radial', 'neck up to 6.0 mm long'),
+ ('Rear neck in module neck hole', f'Ø{m.SMAF_NECK_D} (measured)', f'Ø{m.NECK_HOLE_D} hole, then Ø{m.CHAMBER_D} chamber', f'{(m.NECK_HOLE_D - m.SMAF_NECK_D)/2:.2f} radial', 'centres the flange; ream with a 5 mm drill if tight'),
  ('Barrel through front wall', f'Ø{6.35}', f'Ø{m.SMAF_BARREL_D:.2f}', f'{(m.SMAF_BARREL_D-6.35)/2:.2f} radial', 'clearance'),
  ('SMA→FC adapter (port 3)', 'any body Ø8–14 (generic)', f'Ø{m.P3_BORE} wall hole + clamp bore', '0.3–3.3 radial', '2× M3 grub; alignment is inside the adapter'),
  ('Pigtail FC/APC on adapter', 'FC M8 × 0.75', 'free in Ø14.6 bore', '≥ 2.5 radial', 'screw on before inserting'),
- ('UVB board seat', f'Ø{m.UV_STAR_D} (measured)', f'Ø{m.UV_STAR_D + 2*m.ALIGN_C:.1f}', f'{m.ALIGN_C} radial (centring)', 'drops in from top'),
- ('425 nm star seat', f'Ø{m.LED_STAR_D} (measured)', f'Ø{m.LED_STAR_D + 2*m.ALIGN_C:.2f}', f'{m.ALIGN_C} radial (centring)', 'drops in from top'),
- ('Heatsink 20 × 20 pocket', '20.0', f'{m.UV_HS + 2*C:.1f}', f'{C:.2f} / side', 'slides in from top'),
- ('Heatsink 25 × 25 pocket', '25.0', f'{m.HS + 2*C:.1f}', f'{C:.2f} / side', 'slides in from top'),
- ('LDD-700H bay', '20.3 wide', f'{m.DRV_W + 2*C:.1f}', '0.95 / side', 'rails, hot-glue or tape'),
- ('M3 heat-set inserts', 'M3 × 5.7 insert', f'Ø{m.INS_D:.1f} × {m.INS_DEPTH}', '—', 'standard for M3 × 4.6 OD inserts'),
- ('M3 floor screws', 'M3', f'Ø{m.M3_CLR} clr / Ø{m.M3_PILOT} pilot', '—', 'self-tap into module bases'),
+ ('UVB board in its cavity', f'Ø{m.UV_STAR_D} (measured)', f'free cavity {m.UV_HS + 2*m.PUSH_PLAY:.0f} wide, no seat', '≥ 3 mm radial', 'solder room ≥ 3.0 mm in front of the board'),
+ ('425 nm star in its cavity', f'Ø{m.LED_STAR_D} (measured)', f'free cavity {m.HS + 2*m.PUSH_PLAY:.0f} wide, no seat', '≥ 3.8 mm radial', f'solder room {m.SOLDER_RELIEF_MAX:.0f} mm in front of the star'),
+ ('Aluminium heatsink 20 × 20 × ≤ 6', '20.0', f'{m.UV_HS + 2*m.PUSH_PLAY:.1f} cavity', f'{m.PUSH_PLAY:.1f} / side', 'flat face on the board, fins back; + 2 mm push plate'),
+ ('Aluminium heatsink 25 × 25 × 10', '25.0', f'{m.HS + 2*m.PUSH_PLAY:.1f} cavity', f'{m.PUSH_PLAY:.1f} / side', 'CUI HSB24-252510; + 2 mm push plate'),
+  ('M3 heat-set inserts', 'M3 × 5.7 insert', f'Ø{m.INS_D:.1f} × {m.INS_DEPTH}', '—', 'standard for M3 × 4.6 OD inserts'),
+ ('M3 floor screws', 'M3', f'Ø{m.M3_CLR} clr / Ø{m.M3_PILOT} pilot', '—', 'M3 × 8 front pair of M1/M2; M3 × 6 rear-centre and all 3 on M3'),
  ('Laser driver pads', '118 × 86, holes ≈111 × 76 (tape)', f'{m.DRV_PAD:.0f} × {m.DRV_PAD:.0f} pads', '±3 mm', 'VHB tape, or drill on assembly'),
  ('Lid lip in box', '—', f'{C:.2f} / side', f'{C:.2f}', 'slip fit'),
  ('Probe nut on gold barrel', '1/4-36 UNS', f'{m.SMAF_BARREL_L - m.LIP_T:.1f} mm free thread in front of the module nose', '—', 'SMA905 nut needs about 4 mm'),
@@ -64,7 +63,7 @@ for id_, fn in printed.items():
                      fits_256=bb.xlen <= 256 and bb.ylen <= 256, fits_250x210=(max(bb.xlen, bb.ylen) <= 250 and min(bb.xlen, bb.ylen) <= 210)))
 res = dict(interference=rows_int, problems=len(bad), fits=fits, optic=optic, gap=gap, bend=bend, beds=beds)
 json.dump(res, open('/home/claude/site/fit.json', 'w'), ensure_ascii=False, indent=1)
-md = ['# Fit report — Source Selector Box v2 Rev 1.27 (one even space inside the LED modules, no steps)', '',
+md = ['# Fit report — Source Selector Box v2 Rev 1.28 (independent review fixes)', '',
       f"**Interference check:** {len(rows_int)} overlaps found, **{len(bad)} unexpected**.", '']
 for r in rows_int: md.append(f"- {r['a']} ↔ {r['b']}: {r['mm3']} mm³ — {r['note']}")
 md += ['', '## Designed fits', '', '| Interface | Part | Printed | Clearance | Note |', '|---|---|---|---|---|'] + [f'| {a} | {b} | {c} | {d} | {e} |' for a, b, c, d, e in fits]
