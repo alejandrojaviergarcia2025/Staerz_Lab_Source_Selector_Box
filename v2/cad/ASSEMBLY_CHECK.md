@@ -14,12 +14,12 @@
 | SMA→FC adapter pushes into the laser module bore | 0.00 mm³ | OK |
 | Fiber tray drops onto its 3 posts | 0.00 mm³ | OK |
 | Lid drops on with everything inside | 0.00 mm³ | OK |
-| Gap between LED module tops and the lid | 18.0 mm (module top z 51.0, box top z 69.0) | OK |
-| Room between the laser driver parts and the tray | 25.9 mm above the tallest modelled part (real driver up to 38 mm allowed) | OK |
+| Gap between LED module tops and the lid | 28.0 mm (module top z 51.0, box top z 79.0) | OK |
+| Room between the laser driver parts and the tray | 35.9 mm above the tallest modelled part (real driver up to 38 mm allowed) | OK |
 | UVB: grub travel before it touches the pusher | 1.00 mm free + 0.8 mm board slide | OK |
 | 425: grub travel before it touches the pusher | 1.00 mm free + 0.8 mm board slide | OK |
 | M2 screw bite in the module face (UVB M2×4 / 425 M2×6) | 2.2 / 4.2 mm into plastic | OK |
-| A1_box.stl | 210 × 207 × 69 mm, watertight True, fits 256² True, fits 250×210 True | OK |
+| A1_box.stl | 210 × 207 × 79 mm, watertight True, fits 256² True, fits 250×210 True | OK |
 | A2_lid.stl | 210 × 207 × 8 mm, watertight True, fits 256² True, fits 250×210 True | OK |
 | A6_fiber_coil_tray.stl | 197 × 106 × 12 mm, watertight True, fits 256² True, fits 250×210 True | OK |
 | M1_UVB_module.stl | 68 × 45 × 45 mm, watertight True, fits 256² True, fits 250×210 True | OK |

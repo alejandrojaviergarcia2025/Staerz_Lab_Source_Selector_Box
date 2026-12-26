@@ -1,4 +1,4 @@
-# Fit report — Source Selector Box v2 Rev 1.28b (review fixes, printed pushers)
+# Fit report — Source Selector Box v2 Rev 1.29 (taller driver space, print plates)
 
 **Interference check:** 4 overlaps found, **0 unexpected**.
 
@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | Gold flange on the module FACE | 12.61–12.81 sq | 13.3 sq × 1.0 pocket + 4× M2 | 0.25–0.35 / side (centring) | screwed from the front, like the coupon; pilots slotted for pitch 8.4–9.8 |
 | RS-485 adapter cradle | ≈92 × 33 × 20 + USB | 34 wide rails | 0.5 / side | USB cable out the back notch |
-| Laser driver height allowance | frame + ZIF (not measured) | 40 mm from pad top to the coil tray | ≥ 2 mm air | driver incl. tallest part ≤ 37 mm above the pads (VHB ≈ 1 mm) |
+| Laser driver height allowance | frame + ZIF (not measured) | 50 mm from pad top to the coil tray | ≥ 2 mm air | driver incl. tallest part ≤ 47 mm above the pads (VHB ≈ 1 mm) |
 | Module nose in its wall window | 36 wide | 38.0 window | 1.0 / side, 2.0 on top | top +1 mm for bridge sag; nose chamfered 45° underneath |
 | Module between guide rails | base 45 wide | bay 47.0 | 1.0 / side | loose; the 3 M3 floor screws centre it (±0.2) |
 | Rear neck in module neck hole | Ø4.58 (measured) | Ø5.0 hole, then Ø6.4 chamber | 0.21 radial | centres the flange; ream with a 5 mm drill if tight |
@@ -45,7 +45,7 @@
 
 | Part | X × Y × Z (mm) | 256 × 256 bed | 250 × 210 bed |
 |---|---|---|---|
-| A1_box | 210.0 × 207.0 × 69.0 | ✔ | ✔ |
+| A1_box | 210.0 × 207.0 × 79.0 | ✔ | ✔ |
 | A2_lid | 210.0 × 207.0 × 8.0 | ✔ | ✔ |
 | M1_UVB_module | 45.0 × 68.1 × 45.0 | ✔ | ✔ |
 | M2_LED425_module | 45.0 × 69.2 × 45.0 | ✔ | ✔ |

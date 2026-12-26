@@ -37,7 +37,7 @@ header h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
     <p class="mut" style="margin:10px 0 0">Screw the probe onto the port of the gas you want to measure. The thread centres it, so there’s nothing to align.</p></div>
     <div class="kpi">
       <div><b>3</b>SMA905 ports, 50 mm pitch</div>
-      <div><b>210 × 207 × 69</b>mm box</div>
+      <div><b>210 × 207 × 79</b>mm box</div>
           </div>
   </div>
 </header>
@@ -128,7 +128,7 @@ aside h3{margin-top:2px}aside .k{font-size:13px;color:var(--mut)}
 <section><div class="wrap">
   <h2>How each port is built</h2>
   <figure style="margin:0 0 18px;background:#fbfbfd;border:1px solid var(--line);border-radius:14px;overflow:hidden">
-    <img src="overview.png?v=1928" alt="Box overview: the 3 modules centred at the front, laser driver and RS-485 adapter at the back, fiber tray on top" style="display:block;width:100%;height:auto">
+    <img src="overview.png?v=1929" alt="Box overview: the 3 modules centred at the front, laser driver and RS-485 adapter at the back, fiber tray on top" style="display:block;width:100%;height:auto">
     <figcaption class="mut" style="font-size:13px;padding:8px 14px">The 3 modules centred at the front, the laser driver and RS-485 adapter at the back, the fiber tray on top. </figcaption>
   </figure>
   <div class="two" style="margin-bottom:18px">
@@ -219,6 +219,8 @@ aside h3{margin-top:2px}aside .k{font-size:13px;color:var(--mut)}
       <thead><tr><th>Part</th><th>What it is</th><th>Print</th></tr></thead>
       <tbody id="bomP"></tbody>
     </table></div>
+    <p class="note">All 3 plates fit a 256 × 256 bed and also a 250 × 210 bed.</p>
+    <img src="plates.png?v=1929" alt="The 3 print plates seen from above: box, lid, and the tray with the 3 modules and 2 pushers" style="width:100%;border-radius:8px;margin-top:8px">
   </div>
   <div>
     <h2>Still to measure</h2>
@@ -234,7 +236,7 @@ aside h3{margin-top:2px}aside .k{font-size:13px;color:var(--mut)}
 <script>
 {
 const INFO={
-A1:['Enclosure','One printed piece, 210 × 207 × 69 mm. Front bay: 4 vent slots on each side, a window for each module with 1 mm of room on every side, 2 guide rails (also 1 mm each side), labels on top (SO2, NO2, H2O). The 3 ports are centred across the box. Open partition with 3 windows of 40 mm. Rear bay: laser driver pads, USB–RS485 cradle, coil-tray posts, 8 thin vent stripes on each side; in the back, 3 big cable exits (20 × 18: UVB, 425 nm, laser 5 V) and a 14 mm wide USB notch.'],
+A1:['Enclosure','One printed piece, 210 × 207 × 79 mm. Front bay: 4 vent slots on each side, a window for each module with 1 mm of room on every side, 2 guide rails (also 1 mm each side), labels on top (SO2, NO2, H2O). The 3 ports are centred across the box. Open partition with 3 windows of 40 mm. Rear bay: laser driver pads, USB–RS485 cradle, coil-tray posts, 8 thin vent stripes on each side; in the back, 3 big cable exits (20 × 18: UVB, 425 nm, laser 5 V) and a 14 mm wide USB notch.'],
 A2:['Enclosure','One-piece lid, flat outside (prints face down, no supports). Over the 425 nm LED: 2 vents with a light baffle hanging underneath (heat out, light stays in). Over the laser driver: 6 vent slots. 6 M3 screws.'],
 PRB:['Probe','Avantes UV-Vis reflection probe, 7 × 400 µm, NA 0.22, SMA905. Its nut screws onto the gold piece’s thread (about 8 mm free in front of the module face) and the ferrule enters the gold through-bore.'],
 SMA1:['Port 1 · SO₂','Gold receptacle (measured: flange 12.6–12.8, total 14.36, neck Ø4.58). Screwed on the face of the UVB module: 13.3 square pocket 1 mm deep, Ø5.6 neck hole, 4× M2 × 4 into pilots slotted for pitch 8.4–9.8.'],
@@ -273,8 +275,8 @@ const PATHS=[
  {st:1,c:'#a855f7',t:'Port 1 · SO₂',gas:'SO₂, strong band 280–320 nm',src:'UVB LED 290–300 nm, 1 W 3535, flat quartz window, 15.6 mm board',drv:'Bench supply in constant current, 0.145 A',det:'AvaSpec-ULS2048XL+-EVO (200–871 nm)',flow:['bench supply 0.145 A','UVB LED','gold bore','probe 6×400 µm','gas cell','read fiber','AvaSpec']},
  {st:2,c:'#5b4bff',t:'Port 2 · NO₂',gas:'NO₂, 400–500 nm',src:'LEDGUHON JH-3V14G45-T2B-M425, 420–425 nm, 3 W',drv:'Bench supply in constant current, 0.665 A',det:'AvaSpec-ULS2048XL+-EVO',flow:['bench supply 0.665 A','425 nm LED','gold bore','probe','gas cell','read fiber','AvaSpec']},
  {st:3,c:'#ef4444',t:'Port 3 · H₂O',gas:'H₂O line at 1392 nm',src:'BFLD-1392-10SM-FA DFB, λp 1393.00 nm, ≥ 10 mW',drv:'LD-DRV-2601 TYPE1, RS-485, 50 mA (< 100 mA), TEC 25 °C',det:'PDA10CS-EC InGaAs (900–1700 nm) via AD3; the AvaSpec cannot see 1392 nm',flow:['5 V','driver + TEC','laser','SM pigtail','tray slot + coil','open partition','SMA → FC adapter','probe','gas cell','PDA10CS-EC']}];
-const BOMP=[['Box','Enclosure 210 × 207 × 69, one piece (PETG, bed ≥ 256 mm)','Upright, open top up, about 9–10 h, 4 walls'],['Lid','Lid, one piece','Plate down'],['UVB module + pusher','UVB LED module + 20 × 20 × 8 finned pusher (ASA or PETG)','Base down, flat'],['425 nm module + pusher','425 nm LED module + 25 × 25 × 12 finned pusher (ASA or PETG)','Base down, flat'],['Laser module','SMA→FC adapter clamp + fiber cradles','Base down; 2 M3 inserts from the top'],['Fiber tray','Coil tray with the fiber slot','Flat'],['One plate','Both LED modules + both finned pushers in one file','Open, slice, print']];
-const TODO=[['Gold piece + probe','Screw the Avantes probe fully onto each bare gold piece: it must seat with no force. Measure the flange thickness and the hole pitch.'],['Laser driver height','Measure it: driver + tallest part ≤ 37 mm above the pads.'],['SMA → FC adapter','Buy it: round body Ø8–14, ≥ 6 mm of SMA thread outside.'],['Aluminium heatsinks (later)','20 × 20 × 6 mm (UVB) and 25 × 25 × 10 mm (425), so the LEDs can stay on at full current.'],['Screws','8× M2 (4 × 4 mm, 4 × 6 mm), M3 inserts, M3 × 8 and M3 × 6 screws, M3 × 10 and M3 × 12 grubs, thermal tape.']];
+const BOMP=[['Plate 1 · Box','Enclosure 210 × 207 × 79, one piece (PETG)','PLATE_1_box.stl: upright, open top up; the longest print'],['Plate 2 · Lid','Lid 210 × 207 × 8 (PETG)','PLATE_2_lid.stl: already flipped, outside face on the bed'],['Plate 3 · Everything else','Fiber tray + UVB module + 425 nm module + laser module + 2 finned pushers (UVB 20 × 20 × 8, 425 25 × 25 × 12)','PLATE_3_tray_modules_pushers.stl: one material (ASA if you have it, else PETG)']];
+const TODO=[['Gold piece + probe','Screw the Avantes probe fully onto each bare gold piece: it must seat with no force. Measure the flange thickness and the hole pitch.'],['Laser driver height','Measure it: there is room for up to 47 mm (driver + tallest part) above the pads.'],['SMA → FC adapter','Buy it: round body Ø8–14, ≥ 6 mm of SMA thread outside.'],['Aluminium heatsinks (later)','20 × 20 × 6 mm (UVB) and 25 × 25 × 10 mm (425), so the LEDs can stay on at full current.'],['Screws','8× M2 (4 × 4 mm, 4 × 6 mm), M3 inserts, M3 × 8 and M3 × 6 screws, M3 × 10 and M3 × 12 grubs, thermal tape.']];
 
 document.getElementById('paths').innerHTML=PATHS.map(p=>`<div class="pc" style="--c:${p.c}"><h3>${p.t}</h3><dl><dt>Gas band</dt><dd>${p.gas}</dd><dt>Source</dt><dd>${p.src}</dd><dt>Driver</dt><dd>${p.drv}</dd><dt>Detector</dt><dd>${p.det}</dd></dl><div class="flow">${p.flow.map((f,i)=>`<span>${f}</span>${i<p.flow.length-1?'<em>→</em>':''}`).join('')}</div><button data-go="${p.st}">Show in 3D</button></div>`).join('');
 document.getElementById('bomP').innerHTML=BOMP.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');

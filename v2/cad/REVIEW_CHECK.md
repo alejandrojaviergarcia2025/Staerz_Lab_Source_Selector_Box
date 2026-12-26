@@ -19,7 +19,7 @@
 | Probe | 425 port: thread sticking out for the probe nut | 9.4 mm (SMA nut needs ~4) | OK |
 | Probe | Laser port: room to screw the probe on and grip it with fingers | probe vs box/screws 0.00 mm³, finger zone 0.00 mm³ | OK |
 | Probe | Laser port: thread sticking out for the probe nut | 9.4 mm (SMA nut needs ~4) | OK |
-| Print | A1_box.stl: thinnest walls | 1st percentile 2.59 mm, min 2.00 mm | OK |
+| Print | A1_box.stl: thinnest walls | 1st percentile 2.00 mm, min 2.00 mm | OK |
 | Print | A1_box.stl: down-facing surfaces (bridges) | 3960 mm², widest bridge 6.5 mm | OK |
 | Print | A2_lid.stl: thinnest walls | 1st percentile 1.30 mm, min 1.30 mm | OK |
 | Print | A2_lid.stl: down-facing surfaces (bridges) | 666 mm², widest bridge 23.0 mm | OK |

@@ -26,7 +26,7 @@ fits = [
  ('Gold flange on the module FACE', '12.61–12.81 sq', f'{m.SMAF_SQ + 2*m.ALIGN_C:.1f} sq × {m.FACE_POCKET} pocket + 4× M2', '0.25–0.35 / side (centring)', 'screwed from the front, like the coupon; pilots slotted for pitch 8.4–9.8'),
  
  ('RS-485 adapter cradle', '≈92 × 33 × 20 + USB', f'{m.RS485_W:.0f} wide rails', '0.5 / side', 'USB cable out the back notch'),
- ('Laser driver height allowance', 'frame + ZIF (not measured)', f'{m.DRV_BOARD_STACK_H + 2:.0f} mm from pad top to the coil tray', '≥ 2 mm air', 'driver incl. tallest part ≤ 37 mm above the pads (VHB ≈ 1 mm)'),
+ ('Laser driver height allowance', 'frame + ZIF (not measured)', f'{m.DRV_BOARD_STACK_H + 2:.0f} mm from pad top to the coil tray', '≥ 2 mm air', f'driver incl. tallest part ≤ {m.DRV_BOARD_STACK_H - 1:.0f} mm above the pads (VHB ≈ 1 mm)'),
  ('Module nose in its wall window', f'{m.MOD_W:.0f} wide', f'{m.MOD_W + 2*m.WIN_C:.1f} window', f'{m.WIN_C} / side, 2.0 on top', 'top +1 mm for bridge sag; nose chamfered 45° underneath'),
  ('Module between guide rails', f'base {2*m.MOD_HALF:.0f} wide', f'bay {m.RAIL_X[1]-m.RAIL_X[0]-m.RAIL_T:.1f}', f'{m.BAY_C} / side', 'loose; the 3 M3 floor screws centre it (±0.2)'),
  ('Rear neck in module neck hole', f'Ø{m.SMAF_NECK_D} (measured)', f'Ø{m.NECK_HOLE_D} hole, then Ø{m.CHAMBER_D} chamber', f'{(m.NECK_HOLE_D - m.SMAF_NECK_D)/2:.2f} radial', 'centres the flange; ream with a 5 mm drill if tight'),
@@ -63,7 +63,7 @@ for id_, fn in printed.items():
                      fits_256=bb.xlen <= 256 and bb.ylen <= 256, fits_250x210=(max(bb.xlen, bb.ylen) <= 250 and min(bb.xlen, bb.ylen) <= 210)))
 res = dict(interference=rows_int, problems=len(bad), fits=fits, optic=optic, gap=gap, bend=bend, beds=beds)
 json.dump(res, open('/home/claude/site/fit.json', 'w'), ensure_ascii=False, indent=1)
-md = ['# Fit report — Source Selector Box v2 Rev 1.28b (review fixes, printed pushers)', '',
+md = ['# Fit report — Source Selector Box v2 Rev 1.29 (taller driver space, print plates)', '',
       f"**Interference check:** {len(rows_int)} overlaps found, **{len(bad)} unexpected**.", '']
 for r in rows_int: md.append(f"- {r['a']} ↔ {r['b']}: {r['mm3']} mm³ — {r['note']}")
 md += ['', '## Designed fits', '', '| Interface | Part | Printed | Clearance | Note |', '|---|---|---|---|---|'] + [f'| {a} | {b} | {c} | {d} | {e} |' for a, b, c, d, e in fits]

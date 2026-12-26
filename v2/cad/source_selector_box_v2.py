@@ -19,7 +19,7 @@ import cadquery as cq
 import os
 
 # ---------------- GLOBAL ----------------
-W, H = 210.0, 69.0                       # Rev 1.8: +40 wide for the RS-485 adapter inside, +8 tall for the coil tray
+W, H = 210.0, 79.0                       # Rev 1.8: +40 wide for the RS-485 adapter inside, +8 tall for the coil tray; Rev 1.29: +10 for a taller laser driver
 T = 5.0
 FLOOR = 6.0
 AXIS_Z = 30.0
@@ -330,7 +330,7 @@ DRV_BOARD = (118.0, 86.0)                # LD-DRV-2601 red frame, X x Y (tape, +
 DRV_HOLES = (111.0, 76.0)                # corner screws (tape, +/-3 mm) -> 16 x 16 pads, drill on assembly
 DRV_PAD = 16.0
 DRV_STANDOFF_H = 5.0
-DRV_BOARD_STACK_H = 38.0                 # frame + ZIF height allowance under the coil tray
+DRV_BOARD_STACK_H = 48.0                 # frame + ZIF height allowance under the coil tray (Rev 1.29: 38 -> 48, driver not measured)
 COIL_ID, COIL_OD = 84.0, 100.0
 COIL_TRAY_Z = FLOOR + DRV_STANDOFF_H + DRV_BOARD_STACK_H + 2.0
 LASER_JACK_D = 8.2
@@ -379,7 +379,7 @@ def make_annex():
                             FLOOR, FLOOR + DRV_STANDOFF_H))      # flat pad: VHB tape, or mark + drill 2.5 + M3 self-tap
     # coil-tray posts (outside board footprint)
     for px, py in COIL_POSTS():
-        a = a.union(cyl_z(px, py, 8.0, FLOOR, COIL_TRAY_Z))
+        a = a.union(cyl_z(px, py, 10.0, FLOOR, COIL_TRAY_Z))                  # Rev 1.29: Ø10 (was 8), the posts are 10 mm taller
         a = a.cut(cyl_z(px, py, M3_PILOT, COIL_TRAY_Z - 8, COIL_TRAY_Z + 1))
     # back-wall ports: 12 V for st.1 and st.2 LED drivers, 5 V for the laser driver, RS-485 cable notch
     for k, x in PANEL.items():                                 # Rev 1.14: 3 rectangular cable slots

@@ -1,6 +1,6 @@
-# Source Selector Box v2 (SCOPE CO₂) — Print & Assembly Guide, Rev 1.28b
+# Source Selector Box v2 (SCOPE CO₂) — Print & Assembly Guide, Rev 1.29
 
-Rev 1.28b = Rev 1.28 with the **printed finned pushers** in use (no aluminium heatsinks yet). Rev 1.28 fixes everything found by an independent pre-print review (`INDEPENDENT_REVIEW.md`, prompt in `REVIEW_PROMPT.md`). After the fixes:
+Rev 1.29 = the whole job on **3 print plates**, 10 mm more room for the laser driver (box 79 mm tall), and the **printed finned pushers** in use (no aluminium heatsinks yet). Rev 1.28 fixes everything found by an independent pre-print review (`INDEPENDENT_REVIEW.md`, prompt in `REVIEW_PROMPT.md`). After the fixes:
 
 - **Clashes:** every part against every other part, 0 unexpected (`FIT_REPORT.md`).
 - **Assembly:** every step simulated along its real path, 26/26 OK (`ASSEMBLY_CHECK.md`).
@@ -18,23 +18,25 @@ Rev 1.28b = Rev 1.28 with the **printed finned pushers** in use (no aluminium he
 | **Gold pieces + probe** | Screw the Avantes probe fully onto each bare gold piece by hand. It must seat with no force. | The SMA905 ferrule (Ø3.17 × 9.9 mm) has to slide almost 10 mm into the gold piece. |
 | **Flange thickness and hole pitch** | Measure both with calipers. | The model assumes 1.75 mm and a pitch of 8.4–9.8 mm. M2 screw length = flange + 2.3 mm (UVB) or flange + 4.4 mm (425), rounded down. With 1.75 mm that gives M2 × 4 and M2 × 6. |
 | **SMA → FC adapter** | Measure it when you have it. | A round body Ø8–14 mm fits the Ø14.6 bore; a square-flange adapter does not. At least 6 mm of SMA thread must stick out in front. If it doesn't fit, only the small laser module needs a reprint. |
-| **Laser driver height** | Bottom of the red plate to its tallest part (ZIFs, capacitors). | Must be **≤ 37 mm** to fit under the tray. Also check the 4 corner holes have no screw heads under them, where the VHB pads go. |
+| **Laser driver height** | Bottom of the red plate to its tallest part (ZIFs, capacitors). | There is room for **up to 47 mm** under the tray (was 37). Also check the 4 corner holes have no screw heads under them, where the VHB pads go. |
 
-## 1. What to print
+## 1. What to print: 3 plates
 
-| File | Qty | Material | Orientation | Size (mm) | Notes |
+Everything is already laid out in print orientation in `bed_plates/` (picture: `print_plates_top_view.png`). Open each file, slice, print. All 3 fit a 256 × 256 bed and also a 250 × 210 bed (centre the part).
+
+| Plate | File | What's on it | Material | Size (mm) | Notes |
 |---|---|---|---|---|---|
-| `A1_box.stl` | 1 | PETG | Upright, open top up | 210 × 207 × 69 | About 9–10 h. Use a bed ≥ 256 mm: on a 250 × 210 bed there is only 1.5 mm to spare, so no room for a brim or skirt. |
-| `A2_lid.stl` | 1 | PETG | Flat, **outside face down** | 210 × 207 × 8 | The light baffle is inside, so there are no supports. |
-| `M1_M2_both_modules_plus_pushers_ONE_PLATE.stl` | 1 | ASA (or PETG) | As placed | 161 × 69 × 45 | Both LED modules + both finned pusher blocks (UVB 20 × 20 × 8, 425 25 × 25 × 12). Or use the two single files in `plates/`. |
-| `M3_laser_cord_guide.stl` | 1 | PETG | Base down | 80 × 45 × 40 | Laser port: adapter clamp and fiber cradles. |
-| `A6_fiber_coil_tray.stl` | 1 | PETG | Flat | 197 × 106 × 12 | A plate ring now runs under the hub and the rim, so the coil has a floor. |
+| 1 | `PLATE_1_box.stl` | Box, upright, open top up | PETG | 210 × 207 × 79 | The longest print. On a 250 × 210 bed there is only 1.5 mm to spare, so no brim or skirt there. |
+| 2 | `PLATE_2_lid.stl` | Lid, already flipped: outside face on the bed | PETG | 210 × 207 × 8 | The light baffle is inside, so no supports. |
+| 3 | `PLATE_3_tray_modules_pushers.stl` | Fiber tray + UVB module + 425 nm module + laser module + 2 finned pushers (UVB 20 × 20 × 8, 425 25 × 25 × 12) | ASA if you have it, else PETG | 208 × 192 × 45 | One material for the whole plate. In PETG, use the lower temperature limit in §4. |
+
+If the slicer asks whether to load a plate as one object with several parts, say yes; or use "split to objects" to move parts. Don't print anything else: the single-part files in `reference/` are the same parts.
 
 **Settings:**
 - Black filament, 0.2 mm layers, 4 walls, 30 % gyroid infill, **no supports**.
 - Bridge cooling on. The longest bridge is 40 mm (partition windows). The side vents are now 2 × 24 mm each, split by a centre rib.
-- ASA is better for the modules and pushers (it holds its shape to about 93 °C; PETG softens at about 74 °C). PETG is fine if you keep to the currents in §4.
-- Print the big parts (A1, A2) in PETG, because ASA warps on large parts without an enclosure.
+- ASA is better for plate 3 (it holds its shape to about 93 °C; PETG softens at about 74 °C). PETG is fine if you keep to the currents in §4.
+- Print plates 1 and 2 in PETG, because ASA warps on large parts without an enclosure.
 
 **The printed pushers push the LED onto the gold neck, but they barely cool it** (plastic conducts heat about 1000 × worse than aluminium). So keep to the currents in §4. The module space is sized so that an aluminium heatsink + a 2 mm push plate fit later in the same place, with no reprint of the modules.
 
@@ -103,7 +105,7 @@ With the printed pushers the LEDs can only shed a little heat, so the current de
 | Port | LED on for a long time | Measuring (short bursts) | Stop if the board edge is above |
 |---|---|---|---|
 | UVB LED | ≤ 0.05 A | 0.145 A for ≤ 30 s, then off to cool | 55 °C (too hot to hold a finger on) |
-| 425 nm LED | ≤ 0.25 A | 0.665 A for ≤ 30 s, then off to cool | 70 °C |
+| 425 nm LED | ≤ 0.25 A | 0.665 A for ≤ 30 s, then off to cool | 70 °C in ASA, 60 °C in PETG |
 | 1392 nm laser | 50 mA (< 100 mA), TEC 25 °C | same | — (the driver's TEC controls it) |
 
 With the aluminium heatsinks later (20 × 20 × ≤ 6 mm UVB, 25 × 25 × 10 mm 425, e.g. CUI HSB24-252510, plus a printed 2 mm push plate behind each), the 425 can run 0.665 A continuously and the UVB 0.10 A, then 0.145 A if it stays below 55 °C.
@@ -119,7 +121,7 @@ With the aluminium heatsinks later (20 × 20 × ≤ 6 mm UVB, 25 × 25 × 10 mm 
 
 ## 5. Files in this package
 
-- **Print files:** STLs in `stl/` and `plates/`, plus the STEP of the whole assembly.
+- **Print files:** the 3 plates in `bed_plates/`. The same parts one per file are in `stl/` and `plates/` (reference only), plus the STEP of the whole assembly.
 - **Reports:** `FIT_REPORT.md`, `ASSEMBLY_CHECK.md`, `REVIEW_CHECK.md`, `INDEPENDENT_REVIEW.md` (the review that found the Rev 1.27 issues) and `REVIEW_PROMPT.md` (to run it again).
 - **Images:**
   - `v128_modules_section.png`: both LED modules cut through the middle.
